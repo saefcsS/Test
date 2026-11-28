@@ -162,22 +162,20 @@ for (let state of Q.states) {
 }
 
 // Cube law proportional allocation (matches house_election.scene.dry)
-let totalVotesHouse = repVotesHouse + demVotesHouse + libVotesHouse + radVotesHouse + otherVotesHouse;
-if (totalVotesHouse === 0) totalVotesHouse = 1; // prevent NaN
+let demLibPactActive = Q.dem_lib_pact == 1 && Q.ncp_founded != 1 && Q.liberal_split == 1;
 
-let repShareHouse = repVotesHouse / totalVotesHouse;
-let demShareHouse = demVotesHouse / totalVotesHouse;
-let libShareHouse = libVotesHouse / totalVotesHouse;
-let radShareHouse = radVotesHouse / totalVotesHouse;
-let otherShareHouse = otherVotesHouse / totalVotesHouse;
+Q.dem_lib_pact_active = demLibPactActive ? 1 : 0;
 
 let repPowerHouse = Math.pow(repShareHouse, 3);
-let demPowerHouse = Math.pow(demShareHouse, 3);
-let libPowerHouse = Q.liberal_split ? Math.pow(libShareHouse, 3) : 0;
 let radPowerHouse = Q.radical_split ? Math.pow(radShareHouse, 3) : 0;
 let otherPowerHouse = Math.pow(otherShareHouse, 3);
 
-let powerTotalHouse = repPowerHouse + demPowerHouse + libPowerHouse + radPowerHouse + otherPowerHouse;
+let demPowerHouse = demLibPactActive ? 0 : Math.pow(demShareHouse, 3);
+let libPowerHouse = (Q.liberal_split && !demLibPactActive) ? Math.pow(libShareHouse, 3) : 0;
+
+let demLibPowerHouse = demLibPactActive ? Math.pow(demShareHouse + libShareHouse, 3) : 0;
+
+let powerTotalHouse = repPowerHouse + demPowerHouse + libPowerHouse + demLibPowerHouse + radPowerHouse + otherPowerHouse;
 if (powerTotalHouse === 0) powerTotalHouse = 1;
 
 // Same per-year seat totals as the real House election
@@ -197,11 +195,22 @@ if (Q.year <= 1866) {
 }
 totalSeatsHouse = totalSeatsHouse || Q.total_house_seats || 241;
 
+// Allocate seats
 Q.rep_r_pro = Math.floor((repPowerHouse / powerTotalHouse) * totalSeatsHouse);
-Q.dem_r_pro = Math.floor((demPowerHouse / powerTotalHouse) * totalSeatsHouse);
-Q.lib_r_pro = Q.liberal_split ? Math.floor((libPowerHouse / powerTotalHouse) * totalSeatsHouse) : 0;
 Q.rad_r_pro = Q.radical_split ? Math.floor((radPowerHouse / powerTotalHouse) * totalSeatsHouse) : 0;
+
+if (demLibPactActive) {
+    let pactSeats = Math.floor((demLibPowerHouse / powerTotalHouse) * totalSeatsHouse);
+    let pactVotes = demVotesHouse + libVotesHouse;
+    Q.dem_r_pro = pactVotes > 0 ? Math.round(pactSeats * (demVotesHouse / pactVotes)) : 0;
+    Q.lib_r_pro = pactSeats - Q.dem_r_pro;
+} else {
+    Q.dem_r_pro = Math.floor((demPowerHouse / powerTotalHouse) * totalSeatsHouse);
+    Q.lib_r_pro = Q.liberal_split ? Math.floor((libPowerHouse / powerTotalHouse) * totalSeatsHouse) : 0;
+}
+
 Q.other_r_pro = totalSeatsHouse - Q.rep_r_pro - Q.dem_r_pro - Q.lib_r_pro - Q.rad_r_pro;
+
 
 // === Senate Projections ===
 Q.rep_senate_pro = 0;
@@ -262,39 +271,57 @@ for (let state of Q.states) {
     let radPct = (radVotes / totalVotes) * 100;
     let otherPct = (otherVotes / totalVotes) * 100;
 
+
+    // === Electoral Pact Standings ===
     let results = [
         { party: "rep", pct: repPct },
-        { party: "dem", pct: demPct },
         { party: "other", pct: otherPct }
     ];
-    if (Q.liberal_split) {
-        results.push({ party: "lib", pct: libPct });
+
+    if (demLibPactActive) {
+        results.push({ party: "dem_lib", pct: demPct + libPct });
+    } else {
+        results.push({ party: "dem", pct: demPct });
+        if (Q.liberal_split) {
+            results.push({ party: "lib", pct: libPct });
+        }
     }
+
     if (Q.radical_split) {
         results.push({ party: "rad", pct: radPct });
     }
+
     results.sort((a, b) => b.pct - a.pct);
 
     let first = results[0], second = results[1];
     let repSeats = 0, demSeats = 0, libSeats = 0, radSeats = 0, otherSeats = 0;
 
-    function addSeatPro(party) {
-        if (party === "rep") repSeats++;
-        else if (party === "dem") demSeats++;
-        else if (party === "lib") libSeats++;
-        else if (party === "rad") radSeats++;
-        else otherSeats++;
+    function addSeatsPro(party, count) {
+        if (party === "dem_lib") {
+            let pactVotes = demVotes + libVotes;
+            let demAllocation = pactVotes > 0 ? Math.round(count * (demVotes / pactVotes)) : 0;
+            let libAllocation = count - demAllocation;
+            demSeats += demAllocation;
+            libSeats += libAllocation;
+        } else {
+            for (let i = 0; i < count; i++) {
+                if (party === "rep") repSeats++;
+                else if (party === "dem") demSeats++;
+                else if (party === "lib") libSeats++;
+                else if (party === "rad") radSeats++;
+                else otherSeats++;
+            }
+        }
     }
-
+    
+    // === Apply Senate Allocation Rules ===
     if (first.pct >= 66 || (first.pct >= 55 && first.pct - second.pct > 10)) {
-        addSeatPro(first.party);
-        addSeatPro(first.party);
+        addSeatsPro(first.party, 2);
     } else if (first.pct - second.pct <= 12) {
-        addSeatPro(first.party);
-        addSeatPro(second.party);
+        addSeatsPro(first.party, 1);
+        addSeatsPro(second.party, 1);
     } else {
-        addSeatPro(first.party);
-        addSeatPro(first.party);
+        addSeatsPro(first.party, 2);
     }
 
     Q.rep_senate_pro += repSeats;
