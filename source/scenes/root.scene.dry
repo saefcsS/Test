@@ -119,6 +119,7 @@ Q.conservative_defection = 0;
 
 Q.national_conservative_strength = 0;
 Q.ncp_founded = 0;
+Q.dem_lib_pact = 0;
 Q.dem_color = "#0015bc";
 Q.dem_name = "Democrats"
 

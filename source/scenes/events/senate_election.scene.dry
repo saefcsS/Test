@@ -38,6 +38,9 @@ on-arrival: {!
   Q.rad_senate_r = 0;
   Q.other_senate_r = 0;
 
+  let demLibPactActive = Q.dem_lib_pact == 1 && Q.ncp_founded != 1 && Q.liberal_split == 1;
+  Q.dem_lib_pact_active = demLibPactActive ? 1 : 0;
+
   // === 3. Recalculate state-by-state ===
   for (let state of Q.states) {
     let repVotes = 0;
@@ -101,14 +104,18 @@ on-arrival: {!
 
     let results = [
       { party: "rep", pct: repPct },
-      { party: "dem", pct: demPct },
       { party: "other", pct: otherPct }
     ];
 
-    // Only include lib/rad in contention if the respective split has happened
-    if (Q.liberal_split) {
-      results.push({ party: "lib", pct: libPct });
+    if (demLibPactActive) {
+      results.push({ party: "dem_lib", pct: demPct + libPct });
+    } else {
+      results.push({ party: "dem", pct: demPct });
+      if (Q.liberal_split) {
+        results.push({ party: "lib", pct: libPct });
+      }
     }
+
     if (Q.radical_split) {
       results.push({ party: "rad", pct: radPct });
     }
@@ -120,27 +127,41 @@ on-arrival: {!
 
     let repSeats = 0, demSeats = 0, libSeats = 0, radSeats = 0, otherSeats = 0;
 
-    function addSeat(party) {
-      if (party === "rep") repSeats++;
-      else if (party === "dem") demSeats++;
-      else if (party === "lib") libSeats++;
-      else if (party === "rad") radSeats++;
-      else otherSeats++;
+    // === Seat Allocation ===
+    function addSeats(party, count) {
+
+      if (party === "dem_lib") {
+        let pactVotes = demVotes + libVotes;
+        let demAllocation = pactVotes > 0 ? Math.round(count * (demVotes / pactVotes)) : 0;
+        let libAllocation = count - demAllocation;
+
+        demSeats += demAllocation;
+        libSeats += libAllocation;
+
+      } else {
+        for (let i = 0; i < count; i++) {
+          if (party === "rep") repSeats++;
+          else if (party === "dem") demSeats++;
+          else if (party === "lib") libSeats++;
+          else if (party === "rad") radSeats++;
+          else otherSeats++;
+        }
+      }
     }
 
-    // === Seat Allocation Logic ===
+    // === Apply existing Senate rules ===
     if (first.pct >= 66) {
-      addSeat(first.party);
-      addSeat(first.party);
+      addSeats(first.party, 2);
+
     } else if (first.pct >= 55 && (first.pct - second.pct) > 10) {
-      addSeat(first.party);
-      addSeat(first.party);
+      addSeats(first.party, 2);
+
     } else if ((first.pct - second.pct) <= 12) {
-      addSeat(first.party);
-      addSeat(second.party);
+      addSeats(first.party, 1);
+      addSeats(second.party, 1);
+
     } else {
-      addSeat(first.party);
-      addSeat(first.party);
+      addSeats(first.party, 2);
     }
 
     Q.rep_senate_r += repSeats;

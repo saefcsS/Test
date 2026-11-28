@@ -72,7 +72,9 @@ for (let state of Q.states) {
   }
 }
 
+
 // === 3. Allocate seats using cube law ===
+
 let totalVotes = repVotes + demVotes + libVotes + radVotes + otherVotes;
 
 let totalSeats;
@@ -90,6 +92,13 @@ if (Q.year == 1866) {
     totalSeats = Q.house_total_seat_1876;
 }
 
+let demLibPactActive =
+    Q.dem_lib_pact == 1 &&
+    Q.dem_lib_merged != 1 &&
+    Q.liberal_split == 1;
+
+Q.dem_lib_pact_active = demLibPactActive ? 1 : 0;
+
 let repShare = repVotes / totalVotes;
 let demShare = demVotes / totalVotes;
 let libShare = libVotes / totalVotes;
@@ -97,17 +106,36 @@ let radShare = radVotes / totalVotes;
 let otherShare = otherVotes / totalVotes;
 
 let repPower = Math.pow(repShare, 3);
-let demPower = Math.pow(demShare, 3);
-let libPower = Q.liberal_split ? Math.pow(libShare, 3) * 1.10 : 0;
 let radPower = Q.radical_split ? Math.pow(radShare, 3) * 1.10 : 0;
 let otherPower = Math.pow(otherShare, 3);
 
-let powerTotal = repPower + demPower + libPower + radPower + otherPower;
+let demPower = demLibPactActive ? 0 : Math.pow(demShare, 3);
+
+let libPower = (Q.liberal_split && !demLibPactActive)? Math.pow(libShare, 3) * 1.10: 0;
+
+let demLibPower = demLibPactActive ? Math.pow(demShare + libShare, 3) * 1.10: 0;
+
+let powerTotal = repPower + demPower + libPower + demLibPower + radPower + otherPower;
 
 let repSeats = Math.floor((repPower / powerTotal) * totalSeats);
-let demSeats = Math.floor((demPower / powerTotal) * totalSeats);
-let libSeats = Q.liberal_split ? Math.floor((libPower / powerTotal) * totalSeats) : 0;
-let radSeats = Q.radical_split ? Math.floor((radPower / powerTotal) * totalSeats) : 0;
+let radSeats = Q.radical_split ? Math.floor((radPower / powerTotal) * totalSeats): 0;
+
+let demSeats = 0;
+let libSeats = 0;
+
+if (demLibPactActive) 
+{  
+  let pactSeats = Math.floor((demLibPower / powerTotal) * totalSeats);
+  let pactVotes = demVotes + libVotes;
+  demSeats = pactVotes > 0 ? Math.round(pactSeats * (demVotes / pactVotes)): 0;
+  libSeats = pactSeats - demSeats;
+} 
+else 
+{
+  demSeats = Math.floor((demPower / powerTotal) * totalSeats);
+  libSeats = Q.liberal_split ? Math.floor((libPower / powerTotal) * totalSeats): 0;
+}
+
 let otherSeats = totalSeats - repSeats - demSeats - libSeats - radSeats;
 
 Q.rep_r = repSeats;

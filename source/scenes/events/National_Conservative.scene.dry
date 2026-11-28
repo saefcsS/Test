@@ -42,6 +42,8 @@ on-arrival: {!
 
     Q.dem_r += Q.lib_r;
     Q.lib_r = 0;
+    Q.dem_senate_r += Q.lib_senate_r;
+    Q.lib_senate_r = 0;
     Q.workers_dem += Q.workers_lib;
     Q.workers_lib = 0;
     Q.rural_dem += Q.rural_lib;
@@ -71,7 +73,7 @@ The <span style="color: #c00000;">**Republicans**</span> now face a reorganized 
 @ncp_electoral_fusion
 view-if: ncp_consolidation_score > 5 and ncp_consolidation_score < 25
 title: An Alliance, Not a Marriage
-on-arrival: liberal_courtship += 8; dem_reform_strength += 4; liberal_strength += 2
+on-arrival: liberal_courtship += 8; dem_reform_strength += 4; liberal_strength += 2; dem_lib_pact = 1
 
 No formal merger emerges. Too many <span style="color: #DAA520;">**Liberal Republicans**</span> still distrust the Democratic name, while some <span style="color: #4682B4;">**reform Democrats**</span> remain wary of sharing their party with men who spent years attacking it.
 
