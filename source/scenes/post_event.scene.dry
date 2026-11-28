@@ -161,6 +161,23 @@ for (let state of Q.states) {
     }
 }
 
+// Convert projected votes into national vote shares
+let totalVotesHouse = repVotesHouse + demVotesHouse + libVotesHouse + radVotesHouse + otherVotesHouse;
+
+if (totalVotesHouse > 0) {
+    var repShareHouse = repVotesHouse / totalVotesHouse;
+    var demShareHouse = demVotesHouse / totalVotesHouse;
+    var libShareHouse = libVotesHouse / totalVotesHouse;
+    var radShareHouse = radVotesHouse / totalVotesHouse;
+    var otherShareHouse = otherVotesHouse / totalVotesHouse;
+} else {
+    var repShareHouse = 0;
+    var demShareHouse = 0;
+    var libShareHouse = 0;
+    var radShareHouse = 0;
+    var otherShareHouse = 0;
+}
+
 // Cube law proportional allocation (matches house_election.scene.dry)
 let demLibPactActive = Q.dem_lib_pact == 1 && Q.ncp_founded != 1 && Q.liberal_split == 1;
 
@@ -270,6 +287,7 @@ for (let state of Q.states) {
     let libPct = (libVotes / totalVotes) * 100;
     let radPct = (radVotes / totalVotes) * 100;
     let otherPct = (otherVotes / totalVotes) * 100;
+    
 
 
     // === Electoral Pact Standings ===
