@@ -20,7 +20,6 @@ on-departure: next_dixie_election_year += 2; next_dixie_election_time = time + 2
 - @Dixie: Let's see the results
 
 @Dixie
-@Dixie
 on-arrival: {!
 
 Q.southern_states = ['VA', 'NC', 'SC', 'GA', 'AL', 'FL', 'MS', 'AR', 'TX', 'LA', 'TN'];
