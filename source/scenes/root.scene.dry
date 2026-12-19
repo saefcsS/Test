@@ -121,7 +121,7 @@ Q.national_conservative_strength = 0;
 Q.ncp_founded = 0;
 Q.dem_lib_pact = 0;
 Q.dem_color = "#0015bc";
-Q.dem_name = "Democrats"
+Q.dem_name = "Democrats";
 
 // paramilitary groups
 Q.kkk_strength = 1;

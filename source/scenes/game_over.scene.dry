@@ -96,7 +96,7 @@ if (Q.Winner_68 === Q.Winner_72 && Q.Winner_72 === Q.president)
 {
     this.achieve("subjects");
 }
-if(Q.majority_lost == 1);
+if (Q.majority_lost != 1)
 {
     this.achieve("unbroken_coalition");
 }

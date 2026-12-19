@@ -15,8 +15,11 @@ on-departure: next_dixie_election_year += 2; next_dixie_election_time = time + 2
 
 [? if amnesty_act = 1 : The Amnesty Act has restored political rights to nearly all former Confederates. Their votes now count in full - and the political balance of the South is shifting accordingly. ?]
 
-- @Dixie: Lets see the results
+[? if liberal_split = 1 : The <span style="color: #DAA520;">**Liberal Republicans**</span> are running their own candidates in several states. ?][? if radical_split = 1 : The <span style="color: #7A1F5C;">**Radical Republicans**</span> have broken from the regular organization and field their own slates. ?][? if liberal_split = 1 or radical_split = 1 : With the Republican vote divided, the <span style="color: [+ dem_color+];">**[+ dem_name +]**</span> see an opening to win states they could not carry in a straight contest. ?]
 
+- @Dixie: Let's see the results
+
+@Dixie
 @Dixie
 on-arrival: {!
 
@@ -28,23 +31,30 @@ let stateSeats = {
 };
 
 let confederateSuppression = 0;
-if (Q.Johnson_plan != 1) 
+if (Q.Radical_plan == 1)
 {
-    confederateSuppression = (Q.amnesty_act == 1) ? 0 : 0.45;
+    confederateSuppression = 0.55;
 }
-else if (Q.Radical_plan == 1) 
+else if (Q.Moderate_plan == 1)
 {
-    confederateSuppression = (Q.amnesty_act == 1) ? 0 : 0.55;
-} 
-else (Q.Moderate_plan == 1) 
-{
-    confederateSuppression = (Q.amnesty_act == 1) ? 0 : 0.30;
+    confederateSuppression = 0.30;
 }
+else
+{
+    confederateSuppression = 0.05;
+}
+
+if (Q.amnesty_act == 1) confederateSuppression = 0;
+
+let liberalActive = Q.liberal_split == 1;
+let radicalActive = Q.radical_split == 1;
 
 for (let state of Q.southern_states) {
 
   let repVotes = 0;
   let demVotes = 0;
+  let libVotes = 0;
+  let radVotes = 0;
 
   for (let cls of Q.classes) {
 
@@ -60,14 +70,20 @@ for (let state of Q.southern_states) {
 
     let localRep = Q[state + "_" + cls + "_rep"] || 0;
     let localDem = Q[state + "_" + cls + "_dem"] || 0;
+    let localLib = Q[state + "_" + cls + "_lib"] || 0;
+    let localRad = Q[state + "_" + cls + "_rad"] || 0;
 
     let nationalRep = Q[cls + "_rep"] || 0;
     let nationalDem = Q[cls + "_dem"] || 0;
+    let nationalLib = Q[cls + "_lib"] || 0;
+    let nationalRad = Q[cls + "_rad"] || 0;
 
     let adjRep = 0.75 * localRep + 0.25 * nationalRep;
     let adjDem = 0.75 * localDem + 0.25 * nationalDem;
+    let adjLib = liberalActive ? (0.75 * localLib + 0.25 * nationalLib) : 0;
+    let adjRad = radicalActive ? (0.75 * localRad + 0.25 * nationalRad) : 0;
 
-    let total = adjRep + adjDem;
+    let total = adjRep + adjDem + adjLib + adjRad;
     if (total === 0) continue;
 
     let clsPop = pop;
@@ -79,44 +95,74 @@ for (let state of Q.southern_states) {
 
     repVotes += clsPop * (adjRep / total);
     demVotes += clsPop * (adjDem / total);
+    libVotes += clsPop * (adjLib / total);
+    radVotes += clsPop * (adjRad / total);
   }
 
-  let totalVotes = repVotes + demVotes;
+  let totalVotes = repVotes + demVotes + libVotes + radVotes;
   if (totalVotes === 0) continue;
 
-  let repPct = (repVotes / totalVotes) * 100;
+  // Everything that is not the Conservative/Democratic vote is the Unionist block.
+  // The shifts below act on the whole block, which is then divided among its factions.
+  let unionistVotes = repVotes + libVotes + radVotes;
+  let unionistPct = (unionistVotes / totalVotes) * 100;
 
   // State loyalty (occupation, judicial reform, violence, amendments) pulls the
   // result toward or away from Republican strength, on top of the raw demographic math.
-  repPct += ((Q[state + "_loyalty"] || 50) - 50) * 0.3;
-  repPct -= Math.min(8, (Q[state + "_redemption_strength"] || 0) * 0.08);
+  unionistPct += ((Q[state + "_loyalty"] || 50) - 50) * 0.3;
+  unionistPct -= Math.min(8, (Q[state + "_redemption_strength"] || 0) * 0.08);
 
   // Incumbency/momentum - states don't flip from scratch every cycle
-  repPct += (Q[state + "_gub_winner"] === "rep") ? 2 : (Q[state + "_gub_winner"] === "dem" ? -2 : 0);
+  unionistPct += (Q[state + "_gub_winner"] === "rep") ? 2 : (Q[state + "_gub_winner"] === "dem" ? -2 : 0);
 
   // election-day noise
-  repPct += (Math.random() * 8) - 4;
-  repPct = Math.max(1, Math.min(99, repPct));
-  let demPct = 100 - repPct;
+  unionistPct += (Math.random() * 8) - 4;
+  unionistPct = Math.max(1, Math.min(99, unionistPct));
 
-  let gubWinner = repPct >= demPct ? "rep" : "dem";
+  let demPct = 100 - unionistPct;
 
-  Q[state + "_gub_winner"] = gubWinner;
+  // Each faction's share of the Unionist block
+  let repShare = unionistVotes > 0 ? repVotes / unionistVotes : 1;
+  let libShare = unionistVotes > 0 ? libVotes / unionistVotes : 0;
+  let radShare = unionistVotes > 0 ? radVotes / unionistVotes : 0;
+
+  let repPct = unionistPct * repShare;
+  let libPct = unionistPct * libShare;
+  let radPct = unionistPct * radShare;
+
+  // Governor: whoever has the most votes, with ties going to the Republicans
+  let gubParty = "rep";
+  let gubBest = repPct;
+  if (libPct > gubBest) { gubParty = "lib"; gubBest = libPct; }
+  if (radPct > gubBest) { gubParty = "rad"; gubBest = radPct; }
+  if (demPct > gubBest) { gubParty = "dem"; }
+
+  Q[state + "_gub_party"] = gubParty;
+  // Other scenes only care which side holds the governorship
+  Q[state + "_gub_winner"] = (gubParty === "dem") ? "dem" : "rep";
   Q[state + "_gub_rep_pct"] = repPct.toFixed(1);
   Q[state + "_gub_dem_pct"] = demPct.toFixed(1);
+  Q[state + "_gub_lib_pct"] = libPct.toFixed(1);
+  Q[state + "_gub_rad_pct"] = radPct.toFixed(1);
 
   // legislature: same blended share, own independent noise roll
-  let legRepPct = repPct + ((Math.random() * 10) - 5);
-  legRepPct = Math.max(1, Math.min(99, legRepPct));
+  let legUnionistPct = unionistPct + ((Math.random() * 10) - 5);
+  legUnionistPct = Math.max(1, Math.min(99, legUnionistPct));
 
   let seats = stateSeats[state] || 100;
-  let repSeats = Math.round(seats * (legRepPct / 100));
-  let demSeats = seats - repSeats;
-  let legWinner = repSeats >= demSeats ? "rep" : "dem";
+  let unionistSeats = Math.round(seats * (legUnionistPct / 100));
+  let demSeats = seats - unionistSeats;
 
-  Q[state + "_leg_winner"] = legWinner;
+  let repSeats = Math.round(unionistSeats * repShare);
+  let libSeats = Math.round(unionistSeats * libShare);
+  let radSeats = unionistSeats - repSeats - libSeats;
+  if (radSeats < 0) { libSeats += radSeats; radSeats = 0; }
+
+  Q[state + "_leg_winner"] = unionistSeats >= demSeats ? "rep" : "dem";
   Q[state + "_leg_rep_seats"] = repSeats;
   Q[state + "_leg_dem_seats"] = demSeats;
+  Q[state + "_leg_lib_seats"] = libSeats;
+  Q[state + "_leg_rad_seats"] = radSeats;
   Q[state + "_leg_total_seats"] = seats;
 }
 
@@ -124,13 +170,14 @@ for (let state of Q.southern_states) {
 on-display: {!
 
 var DixieMap = {
-  draw: function(opts) {
+  draw: (opts) => {
     var container = document.querySelector(opts.container);
     if (!container) return;
 
     var results = opts.results || {};
-    var partyColors = Object.assign({ unknown: "#a0a0a0" }, opts.partyColors || {});
-    var partyLabel = opts.partyLabel || { rep: "Rep", dem: "Dem" };
+    var parties = opts.parties || ["rep", "dem"];
+    var colors = opts.colors || {};
+    var labels = opts.labels || {};
 
     container.innerHTML = `
       <svg version="1.2" viewBox="0 0 284 184" width="284" height="184" id="svg1" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
@@ -179,36 +226,45 @@ var DixieMap = {
     var legParliamentSVG = container.querySelector("#dixie-leg-parliament");
     var legResultsEl = container.querySelector("#dixie-leg-results");
 
-    // --- pie chart for governor's race (kept hand-built; d3-parliament is
-    // seat-based and isn't meant for a two-slice pie) ---
-    function drawPie(svgEl, repPct, demPct, repColor, demColor) {
-      var repDeg = (repPct / 100) * 360;
-      function point(deg, r) {
-        var rad = (deg - 90) * Math.PI / 180;
-        return [50 + r * Math.cos(rad), 50 + r * Math.sin(rad)];
+    let drawPie = (svgEl, slices) => {
+      let total = 0;
+      for (let slice of slices) total += slice.pct;
+      if (total <= 0) {
+        svgEl.innerHTML = "";
+        return;
       }
-      var p1 = point(0, 45);
-      var p2 = point(repDeg, 45);
-      var largeArc = repDeg > 180 ? 1 : 0;
-      var repPath = "M50,50 L" + p1[0] + "," + p1[1] + " A45,45 0 " + largeArc + " 1 " + p2[0] + "," + p2[1] + " Z";
-      var p3 = point(repDeg, 45);
-      var p4 = point(360, 45);
-      var largeArc2 = (360 - repDeg) > 180 ? 1 : 0;
-      var demPath = "M50,50 L" + p3[0] + "," + p3[1] + " A45,45 0 " + largeArc2 + " 1 " + p4[0] + "," + p4[1] + " Z";
 
-      svgEl.innerHTML =
-        '<path d="' + repPath + '" fill="' + repColor + '"></path>' +
-        '<path d="' + demPath + '" fill="' + demColor + '"></path>';
-    }
+      let html = "";
+      let start = 0;
+      for (let slice of slices) {
+        if (slice.pct <= 0) continue;
+        let sweep = (slice.pct / total) * 360;
+        if (sweep >= 359.9) {
+          html += '<circle cx="50" cy="50" r="45" fill="' + slice.color + '"></circle>';
+          break;
+        }
+        let end = start + sweep;
+        let startRad = (start - 90) * Math.PI / 180;
+        let endRad = (end - 90) * Math.PI / 180;
+        let x1 = 50 + 45 * Math.cos(startRad);
+        let y1 = 50 + 45 * Math.sin(startRad);
+        let x2 = 50 + 45 * Math.cos(endRad);
+        let y2 = 50 + 45 * Math.sin(endRad);
+        let largeArc = sweep > 180 ? 1 : 0;
+        html += '<path d="M50,50 L' + x1 + ',' + y1 + ' A45,45 0 ' + largeArc + ' 1 ' + x2 + ',' + y2 + ' Z" fill="' + slice.color + '"></path>';
+        start = end;
+      }
+      svgEl.innerHTML = html;
+    };
 
-    // --- legislature seats via d3-parliament.js ---
-    function drawParliament(svgEl, repSeats, demSeats, repColor, demColor) {
-      var data = [
-        { id: "rep", seats: repSeats, color: repColor, outline: "var(--content-bg-color)" },
-        { id: "dem", seats: demSeats, color: demColor, outline: "var(--content-bg-color)" },
-      ];
+    let drawParliament = (svgEl, seatMap) => {
+      let data = [];
+      for (let party of parties) {
+        if ((seatMap[party] || 0) <= 0) continue;
+        data.push({ id: party, seats: seatMap[party], color: colors[party], outline: "var(--content-bg-color)" });
+      }
 
-      var chart = d3.parliament().width(140);
+      let chart = d3.parliament().width(140);
       chart.update.animate(false);   // no transition lag while hovering between states
       chart.enter.smallToBig(false);
       chart.enter.fromCenter(false);
@@ -216,79 +272,113 @@ var DixieMap = {
       chart.exit.toCenter(false);
 
       d3.select(svgEl).datum(data).call(chart);
-    }
+    };
 
-    function resultRow(label, pctOrSeats, color) {
-      return '<div class="et-row"><span class="et-swatch" style="background-color:' + color + ';"></span>' + label + ' ' + pctOrSeats + '</div>';
-    }
+    let resultRow = (label, value, color) => {
+      return '<div class="et-row"><span class="et-swatch" style="background-color:' + color + ';"></span>' + label + ' ' + value + '</div>';
+    };
 
     var paths = container.querySelectorAll("path[id]");
-    paths.forEach(function(path) {
+    paths.forEach((path) => {
       var stateId = path.id;
       if (stateId === "Outline") return;
       var stateResults = results[stateId];
-      var winner = stateResults ? stateResults.gubWinner : null;
-      path.style.fill = winner ? partyColors[winner] : partyColors.unknown;
+      var winner = stateResults ? stateResults.gubParty : null;
+      path.style.fill = winner ? colors[winner] : colors.unknown;
 
       if (!stateResults) return;
 
-      var repColor = partyColors.rep;
-      var demColor = partyColors.dem;
-
-      path.addEventListener("mouseenter", function() {
+      path.addEventListener("mouseenter", () => {
         titleEl.textContent = stateId;
 
-        drawPie(gubPieSVG, stateResults.gubRepPct, stateResults.gubDemPct, repColor, demColor);
-        gubResultsEl.innerHTML =
-          resultRow(partyLabel.rep, stateResults.gubRepPct + "%", repColor) +
-          resultRow(partyLabel.dem, stateResults.gubDemPct + "%", demColor);
+        let slices = [];
+        let gubRows = "";
+        let legRows = "";
+        for (let party of parties) {
+          slices.push({ pct: stateResults.gubPct[party], color: colors[party] });
+          gubRows += resultRow(labels[party], stateResults.gubPct[party].toFixed(1) + "%", colors[party]);
+          legRows += resultRow(labels[party], stateResults.legSeats[party] + " seats", colors[party]);
+        }
 
-        drawParliament(legParliamentSVG, stateResults.legRepSeats, stateResults.legDemSeats, repColor, demColor);
-        legResultsEl.innerHTML =
-          resultRow(partyLabel.rep, stateResults.legRepSeats + " seats", repColor) +
-          resultRow(partyLabel.dem, stateResults.legDemSeats + " seats", demColor);
+        drawPie(gubPieSVG, slices);
+        gubResultsEl.innerHTML = gubRows;
+
+        drawParliament(legParliamentSVG, stateResults.legSeats);
+        legResultsEl.innerHTML = legRows;
 
         tooltip.style.display = "block";
       });
 
-      path.addEventListener("mousemove", function(e) {
+      path.addEventListener("mousemove", (e) => {
         tooltip.style.left = (e.clientX + 16) + "px";
         tooltip.style.top = (e.clientY + 16) + "px";
       });
 
-      path.addEventListener("mouseleave", function() {
+      path.addEventListener("mouseleave", () => {
         tooltip.style.display = "none";
       });
     });
   },
 };
 
-function drawMap() {
-  var results = {};
-  Q.southern_states.forEach(function(state) {
-    results[state] = {
-      gubWinner: Q[state + "_gub_winner"],
-      gubRepPct: Q[state + "_gub_rep_pct"],
-      gubDemPct: Q[state + "_gub_dem_pct"],
-      legRepSeats: Q[state + "_leg_rep_seats"],
-      legDemSeats: Q[state + "_leg_dem_seats"],
-    };
-  });
+let parties = ["rad", "rep", "lib", "dem"].filter((party) => {
+  if (party === "lib") return Q.liberal_split == 1;
+  if (party === "rad") return Q.radical_split == 1;
+  return true;
+});
 
-  DixieMap.draw({
-    container: "#Dixie-map",
-    partyColors: {
-      rep: "#c00000",
-      dem: "#0015bc",
+let colors = {
+  rep: "#c00000",
+  dem: Q.dem_color || "#0015bc",
+  lib: "#DAA520",
+  rad: "#7A1F5C",
+  unknown: "#a0a0a0",
+};
+
+let labels = {
+  rep: "Republicans",
+  dem: Q.dem_name || "Democrats",
+  lib: "Liberal Republicans",
+  rad: "Radical Republicans",
+};
+
+let results = {};
+for (let state of Q.southern_states) {
+  results[state] = {
+    gubParty: Q[state + "_gub_party"] || Q[state + "_gub_winner"],
+    gubPct: {
+      rep: Number(Q[state + "_gub_rep_pct"]) || 0,
+      dem: Number(Q[state + "_gub_dem_pct"]) || 0,
+      lib: Number(Q[state + "_gub_lib_pct"]) || 0,
+      rad: Number(Q[state + "_gub_rad_pct"]) || 0,
     },
-    partyLabel: { rep: "Republicans", dem: "Democrats" },
-    results: results,
-  });
+    legSeats: {
+      rep: Q[state + "_leg_rep_seats"] || 0,
+      dem: Q[state + "_leg_dem_seats"] || 0,
+      lib: Q[state + "_leg_lib_seats"] || 0,
+      rad: Q[state + "_leg_rad_seats"] || 0,
+    },
+  };
 }
 
-drawMap();
+DixieMap.draw({
+  container: "#Dixie-map",
+  parties: parties,
+  colors: colors,
+  labels: labels,
+  results: results,
+});
 
-drawMap();
+// Legend under the map
+let legend = document.querySelector("#Dixie-legend");
+if (legend) {
+  let legendHtml = "";
+  for (let party of parties) {
+    legendHtml += '<span style="margin: 0 0.6em; white-space: nowrap;"><span class="et-swatch" style="background-color:' + colors[party] + ';"></span> ' + labels[party] + '</span>';
+  }
+  legend.innerHTML = legendHtml;
+  legend.style.textAlign = "center";
+}
 
 !}
 
@@ -297,29 +387,4 @@ drawMap();
 
 {!<div id="Dixie-map"></div>!}
 
-{!<table>!}
-{!<tr><td>State</td><td>Governor</td><td>Legislature</td></tr>!}
-
-{!<tr><td>Virginia</td><td>!}[? if VA_gub_winner = "rep" : Republican ?][? if VA_gub_winner = "dem" : Democrat ?] ([+ VA_gub_rep_pct +]%–[+ VA_gub_dem_pct +]%){!</td><td>!}[? if VA_leg_winner = "rep" : Republican ?][? if VA_leg_winner = "dem" : Democrat ?] ([+ VA_leg_rep_seats +]–[+ VA_leg_dem_seats +]){!</td></tr>!}
-
-{!<tr><td>North Carolina</td><td>!}[? if NC_gub_winner = "rep" : Republican ?][? if NC_gub_winner = "dem" : Democrat ?] ([+ NC_gub_rep_pct +]%–[+ NC_gub_dem_pct +]%){!</td><td>!}[? if NC_leg_winner = "rep" : Republican ?][? if NC_leg_winner = "dem" : Democrat ?] ([+ NC_leg_rep_seats +]–[+ NC_leg_dem_seats +]){!</td></tr>!}
-
-{!<tr><td>South Carolina</td><td>!}[? if SC_gub_winner = "rep" : Republican ?][? if SC_gub_winner = "dem" : Democrat ?] ([+ SC_gub_rep_pct +]%–[+ SC_gub_dem_pct +]%){!</td><td>!}[? if SC_leg_winner = "rep" : Republican ?][? if SC_leg_winner = "dem" : Democrat ?] ([+ SC_leg_rep_seats +]–[+ SC_leg_dem_seats +]){!</td></tr>!}
-
-{!<tr><td>Georgia</td><td>!}[? if GA_gub_winner = "rep" : Republican ?][? if GA_gub_winner = "dem" : Democrat ?] ([+ GA_gub_rep_pct +]%–[+ GA_gub_dem_pct +]%){!</td><td>!}[? if GA_leg_winner = "rep" : Republican ?][? if GA_leg_winner = "dem" : Democrat ?] ([+ GA_leg_rep_seats +]–[+ GA_leg_dem_seats +]){!</td></tr>!}
-
-{!<tr><td>Alabama</td><td>!}[? if AL_gub_winner = "rep" : Republican ?][? if AL_gub_winner = "dem" : Democrat ?] ([+ AL_gub_rep_pct +]%–[+ AL_gub_dem_pct +]%){!</td><td>!}[? if AL_leg_winner = "rep" : Republican ?][? if AL_leg_winner = "dem" : Democrat ?] ([+ AL_leg_rep_seats +]–[+ AL_leg_dem_seats +]){!</td></tr>!}
-
-{!<tr><td>Florida</td><td>!}[? if FL_gub_winner = "rep" : Republican ?][? if FL_gub_winner = "dem" : Democrat ?] ([+ FL_gub_rep_pct +]%–[+ FL_gub_dem_pct +]%){!</td><td>!}[? if FL_leg_winner = "rep" : Republican ?][? if FL_leg_winner = "dem" : Democrat ?] ([+ FL_leg_rep_seats +]–[+ FL_leg_dem_seats +]){!</td></tr>!}
-
-{!<tr><td>Mississippi</td><td>!}[? if MS_gub_winner = "rep" : Republican ?][? if MS_gub_winner = "dem" : Democrat ?] ([+ MS_gub_rep_pct +]%–[+ MS_gub_dem_pct +]%){!</td><td>!}[? if MS_leg_winner = "rep" : Republican ?][? if MS_leg_winner = "dem" : Democrat ?] ([+ MS_leg_rep_seats +]–[+ MS_leg_dem_seats +]){!</td></tr>!}
-
-{!<tr><td>Arkansas</td><td>!}[? if AR_gub_winner = "rep" : Republican ?][? if AR_gub_winner = "dem" : Democrat ?] ([+ AR_gub_rep_pct +]%–[+ AR_gub_dem_pct +]%){!</td><td>!}[? if AR_leg_winner = "rep" : Republican ?][? if AR_leg_winner = "dem" : Democrat ?] ([+ AR_leg_rep_seats +]–[+ AR_leg_dem_seats +]){!</td></tr>!}
-
-{!<tr><td>Texas</td><td>!}[? if TX_gub_winner = "rep" : Republican ?][? if TX_gub_winner = "dem" : Democrat ?] ([+ TX_gub_rep_pct +]%–[+ TX_gub_dem_pct +]%){!</td><td>!}[? if TX_leg_winner = "rep" : Republican ?][? if TX_leg_winner = "dem" : Democrat ?] ([+ TX_leg_rep_seats +]–[+ TX_leg_dem_seats +]){!</td></tr>!}
-
-{!<tr><td>Louisiana</td><td>!}[? if LA_gub_winner = "rep" : Republican ?][? if LA_gub_winner = "dem" : Democrat ?] ([+ LA_gub_rep_pct +]%–[+ LA_gub_dem_pct +]%){!</td><td>!}[? if LA_leg_winner = "rep" : Republican ?][? if LA_leg_winner = "dem" : Democrat ?] ([+ LA_leg_rep_seats +]–[+ LA_leg_dem_seats +]){!</td></tr>!}
-
-{!<tr><td>Tennessee</td><td>!}[? if TN_gub_winner = "rep" : Republican ?][? if TN_gub_winner = "dem" : Democrat ?] ([+ TN_gub_rep_pct +]%–[+ TN_gub_dem_pct +]%){!</td><td>!}[? if TN_leg_winner = "rep" : Republican ?][? if TN_leg_winner = "dem" : Democrat ?] ([+ TN_leg_rep_seats +]–[+ TN_leg_dem_seats +]){!</td></tr>!}
-
-{!</table>!}
+{!<div id="Dixie-legend"></div>!}

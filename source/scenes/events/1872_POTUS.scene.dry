@@ -220,7 +220,17 @@ else if (Q.libEVTotal >= majority) Q.potus_winner = "lib";
 else if (Q.radEVTotal >= majority) Q.potus_winner = "rad";
 else Q.potus_winner = "house";
 
-if((Q.libEVTotal <= 100) || (Q.rep.lib >= 60))
+let popTotals = { rep: 0, dem: 0, lib: 0, rad: 0 };
+
+popTotals.rep += votes.rep;
+popTotals.dem += votes.dem;
+popTotals.lib += votes.lib;
+popTotals.rad += votes.rad;
+
+let popTotal = popTotals.rep + popTotals.dem + popTotals.lib + popTotals.rad;
+Q.lib_popular_pct = popTotal > 0 ? Math.round((popTotals.lib / popTotal) * 1000) / 10 : 0;
+
+if (Q.libEVTotal <= 100 || Q.lib_popular_pct < 40)
 {
   Q.liberal_reunion_triggered = 1;
 }
