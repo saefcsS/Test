@@ -22,7 +22,6 @@ on-arrival: {!
         Q.speaker_control = "contested";
     }
 
-    // In a contested House, the largest minor bloc decides who gets the gavel
     Q.speaker_kingmaker = "";
     if (Q.speaker_control === "contested") {
         if (Q.liberal_split == 1 && Q.lib_r > Q.rad_r && Q.lib_r >= Q.other_r) {
@@ -61,7 +60,7 @@ on-arrival: {!
 @Colfax
 title: Schuyler Colfax (Indiana)
 subtitle: [? if speaker = "Colfax" : Currently serving: retain him ?][? if speaker != "Colfax" : Moderate Republican. Affable, well-liked across factions. ?]
-view-if: year <= 1869 and speaker_control != "dem"
+view-if: year <= 1869 and speaker_control != "dem" and speaker != "Colfax"
 on-arrival: {!
     let wasSpeaker = (Q.speaker === "Colfax");
     Q.speaker = "Colfax";
@@ -88,20 +87,12 @@ on-arrival: {!
 !}
 go-to: speaker_end
 
-Schuyler Colfax, the "Smiler," is elected Speaker. His warmth and his talent for building consensus have made him popular across the party's <span style="color: #9D2933;">**moderate**</span> and <span style="color: #B5651D;">**conservative**</span> wings, and few members have a bad word to say about him.
-
-[? if radical_split = 0 : The <span style="color: #7A1F5C;">**Radicals**</span> tolerate him, if they do not love him. ?]
-
-[? if radical_split = 1 : The breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> has no particular love for him either, though he is no longer their problem to solve. ?]
-
-[? if speaker = "Colfax" : Colfax continues his tenure, and the House settles back into its familiar rhythms under his steady hand. ?]
-
-His allies on Ways and Means will smooth the path for tariff legislation.
+Schuyler Colfax, the "Smiler," is elected Speaker. His warmth and his talent for building consensus have made him popular across the party's <span style="color: #9D2933;">**moderate**</span> and <span style="color: #B5651D;">**conservative**</span> wings, and few members have a bad word to say about him. [? if radical_split = 0 : The <span style="color: #7A1F5C;">**Radicals**</span> tolerate him, if they do not love him. ?][? if radical_split = 1 : The breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> has no particular love for him either, though he is no longer their problem to solve. ?][? if speaker = "Colfax" : Colfax continues his tenure, and the House settles back into its familiar rhythms under his steady hand. ?]
 
 @Stevens
 title: Thaddeus Stevens (Pennsylvania)
 subtitle: [? if speaker = "Stevens" : Currently serving ?][? if speaker != "Stevens" : Radical choice. Turns the speakership into a weapon for Reconstruction. ?]
-view-if: year <= 1868 and stevens_advisor = 1 and stevens_dead != 1 and radical_split = 0 and speaker_control = "rep"
+view-if: year <= 1868 and stevens_dead != 1 and radical_split = 0 and speaker_control = "rep" and speaker != "Stevens"
 on-arrival: {!
     let wasSpeaker = (Q.speaker === "Stevens");
     Q.speaker = "Stevens";
@@ -126,14 +117,12 @@ on-arrival: {!
 !}
 go-to: speaker_end
 
-Thaddeus Stevens takes the Speaker's chair like a force of nature. His iron grip on the floor and on committee assignments turns the chamber into an engine of Radical Reconstruction. The <span style="color: [+ dem_color+];">**[+ dem_name +]**</span> are apoplectic, the <span style="color: #B5651D;">**Conservative Republicans**</span> are alarmed, and the <span style="color: #7A1F5C;">**Radicals**</span> are finally satisfied.
-
-His allies on the Reconstruction Committee will move civil rights legislation at a speed no other Speaker could match.
+Thaddeus Stevens takes the Speaker's chair like a force of nature. His iron grip on the floor and on committee assignments turns the chamber into an engine of Radical Reconstruction. The <span style="color: [+ dem_color+];">**[+ dem_name +]**</span> are apoplectic, the <span style="color: #B5651D;">**Conservative Republicans**</span> are alarmed, and the <span style="color: #7A1F5C;">**Radicals**</span> are finally satisfied. His allies on the Reconstruction Committee will move civil rights legislation at a speed no other Speaker could match.
 
 @Blaine
 title: James Blaine (Maine)
 subtitle: [? if speaker = "Blaine" : Currently serving ?][? if speaker != "Blaine" : Ambitious moderate. Strong legislator, eye on the presidency. ?]
-view-if: year >= 1868 and speaker_control != "dem"
+view-if: year >= 1868 and speaker_control != "dem" and speaker != "Blaine"
 on-arrival: {!
     let wasSpeaker = (Q.speaker === "Blaine");
     Q.speaker = "Blaine";
@@ -161,14 +150,10 @@ go-to: speaker_end
 
 James Blaine of Maine takes the gavel. Energetic, politically cunning and already building a national following, he is a gifted floor manager who consolidates the <span style="color: #9D2933;">**moderate**</span> and <span style="color: #B5651D;">**conservative**</span> wings behind him almost at once.
 
-[? if speaker = "Blaine" : Blaine's grip on the chamber is firmer than ever. ?]
-
-His ambitions, however, reach well beyond the Speakership, and it would be wise to keep an eye on him.
-
 @Dawes
 title: Henry Dawes (Massachusetts)
 subtitle: [? if speaker = "Dawes" : Currently serving ?][? if speaker != "Dawes" : Fiscal conservative, known for probity and reform sympathies. ?]
-view-if: year >= 1867 and speaker_control != "dem"
+view-if: year >= 1867 and speaker_control != "dem" and speaker != "Dawes"
 on-arrival: {!
     let wasSpeaker = (Q.speaker === "Dawes");
     Q.speaker = "Dawes";
@@ -197,20 +182,14 @@ on-arrival: {!
 !}
 go-to: speaker_end
 
-Henry Dawes brings a reputation for financial integrity and reform sympathies to the Speakership. His selection satisfies the <span style="color: #B5651D;">**conservative**</span> and <span style="color: #DAA520;">**liberal**</span> factions, who see in him a counterweight to Radical excess.
+Henry Dawes brings a reputation for financial integrity and reform sympathies to the Speakership. His selection satisfies the <span style="color: #B5651D;">**conservative**</span> and <span style="color: #DAA520;">**liberal**</span> factions, who see in him a counterweight to Radical excess. [? if radical_split = 0 : The <span style="color: #7A1F5C;">**Radicals**</span> distrust him. ?][? if radical_split = 1 : The breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> distrusts him, and is unsurprised that the regular organization would pick a counterweight to everything it stood for. ?]
 
-[? if radical_split = 0 : The <span style="color: #7A1F5C;">**Radicals**</span> distrust him. ?]
-
-[? if radical_split = 1 : The breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> distrusts him, and is unsurprised that the regular organization would pick a counterweight to everything it stood for. ?]
-
-Working men, sensing that he will not be their champion, drift slightly away from the party.
-
-His Speakership strengthens fiscal oversight and speeds currency and banking legislation through committee.
+Working men, sensing that he will not be their champion, drift slightly away from the party. His Speakership strengthens fiscal oversight and speeds currency and banking legislation through committee.
 
 @Garfield
 title: James A. Garfield (Ohio)
 subtitle: [? if speaker = "Garfield" : Currently serving ?][? if speaker != "Garfield" : Rising star. War hero, moderate Radical, skilled debater. ?]
-view-if: year >= 1869 and speaker_control != "dem"
+view-if: year >= 1869 and speaker_control != "dem" and speaker != "Garfield"
 on-arrival: {!
     let wasSpeaker = (Q.speaker === "Garfield");
     Q.speaker = "Garfield";
@@ -239,16 +218,12 @@ on-arrival: {!
 !}
 go-to: speaker_end
 
-James Garfield, the self-made man from Ohio and celebrated Union general, carries credibility with both the <span style="color: #7A1F5C;">**Radical**</span> and <span style="color: #9D2933;">**moderate**</span> wings. A gifted orator, he commands the floor with natural authority.
-
-[? if radical_split = 1 : Even the breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> regards him as one of the few men left in the regular organization it can still work with. ?]
-
-His broad appeal lowers factional friction and clears the way for Reconstruction-minded legislation.
+James Garfield, the self-made man from Ohio and celebrated Union general, carries credibility with both the <span style="color: #7A1F5C;">**Radical**</span> and <span style="color: #9D2933;">**moderate**</span> wings. A gifted orator, he commands the floor with natural authority. [? if radical_split = 1 : Even the breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> regards him as one of the few men left in the regular organization it can still work with. ?] His broad appeal lowers factional friction and clears the way for Reconstruction-minded legislation.
 
 @Washburne
 title: Elihu Washburne (Illinois)
 subtitle: [? if speaker = "Washburne" : Currently serving ?][? if speaker != "Washburne" : Reliably loyal, limited ambition, strong in foreign affairs. ?]
-view-if: year >= 1866 and year <= 1872 and speaker_control != "dem"
+view-if: year >= 1866 and year <= 1872 and speaker_control != "dem" and speaker != "Washburne"
 on-arrival: {!
     let wasSpeaker = (Q.speaker === "Washburne");
     Q.speaker = "Washburne";
@@ -275,9 +250,7 @@ on-arrival: {!
 !}
 go-to: speaker_end
 
-Elihu Washburne, a close political ally of Grant from Illinois, takes the gavel. Reliable, unflashy, and content to serve the party rather than himself, he keeps the caucus orderly and the floor quiet.
-
-His long interest in foreign affairs opens new diplomatic avenues, and his friendship with the General keeps the House and the Executive on good terms.
+Elihu Washburne, a close political ally of Grant from Illinois, takes the gavel. Reliable, unflashy, and content to serve the party rather than himself, he keeps the caucus orderly and the floor quiet. His long interest in foreign affairs opens new diplomatic avenues, and his friendship with the General keeps the House and the Executive on good terms.
 
 @keep_speaker
 title: Retain [+ speaker +] as Speaker.
@@ -287,7 +260,6 @@ on-arrival: {!
     Q.moderate_dissent -= 1;
     Q.conservative_dissent -= 1;
 
-    // The Speaker keeps the same committee priority as before
     if (Q.speaker_boosted_committee === undefined || Q.speaker_boosted_committee === "") {
         Q.speaker_boosted_committee = "fiscal_policy";
         Q.speaker_boost_amount = 2;
@@ -343,8 +315,6 @@ The <span style="color: [+ dem_color+];">**[+ dem_name +]**</span> hold the Hous
 
 Our legislative agenda is now effectively blocked. Bills that reach the floor will be shaped by <span style="color: [+ dem_color+];">**[+ dem_name +]**</span> priorities, not ours.
 
-This is the price of losing the House. Reconstruction stalls, our chairmanships are stripped, and we can oppose but we cannot govern.
-
 @speaker_end
 title: Finish Voting
 on-arrival: {!
@@ -375,17 +345,3 @@ on-arrival: {!
 !}
 
 The election of [+ speaker +] as Speaker is complete.
-
-[? if speaker_control = "coalition" : The <span style="color: #DAA520;">**Liberal Republicans**</span> have delivered the votes we needed, and they will expect their price to be paid in committee seats and influence. ?]
-
-[? if speaker_control = "contested" and speaker_kingmaker = "liberal" : The <span style="color: #DAA520;">**Liberal Republicans**</span> have sold their votes dearly, and they leave with several chairmanships and a promise of influence. ?]
-
-[? if speaker_control = "contested" and speaker_kingmaker = "radical" : The <span style="color: #7A1F5C;">**Radical Republicans**</span> have named their price, and the party's moderates are not happy about the bargain. ?]
-
-[? if speaker_control = "contested" and speaker_kingmaker = "other" : The minor parties and independents have extracted patronage and committee seats in return for their votes, and the bargain was not a clean one. ?]
-
-[? if speaker_boosted_committee = "fiscal_policy" : The new Speaker's allies on Ways and Means will smooth the path for fiscal and tariff legislation. ?]
-[? if speaker_boosted_committee = "monetary_policy" : The new Speaker prioritizes currency and banking legislation, speeding it through committee. ?]
-[? if speaker_boosted_committee = "civil_rights" : The new Speaker assigns a Reconstruction Committee favorable to our agenda, speeding civil rights legislation through the House. ?]
-[? if speaker_boosted_committee = "judiciary" : The new Speaker keeps close watch on the courts and speeds judiciary reform through committee. ?]
-[? if speaker_boosted_committee = "" : The committees now answer to the <span style="color: [+ dem_color+];">**[+ dem_name +]**</span>, and none of our legislation will be speeded through. ?]
