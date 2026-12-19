@@ -237,8 +237,8 @@ on-display: {!
       {
         id: "democrats",
         seats: Math.round(Q.dem_senate_r),
-        color: "#0015BC",
-        outline: "#0015BC"
+        color: Q.dem_color,
+        outline: Q.dem_color
       },
       {
         id: "liberal_republicans",
@@ -301,7 +301,7 @@ go-to: house_makeup
 
 {!<tr><td><div class="box" style='background-color:#E3000F; outline: 2px solid;'> </div> !} <span style="color: #c00000;">**Republicans:**</span> {!</td><td>!} [+ display_rep_senate +] seats {!</td><td>!} [+ str_change_rep_senate_r +] {!</td></tr>!}
 
-{!<tr><td><div class="box" style='background-color:Q.dem_color'> </div> !} <span style="color: [+ dem_color +];">**[+ dem_name +]**</span>: {!</td><td>!} [+ display_dem_senate +] seats {!</td><td>!} [+ str_change_dem_senate_r +] {!</td></tr>!}
+{!<tr><td><div class="box" style="background-color:!}[+ dem_color +]{!;> </div> !} <span style="color: [+ dem_color +];">**[+ dem_name +]**</span>: {!</td><td>!} [+ display_dem_senate +] seats {!</td><td>!} [+ str_change_dem_senate_r +] {!</td></tr>!}
 
 [? if liberal_split = 1 : {!<tr><td><div class="box" style='background-color:#DAA520'> </div> !} <span style="color: #DAA520;">**Liberal Republicans**</span>: {!</td><td>!} [+ display_lib_senate +] seats {!</td><td>!} [+ str_change_lib_senate_r +] {!</td></tr>!} ?]
 
