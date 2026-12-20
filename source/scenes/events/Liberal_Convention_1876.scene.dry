@@ -1,0 +1,144 @@
+title: 1876 <span style="color: #DAA520;">**Liberal Republican**</span> National Convention
+tags: event
+view-if: year = 1876 and month = 8 and liberal_split = 1 and liberal_survive = 1 and liberal_reunion_seen = 0 and ncp_founded = 0 and dem_lib_merged != 1
+max-visits: 1
+
+= Liberal Republican National Convention
+
+The <span style="color: #DAA520;">**Liberal Republican Party**</span> has outlived the predictions of its enemies. Delegates from across the North gather in Cincinnati to decide whether the movement will field a presidential ticket of its own or fade into the larger contest between the <span style="color: #c00000;">**Republicans**</span> and the <span style="color: #0015bc;">**Democrats**</span>.
+
+The shadow of Horace Greeley hangs over the hall. His death in 1872 robbed the movement of its figurehead, and no one has yet filled the place. Carl Schurz, barred by his Prussian birth from seeking the office himself, presides over the platform committee. The program is a familiar one: civil service reform, hard money, retrenchment, and [? if occupation >= 1 : an end to the military occupation of the South ?][? if occupation < 1 : an end to federal intervention in Southern affairs ?]. Delegates differ on how far to carry it, and on the question that dominates the hallways: with whom, if anyone, should the <span style="color: #DAA520;">**Liberals**</span> cooperate?
+
+[? if greeley_fusion = 1 : Four years ago the delegates marched behind a ticket the <span style="color: #0015bc;">**Democrats**</span> also endorsed. For some it remains the proudest moment of the movement. For others it was the moment the party lost its own voice. ?][? if dem_lib_pact = 1 : The alliance struck with the <span style="color: #4682B4;">**reform Democrats**</span> still hangs over the convention. Joint slates already exist in several Northern states, and some delegates would gladly extend the arrangement to the presidency. Others warn that the <span style="color: #DAA520;">**Liberals**</span> will have no identity left if they follow the <span style="color: #0015bc;">**Democrats**</span> once again. ?]
+
+[? if dem_candidate_1876 = "Tilden" : The <span style="color: #0015bc;">**Democrats**</span> have nominated Samuel Tilden, the man who broke the Tweed Ring, and a number of delegates openly admire him. A separate <span style="color: #DAA520;">**Liberal**</span> ticket, they say, may do nothing but hand him a closer race. ?]
+
+- @lib_convention_decision_76: See what the convention decides...
+
+@lib_convention_decision_76
+on-arrival: {!
+let pact = Q.dem_lib_pact == 1 && Q.dem_lib_merged != 1;
+
+let endorseChance = (Q.greeley_fusion == 1) ? 0.50 : 0.20;   // the 1872 precedent
+
+let demNominee = { "Tilden": 0.25, "Bayard": 0.05, "Hancock": 0, "Hendricks": -0.10, "Allen": -0.25 };
+endorseChance += demNominee[Q.dem_candidate_1876] || 0;
+
+if (pact) endorseChance += 0.20;
+if (Q.dem_control === "reform") endorseChance += 0.10;
+if (Q.dem_control === "bourbon") endorseChance -= 0.15;
+endorseChance += Math.min(0.15, (Q.liberal_courtship || 0) * 0.005);
+
+let machineCandidates = ["Grant", "Conkling", "Morton", "Wade"];
+if (machineCandidates.includes(Q.Candidate)) endorseChance += 0.10;
+if (Q.Candidate === "Hayes") endorseChance -= 0.10;
+if (Q.third_term_bid == 1) endorseChance += 0.10;
+
+endorseChance += 0.05 * (Q.occupation || 0);
+if ((Q.liberal_strength || 0) >= 30) endorseChance -= 0.10;
+
+endorseChance = Math.max(0.05, Math.min(0.90, endorseChance));
+Q.liberal_fusion_1876 = (Math.random() < endorseChance) ? 1 : 0;
+
+if (Q.liberal_fusion_1876 == 1) {
+    Q.liberal_candidate_1876 = "";
+    Q.liberal_vp_candidate_1876 = "";
+    Q.liberal_courtship += 10;
+    Q.liberal_dissent += 3;
+    Q.dem_reform_strength += 4;
+    Q.middle_class_dem += 3;
+    Q.middle_class_rep -= 2;
+}
+else {
+    let weights = {
+        "Adams":    35 + (Math.random() * 20),
+        "Trumbull": 30 + (Math.random() * 20),
+        "Davis":    20 + (Math.random() * 20),
+        "Cox":      15 + (Math.random() * 20),
+    };
+
+    if (pact) {
+        weights["Adams"] += 15;
+        weights["Trumbull"] += 5;
+    } else {
+        weights["Davis"] += 10;
+        weights["Cox"] += 5;
+    }
+    if ((Q.liberal_strength || 0) >= 30) weights["Cox"] += 10;
+
+    let totalWeight = Object.values(weights).reduce((a, b) => a + b, 0);
+    let roll = Math.random() * totalWeight;
+    let cumulative = 0;
+    let chosen = "Adams";
+    for (let [candidate, weight] of Object.entries(weights)) {
+        cumulative += weight;
+        if (roll <= cumulative) {
+            chosen = candidate;
+            break;
+        }
+    }
+
+    Q.liberal_candidate_1876 = chosen;
+    Q.liberal_strength += 3;
+    Q.liberal_dissent -= 3;
+
+    if (chosen === "Adams") {
+        Q.liberal_vp_candidate_1876 = "Cox";
+        Q.middle_class_lib += 4;
+        Q.rural_lib -= 1;
+        Q.MA_middle_class_lib += 6;
+        Q.NY_middle_class_lib += 3;
+    }
+    else if (chosen === "Trumbull") {
+        Q.liberal_vp_candidate_1876 = "Brown";
+        Q.middle_class_lib += 3;
+        Q.freemen_lib += 2;
+        Q.IL_middle_class_lib += 5;
+        Q.IL_rural_lib += 3;
+    }
+    else if (chosen === "Davis") {
+        Q.liberal_vp_candidate_1876 = "Brown";
+        Q.workers_lib += 3;
+        Q.rural_lib += 3;
+        Q.IL_rural_lib += 5;
+        Q.IN_rural_lib += 4;
+    }
+    else if (chosen === "Cox") {
+        Q.liberal_vp_candidate_1876 = "Brown";
+        Q.middle_class_lib += 5;
+        Q.OH_middle_class_lib += 5;
+        Q.OH_rural_lib += 2;
+    }
+}
+!}
+go-to: lib_convention_end_76
+
+@lib_convention_end_76
+
+= The Liberals Have Decided
+
+[? if liberal_candidate_1876 = "Trumbull" : <div class="face-figure"><img src="img/portraits/Lyman_Trumbull.jpg" alt="Lyman Trumbull" class="face-img"></div> ?][? if liberal_candidate_1876 = "Davis" : <div class="face-figure"><img src="img/portraits/960px-David_Davis_Supreme_Court_justice_-_Brady-Handy.jpg" alt="David Davis" class="face-img"></div> ?][? if liberal_candidate_1876 = "Cox" : <div class="face-figure"><img src="img/portraits/Jacob_Cox.jpg" alt="Jacob Cox" class="face-img"></div> ?]
+
+[? if liberal_fusion_1876 = 1 : The convention does not name a candidate. After three days of argument, the delegates vote to endorse the <span style="color: #0015bc;">**Democratic**</span> ticket headed by [+ dem_candidate_1876 +], arguing that the reform of the country cannot be left to a divided opposition. The <span style="color: #DAA520;">**Liberal**</span> name will not appear at the head of any presidential ticket this fall. ?]
+
+[? if liberal_fusion_1876 = 1 and dem_candidate_1876 = "Tilden" : For many delegates the decision was easy. Tilden has made honest government and civil service reform the center of his campaign, and several <span style="color: #DAA520;">**Liberal**</span> leaders were at his side long before the convention met. ?]
+
+[? if liberal_fusion_1876 = 1 and dem_candidate_1876 != "Tilden" : The decision came harder. Many delegates see little of the reform program in [+ dem_candidate_1876 +], and they endorse out of dislike for the <span style="color: #c00000;">**Republicans**</span> rather than enthusiasm for the <span style="color: #0015bc;">**Democrats**</span>. ?]
+
+[? if liberal_fusion_1876 = 1 and greeley_fusion = 1 : A minority walk out rather than follow the party into the <span style="color: #0015bc;">**Democratic**</span> camp for a second time. ?]
+
+[? if liberal_candidate_1876 = "Adams" : After three days of argument, the delegates turn to Charles Francis Adams Sr., Lincoln's minister to Britain and the son and grandson of presidents. Cold, formidable and unimpeachably honest, he is the choice of delegates who want a candidate who looks like a president, whatever the voters think of his manner. ?]
+
+[? if liberal_candidate_1876 = "Trumbull" : The delegates nominate Lyman Trumbull of Illinois, the Senator who wrote the Thirteenth Amendment and then broke with his party over impeachment and Reconstruction. Few men can claim as long a record in the cause of both Union and reform, and few <span style="color: #c00000;">**Republicans**</span> have forgiven him for leaving. ?]
+
+[? if liberal_candidate_1876 = "Davis" : The convention nominates Justice David Davis of Illinois, Lincoln's campaign manager and old friend, who has always kept a studied distance from parties. His supporters admire his independence, while his critics note that he has never run a campaign of his own. ?]
+
+[? if liberal_candidate_1876 = "Cox" : The delegates nominate Jacob D. Cox of Ohio, Grant's former Secretary of the Interior, who resigned rather than abandon civil service reform. He is not a famous name, but he is a clean one, and for this convention that is the point. ?]
+
+[? if liberal_vp_candidate_1876 = "Brown" : B. Gratz Brown of Missouri, a veteran of the 1872 campaign, completes the ticket. ?][? if liberal_vp_candidate_1876 = "Cox" : Jacob D. Cox of Ohio completes the ticket, giving the Liberals a Western reformer to balance the New Englander at the head. ?]
+
+[? if liberal_fusion_1876 != 1 and dem_lib_pact = 1 : The ticket is nominated with the understanding that Liberal and Democratic organizations will continue to cooperate in the states, but the Liberals will appear on their own line in November. ?][? if liberal_fusion_1876 != 1 and dem_lib_pact != 1 : The Liberals will stand alone, an independent ticket in a contest that was supposed to belong to two parties. ?]
+
+[? if liberal_fusion_1876 = 1 : For the <span style="color: #c00000;">**Republicans**</span>, this is the worst possible outcome. The opposition now has a single candidate, and every reformer who might have been split away from him is now united behind him. ?]
+
+[? if liberal_fusion_1876 != 1 : For the <span style="color: #c00000;">**Republicans**</span>, the nomination confirms that the reform vote will be divided in November. A Liberal ticket will draw its votes from reformers and disaffected Republicans in the North, and every one of them is a vote our own candidate cannot count on. ?]
