@@ -35,7 +35,7 @@ tags: remove_advisor
 @remove_stevens
 title: Remove Stevens
 subtitle: Leader of the Radical Republicans in the House. [? if difficulty = -1: Clear Agenda, Constitutional Reform, and Radicalizing the Party?]
-view-if: stevens_advisor = 1 and stevens_dead = 0
+view-if: stevens_advisor = 1 and stevens_dead = 0 and radical_split = 0
 on-arrival: stevens_advisor = 0; radical_dissent += 5; n_advisors -= 1
 tags: remove_advisor
 go-to: rm_main
@@ -45,7 +45,7 @@ Stevens has been removed as an advisor. The <span style="color: #7A1F5C;">**Radi
 @remove_sumner
 title: Remove Sumner
 subtitle: Senate leader of the Radical Republicans. {!<br><br>!} [? if difficulty = -1: Champion the Freedmen, Push for Civil Rights Legislation, and Apply Pressure in the Senate?]
-view-if: sumner_advisor = 1
+view-if: sumner_advisor = 1 and radical_split = 0
 on-arrival: sumner_advisor = 0; radical_dissent += 4; n_advisors -= 1
 tags: remove_advisor
 go-to: rm_main
@@ -55,7 +55,7 @@ Sumner has been removed as an advisor. The <span style="color: #7A1F5C;">**Radic
 @remove_wade
 title: Remove Wade
 subtitle: Senate President Pro Tempore and Radical firebrand. {!<br><br>!} [? if difficulty = -1: Mobilize the Ohio Machine and Reach Out to Workers?]
-view-if: wade_advisor = 1 and president != "Wade"
+view-if: wade_advisor = 1 and president != "Wade" and radical_split = 0
 on-arrival: wade_advisor = 0; radical_dissent += 3; n_advisors -= 1
 tags: remove_advisor
 go-to: rm_main
@@ -65,7 +65,7 @@ Wade has been removed as an advisor. The <span style="color: #7A1F5C;">**Radical
 @remove_chandler
 title: Remove Chandler
 subtitle: Michigan senator and aggressive Radical party organizer. {!<br><br>!} [? if difficulty = -1: Enforce Party Discipline, Strengthen the Michigan Base, and Emergency Party Fundraising?]
-view-if: chandler_advisor = 1
+view-if: chandler_advisor = 1 and radical_split = 0
 on-arrival: chandler_advisor = 0; radical_dissent += 3; n_advisors -= 1
 tags: remove_advisor
 go-to: rm_main
@@ -75,7 +75,7 @@ Chandler has been removed as an advisor. The <span style="color: #7A1F5C;">**Rad
 @remove_morton
 title: Remove Morton
 subtitle: Indiana governor and Radical party boss. {!<br><br>!} [? if difficulty = -1: Activate the Indiana Machine, Rally the Veterans, and Support Southern Republicans?]
-view-if: morton_advisor = 1
+view-if: morton_advisor = 1 and radical_split = 0
 on-arrival: morton_advisor = 0; radical_dissent += 3; n_advisors -= 1
 tags: remove_advisor
 go-to: rm_main
@@ -85,7 +85,7 @@ Morton has been removed as an advisor. The <span style="color: #7A1F5C;">**Radic
 @remove_butler
 title: Remove Butler
 subtitle: Controversial Massachusetts Radical. {!<br><br>!} [? if difficulty = -1: Apply Impeachment Pressure, Appeal to Labor, and Dig Up Opposition Research?]
-view-if: butler_advisor = 1
+view-if: butler_advisor = 1 and radical_split = 0
 on-arrival: butler_advisor = 0; radical_dissent += 4; n_advisors -= 1
 tags: remove_advisor
 go-to: rm_main

@@ -1,0 +1,168 @@
+title: The Radicals Return
+new-page: true
+tags: event
+view-if: radical_split = 1 and radical_reunion_triggered = 1 and radical_reunion_seen = 0
+max-visits: 1
+on-arrival: radical_reunion_seen = 1
+
+= A Bitter Homecoming
+
+The <span style="color: #7A1F5C;">**Radical Republican**</span> experiment has failed.
+
+Their ticket has been crushed at the polls and the members who walked out in protest have discovered that a party built on a single grievance rarely survives its first hard election. Whatever they think of us, they think even less of the prospect of watching the <span style="color: #0015bc;">**Democrats**</span> and the <span style="color: #002765;">**Redeemers**</span> inherit the South while they argue among themselves.
+
+[? if radical_relation >= 50 : Our efforts to keep the door open have not gone unnoticed. Several <span style="color: #7A1F5C;">**Radical**</span> leaders now speak of us as a party that has disappointed them rather than betrayed them. ?]
+
+[? if radical_relation < 50 and radical_relation >= 25 : Relations have been cold, but never beyond repair. A reunion is possible, though neither side is going to enjoy it. ?]
+
+[? if radical_relation < 25 : Relations have deteriorated into open hostility. Many Radicals would sooner see the party lose than rejoin the men they accuse of abandoning the freedmen. ?]
+
+A delegation of <span style="color: #7A1F5C;">**Radical Republican**</span> leaders has approached us, asking on what terms they may return.
+
+- @let_them_in: Let them back in with nothing
+- @smooth_return: Smooth the transition with concessions
+
+@let_them_in
+on-arrival: {!
+
+let relationScore = Q.radical_relation || 30;
+let returnRate = 0.55 + (relationScore / 100) * 0.15;
+let freedmenRate = returnRate * 0.8;
+
+let radHouseSeats = Q.rad_r || 0;
+let radSenateSeats = Q.rad_senate_r || 0;
+
+let houseReturn = Math.round(radHouseSeats * returnRate);
+let houseOther = radHouseSeats - houseReturn;
+let senateReturn = Math.round(radSenateSeats * returnRate);
+let senateOther = radSenateSeats - senateReturn;
+
+Q.rep_r += houseReturn;
+Q.other_r += houseOther;
+Q.rad_r = 0;
+
+Q.rep_senate_r += senateReturn;
+Q.other_senate_r += senateOther;
+Q.rad_senate_r = 0;
+
+Q.rad_house_returned = houseReturn;
+Q.rad_house_other = houseOther;
+Q.rad_senate_returned = senateReturn;
+
+for (let cls of Q.classes) {
+    let rate = (cls === "freemen") ? freedmenRate : returnRate;
+    let back = Math.round((Q[cls + "_rad"] || 0) * rate);
+    Q[cls + "_rep"] += back;
+    Q[cls + "_rad"] = 0;
+}
+for (let state of Q.states) {
+    for (let cls of Q.classes) {
+        let rate = (cls === "freemen") ? freedmenRate : returnRate;
+        let radKey = state + "_" + cls + "_rad";
+        let repKey = state + "_" + cls + "_rep";
+        let back = Math.round((Q[radKey] || 0) * rate);
+        Q[repKey] = (Q[repKey] || 0) + back;
+        Q[radKey] = 0;
+    }
+}
+
+Q.radical_strength = 10;
+Q.radical_dissent = 55;
+Q.moderate_dissent -= 2;
+Q.conservative_dissent -= 3;
+Q.liberal_dissent -= 2;
+
+Q.radical_split = 0;
+Q.radical_candidate = "";
+Q.radical_vp_candidate = "";
+Q.radical_relation = 30;
+
+let totalHouse = Q.rep_r + Q.dem_r + Q.other_r + (Q.lib_r || 0);
+let repPct = (Q.rep_r / totalHouse) * 100;
+if (repPct >= 66.7) { Q.house_majority = 2; }
+else if (repPct >= 50) { Q.house_majority = 1; }
+else { Q.house_majority = 0; }
+
+!}
+
+We open the door and nothing more. Representatives and senators rejoin the caucus, not out of renewed loyalty but because they have nowhere else to go. They take their seats in silence, carrying more resentment than enthusiasm.
+
+- @move_on: Accept the awkward arrangement and move on.
+
+@smooth_return
+subtitle: -2 resources
+choose-if: resources >= 2
+unavailable-subtitle: Not enough resources to smooth the process.
+on-arrival: {!
+
+let relationScore = Q.radical_relation || 30;
+let returnRate = 0.80 + (relationScore / 100) * 0.15;
+let freedmenRate = returnRate;
+
+let radHouseSeats = Q.rad_r || 0;
+let radSenateSeats = Q.rad_senate_r || 0;
+
+let houseReturn = Math.round(radHouseSeats * returnRate);
+let houseOther = radHouseSeats - houseReturn;
+let senateReturn = Math.round(radSenateSeats * returnRate);
+let senateOther = radSenateSeats - senateReturn;
+
+Q.resources -= 2;
+
+Q.rep_r += houseReturn;
+Q.other_r += houseOther;
+Q.rad_r = 0;
+
+Q.rep_senate_r += senateReturn;
+Q.other_senate_r += senateOther;
+Q.rad_senate_r = 0;
+
+Q.rad_house_returned = houseReturn;
+Q.rad_house_other = houseOther;
+Q.rad_senate_returned = senateReturn;
+
+for (let cls of Q.classes) {
+    let back = Math.round((Q[cls + "_rad"] || 0) * returnRate);
+    Q[cls + "_rep"] += back;
+    Q[cls + "_rad"] = 0;
+}
+for (let state of Q.states) {
+    for (let cls of Q.classes) {
+        let radKey = state + "_" + cls + "_rad";
+        let repKey = state + "_" + cls + "_rep";
+        let back = Math.round((Q[radKey] || 0) * returnRate);
+        Q[repKey] = (Q[repKey] || 0) + back;
+        Q[radKey] = 0;
+    }
+}
+
+Q.radical_strength = 20;
+Q.radical_dissent = 30;
+Q.moderate_dissent += 4;
+Q.conservative_dissent += 6;
+Q.liberal_dissent += 6;
+
+Q.radical_split = 0;
+Q.radical_candidate = "";
+Q.radical_vp_candidate = "";
+Q.radical_relation = 55;
+
+let totalHouse = Q.rep_r + Q.dem_r + Q.other_r + (Q.lib_r || 0);
+let repPct = (Q.rep_r / totalHouse) * 100;
+if (repPct >= 66.7) { Q.house_majority = 2; }
+else if (repPct >= 50) { Q.house_majority = 1; }
+else { Q.house_majority = 0; }
+
+!}
+
+It works. Nearly every <span style="color: #7A1F5C;">**Radical**</span> representative and senator returns, and the clubs that followed them out come back with them. <span style="color: #B5651D;">**Conservative Republicans**</span> and <span style="color: #DAA520;">**Liberals**</span> both complain that the party has rewarded the men who left it.
+
+- @move_on: Accept the new arrangement and move on.
+
+@move_on
+
+= Reunion Complete
+
+The <span style="color: #7A1F5C;">**Radical Republican Party**</span> has, for all practical purposes, ceased to exist. Its clubs and newspapers gradually return to the <span style="color: #c00000;">**Republican**</span> orbit or close their doors.
+
+The party is whole again, but not unchanged. The men who never left feel vindicated, and the men who returned bring grievances that will not disappear quickly. [? if rad_house_other > 2 : A handful of former Radicals have refused to come back at all and now sit as independents. ?] Whether the reunion restores the old coalition or merely postpones the next quarrel over the South remains uncertain.

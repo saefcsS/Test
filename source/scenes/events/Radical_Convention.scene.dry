@@ -1,0 +1,157 @@
+title: <span style="color: #7A1F5C;">**Radical Republican**</span> National Convention
+subtitle: Radical Republican Candidate for President
+tags: event
+view-if: radical_split = 1 and radical_convention_year != year and (((year = 1868 or year = 1872) and month = 6) or (year = 1876 and month = 7))
+on-arrival: radical_convention_year = year; radical_conventions_held += 1;
+
+= <span style="color: #7A1F5C;">**Radical Republican**</span> National Convention, [+ year +]
+
+[? if radical_conventions_held = 1 : For the first time since breaking with the regular organization, the <span style="color: #7A1F5C;">**Radical Republican Party**</span> assembles to name a presidential ticket of its own. ?][? if radical_conventions_held = 2 : The <span style="color: #7A1F5C;">**Radical Republican Party**</span> returns to the field for the second presidential contest of its short history. ?][? if radical_conventions_held >= 3 : The <span style="color: #7A1F5C;">**Radical Republican Party**</span>, a veteran of several campaigns, gathers once more to decide whether the cause is still worth a separate ticket. ?] Delegates from New England, the Western Reserve and the Southern states where freedmen have been enrolled crowd into Cleveland, the same city that nominated Frémont as the candidate of the Radical Democracy in 1864.
+
+The platform is not in doubt: federal enforcement of Reconstruction, [? if fifthteen = 0 : equal suffrage for freedmen in every state ?][? if fifthteen = 1 : the protection of the franchise the Fifteenth Amendment promised ?], and no concessions to the former Confederacy[? if amnesty_act = 1 : . The Amnesty Act, the delegates declare, was a surrender ?]. [? if kkk_strength + whiteL_strength >= 200 : Reports of Klan and White League violence fill the hall, and delegate after delegate demands troops. ?]
+
+[? if Candidate = "Grant" : The regular <span style="color: #c00000;">**Republicans**</span> have nominated Ulysses S. Grant, a general whom many delegates admire and few trust to hold the line in the South. ?][? if Candidate = "Chase" : The regular <span style="color: #c00000;">**Republicans**</span> have nominated Salmon Chase, whom most of this hall regards as a man who has drifted to the wrong side of the question. ?][? if Candidate = "Wade" : The regular <span style="color: #c00000;">**Republicans**</span> have nominated Benjamin Wade himself, and it was not enough. The delegates distrust the machine around him and do not believe the platform will survive the campaign. ?][? if Candidate != "Grant" and Candidate != "Chase" and Candidate != "Wade" : The regular <span style="color: #c00000;">**Republicans**</span> have nominated [+ Candidate +], a name that stirs no passion in this hall. ?]
+
+- @radical_convention_decision: See who the convention nominates...
+
+@radical_convention_decision
+on-arrival: {!
+let year = Q.year;
+let republican = Q.Candidate;
+
+let weights = {
+    "Wade": 35,
+    "Butler": 25,
+    "Chandler": 20,
+    "Julian": 15,
+};
+if (year <= 1872) weights["Sumner"] = 30;
+if (year >= 1872) weights["Morton"] = 20;
+
+delete weights[republican];
+
+let boost = (name, amount) => {
+    if (name in weights) weights[name] += amount;
+};
+
+if (Q.fifthteen == 0) {
+    boost("Sumner", 10);
+    boost("Wade", 10);
+}
+if ((Q.kkk_strength || 0) + (Q.whiteL_strength || 0) >= 200) {
+    boost("Butler", 15);
+    boost("Chandler", 5);
+}
+if (Q.amnesty_act == 1) {
+    boost("Sumner", 10);
+    boost("Wade", 5);
+}
+
+for (let name in weights) {
+    weights[name] += Math.random() * 20;
+}
+
+let totalWeight = Object.values(weights).reduce((a, b) => a + b, 0);
+let roll = Math.random() * totalWeight;
+let cumulative = 0;
+let chosen = "Wade";
+for (let [candidate, weight] of Object.entries(weights)) {
+    cumulative += weight;
+    if (roll <= cumulative) {
+        chosen = candidate;
+        break;
+    }
+}
+
+let regions = { "Wade": "west", "Butler": "east", "Sumner": "east", "Chandler": "west", "Julian": "west", "Morton": "west", "Douglass": "east" };
+let vpWeights = { "Wade": 20, "Butler": 20, "Chandler": 20, "Julian": 20, "Morton": 20 };
+if (year <= 1872) vpWeights["Sumner"] = 20;
+if (year >= 1872 && Q.douglass_advisor != 1) vpWeights["Douglass"] = 8;
+delete vpWeights[chosen];
+delete vpWeights[republican];
+
+for (let name in vpWeights) {
+    if (regions[name] !== regions[chosen]) vpWeights[name] += 15;
+    vpWeights[name] += Math.random() * 15;
+}
+
+let vpTotal = Object.values(vpWeights).reduce((a, b) => a + b, 0);
+let vpRoll = Math.random() * vpTotal;
+let vpCumulative = 0;
+let vpChosen = "Butler";
+for (let [candidate, weight] of Object.entries(vpWeights)) {
+    vpCumulative += weight;
+    if (vpRoll <= vpCumulative) {
+        vpChosen = candidate;
+        break;
+    }
+}
+
+Q.radical_candidate = chosen;
+Q.radical_vp_candidate = vpChosen;
+
+if (chosen === "Wade") {
+    Q.freemen_rad += 4;
+    Q.workers_rad += 3;
+    Q.OH_workers_rad += 5;
+    Q.OH_rural_rad += 3;
+}
+else if (chosen === "Butler") {
+    Q.workers_rad += 4;
+    Q.freemen_rad += 2;
+    Q.MA_workers_rad += 6;
+    Q.MA_middle_class_rad += 3;
+}
+else if (chosen === "Sumner") {
+    Q.freemen_rad += 5;
+    Q.middle_class_rad += 3;
+    Q.MA_middle_class_rad += 6;
+    Q.MA_workers_rad += 3;
+}
+else if (chosen === "Chandler") {
+    Q.middle_class_rad += 3;
+    Q.workers_rad += 2;
+    Q.MI_middle_class_rad += 6;
+    Q.MI_workers_rad += 4;
+}
+else if (chosen === "Julian") {
+    Q.rural_rad += 4;
+    Q.middle_class_rad += 2;
+    Q.IN_rural_rad += 6;
+    Q.IN_middle_class_rad += 3;
+}
+else if (chosen === "Morton") {
+    Q.rural_rad += 3;
+    Q.freemen_rad += 2;
+    Q.IN_rural_rad += 5;
+    Q.IN_workers_rad += 3;
+}
+
+if (vpChosen === "Douglass") {
+    Q.freemen_rad += 4;
+    Q.middle_class_rad -= 2;
+}
+!}
+go-to: radical_convention_end
+
+@radical_convention_end
+
+= The <span style="color: #7A1F5C;">**Radicals**</span> Have Chosen
+
+[? if radical_candidate = "Wade" : <div class="face-figure"><img src="img/portraits/Benjamin_F_Wade.jpg" alt="Benjamin Wade" class="face-img"></div> ?][? if radical_candidate = "Butler" : <div class="face-figure"><img src="img/portraits/Benjamin_Butler.jpg" alt="Benjamin Butler" class="face-img"></div> ?][? if radical_candidate = "Sumner" : <div class="face-figure"><img src="img/portraits/Charles_Sumner.jpg" alt="Charles Sumner" class="face-img"></div> ?][? if radical_candidate = "Chandler" : <div class="face-figure"><img src="img/portraits/Zachariah_Chandler.jpg" alt="Zachariah Chandler" class="face-img"></div> ?][? if radical_candidate = "Julian" : <div class="face-figure"><img src="img/portraits/Julian.jpg" alt="George Julian" class="face-img"></div> ?][? if radical_candidate = "Morton" : <div class="face-figure"><img src="img/portraits/Oliver_Hazard_Perry_Morton.jpg" alt="Oliver Morton" class="face-img"></div> ?]
+
+[? if radical_candidate = "Wade" : The delegates nominate Benjamin Wade of Ohio, the iron-willed President pro tempore of the Senate, whose career has stood beside Black suffrage, organized labor and women's rights. Blunt to the point of rudeness, he has never been accused of compromise. ?]
+
+[? if radical_candidate = "Butler" : The delegates nominate Benjamin Butler of Massachusetts, the general who called escaped slaves contraband and whom Southerners know as "Beast Butler." They admire his readiness to use soldiers to enforce the law, and his talent for making enemies is counted a point in his favor. ?]
+
+[? if radical_candidate = "Sumner" : The delegates nominate Charles Sumner of Massachusetts, the conscience of the Senate, by acclamation. The author of the civil rights bill that carries his name has never wavered, and he has no intention of starting now. ?]
+
+[? if radical_candidate = "Chandler" : The delegates nominate Zachariah Chandler of Michigan, the Senate's best-organized hardliner and no friend of conciliation. A shrewd machine man, he says the party needs organization more than eloquence. ?]
+
+[? if radical_candidate = "Julian" : The delegates nominate George W. Julian of Indiana, the old Free Soiler who has spent two decades demanding land for the landless. A tireless reformer, he wants Reconstruction to include breaking up the great Southern estates. ?]
+
+[? if radical_candidate = "Morton" : The delegates nominate Oliver P. Morton of Indiana, the war governor who has become one of the Senate's most determined advocates of enforcement. Crippled by paralysis, he is carried to the platform in a chair, which only adds to the cheering. ?]
+
+[? if radical_vp_candidate = "Douglass" : The delegates also nominate Frederick Douglass for Vice President, the first time a national ticket has included a Black candidate. Even the delegates who cheer him know how the country will react. ?][? if radical_vp_candidate != "Douglass" : [+ radical_vp_candidate +] completes the ticket, balancing it between East and West. ?]
+
+For us, the nomination confirms that the Radical vote will be lost to the <span style="color: #c00000;">**Republican**</span> ticket in November. The new ticket will draw its strength from New England, the freedmen and the party's most committed reformers, and every vote it wins is a vote our own candidate cannot count on.
