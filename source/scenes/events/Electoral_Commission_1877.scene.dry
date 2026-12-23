@@ -14,7 +14,7 @@ Congress forms a special Electoral Commission with members drawn from the House,
 @commission_convenes
 on-arrival: {!
     let repScore = 40 + (Q.rep_majority ? 30 : 0) + (((Q.house_majority || 0) + (Q.sen_majority || 0)) * 4) + ((Q.radical_strength || 0) * 0.3) + ((Q.occupation || 0) * 2);
-    let demScore = 40 + ((Q.dem_bourbon_strength || 0) * 0.4) + (((Q.kkk_strength || 0) + (Q.whiteL_strength || 0)) * 0.03) - ((Q.dem_relation || 0) * 0.2);
+    let demScore = 40 + ((Q.dem_redeemer_strength || 0) * 0.4) + (((Q.kkk_strength || 0) + (Q.whiteL_strength || 0)) * 0.03) - ((Q.dem_relation || 0) * 0.2);
 
     repScore += (Math.random() * 20) - 10;
     demScore += (Math.random() * 20) - 10;
@@ -114,7 +114,7 @@ on-arrival: {!
 !}
 go-to: commission_end
 
-The Commission rules in favor of [+ dem_candidate_1876 +], and both parties, having agreed in advance to abide by the finding, accept it without further incident. [+ dem_candidate_1876 +] will be the next President of the United States. It is a quiet end to what could have been a genuine constitutional crisis, and the <span style="color: #002765;">**Bourbon**</span> wing of the party gets exactly what it wanted without having to bargain for a single term.
+The Commission rules in favor of [+ dem_candidate_1876 +], and both parties, having agreed in advance to abide by the finding, accept it without further incident. [+ dem_candidate_1876 +] will be the next President of the United States. It is a quiet end to what could have been a genuine constitutional crisis, and the <span style="color: #002765;">**Redeemer**</span> wing of the party gets exactly what it wanted without having to bargain for a single term.
 
 @commission_rules_rep
 on-arrival: {!
@@ -126,7 +126,7 @@ on-arrival: {!
     Q.commission_leverage = 30 + (houseSeatPower * 3) + ((Q.occupation || 0) * 6) - ((Q.radical_strength || 0) * 0.15) + ((Q.dem_relation || 0) * 0.3);
     Q.commission_leverage = Math.max(5, Math.round(Q.commission_leverage));
 
-    Q.satisfaction_needed = Math.round(20 + ((Q.dem_bourbon_strength || 0) - (Q.dem_reform_strength || 0)) * 0.3);
+    Q.satisfaction_needed = Math.round(20 + ((Q.dem_redeemer_strength || 0) - (Q.dem_reform_strength || 0)) * 0.3);
     if (Q.satisfaction_needed < 10) Q.satisfaction_needed = 10;
 
     Q.concession_value = 0;
@@ -139,13 +139,13 @@ on-arrival: {!
 !}
 go-to: commission_negotiate if ncp_founded = 0; commission_end if ncp_founded = 1
 
-The Commission rules for [+ Candidate +]. But a ruling on paper is not the same as a peace the country will actually accept. Word reaches the White House that Southern <span style="color: #002765;">**Bourbon**</span> Democrats are prepared to let the ruling stand quietly for a price.
+The Commission rules for [+ Candidate +]. But a ruling on paper is not the same as a peace the country will actually accept. Word reaches the White House that Southern <span style="color: #002765;">**Redeemer**</span> Democrats are prepared to let the ruling stand quietly for a price.
 
 @commission_negotiate
 
 = Terms for the Democrats
 
-Intermediaries are carrying offers back and forth between Washington and the Southern <span style="color: #002765;">**Bourbon**</span> leadership. [? if concession_value = 0 : So far, nothing concrete has been put on the table. ?][? if concession_value > 0 and concession_value < satisfaction_needed * 0.5 : What's been offered so far hasn't moved them. ?][? if concession_value >= satisfaction_needed * 0.5 and concession_value < satisfaction_needed * 0.85 : They're listening now, but it isn't enough yet. ?][? if concession_value >= satisfaction_needed * 0.85 and concession_value < satisfaction_needed : We're close. A little more and they may accept. ?][? if concession_value >= satisfaction_needed : They've indicated they would accept a deal along these lines. ?]
+Intermediaries are carrying offers back and forth between Washington and the Southern <span style="color: #002765;">**Redeemer**</span> leadership. [? if concession_value = 0 : So far, nothing concrete has been put on the table. ?][? if concession_value > 0 and concession_value < satisfaction_needed * 0.5 : What's been offered so far hasn't moved them. ?][? if concession_value >= satisfaction_needed * 0.5 and concession_value < satisfaction_needed * 0.85 : They're listening now, but it isn't enough yet. ?][? if concession_value >= satisfaction_needed * 0.85 and concession_value < satisfaction_needed : We're close. A little more and they may accept. ?][? if concession_value >= satisfaction_needed : They've indicated they would accept a deal along these lines. ?]
 
 - @term_total_troops: Offer total troop removal ending federal occupation in the South entirely.
 - @term_partial_troops: Offer partial troop removal drawing down federal occupation significantly.
@@ -167,7 +167,7 @@ on-arrival: {!
 !}
 go-to: commission_negotiate
 
-We offer to withdraw federal troops from the South entirely, ending occupation everywhere it still exists. It is the single term the <span style="color: #002765;">**Bourbon**</span> wing wants most - and the one <span style="color: #7A1F5C;">**Radicals**</span> will least forgive us for.
+We offer to withdraw federal troops from the South entirely, ending occupation everywhere it still exists. It is the single term the <span style="color: #002765;">**Redemptive**</span> wing wants most - and the one <span style="color: #7A1F5C;">**Radicals**</span> will least forgive us for.
 
 @term_partial_troops
 choose-if: commission_leverage >= 15 and term_troops != "partial"
@@ -181,7 +181,7 @@ on-arrival: {!
 !}
 go-to: commission_negotiate
 
-We offer a significant drawdown of federal troops in the South, short of a full withdrawal. It will satisfy the <span style="color: #002765;">**Bourbons**</span> less than total removal, but it costs us less standing to offer.
+We offer a significant drawdown of federal troops in the South, short of a full withdrawal. It will satisfy the <span style="color: #002765;">**Redeemers**</span> less than total removal, but it costs us less standing to offer.
 
 @term_home_rule
 choose-if: commission_leverage >= 25 and term_home_rule = 0
@@ -205,7 +205,7 @@ on-arrival: {!
 !}
 go-to: commission_negotiate
 
-We offer a seat in the Cabinet to a Southern Democrat of the <span style="color: #002765;">**Bourbon**</span> wing's choosing - a real hand in the new administration, not just a promise.
+We offer a seat in the Cabinet to a Southern Democrat of the <span style="color: #002765;">**Redeemer**</span> wing's choosing - a real hand in the new administration, not just a promise.
 
 @term_railroad
 choose-if: commission_leverage >= 12 and term_railroad = 0
@@ -279,7 +279,7 @@ on-arrival: {!
     }
 
     if (Q.term_cabinet === 1) {
-        Q.dem_bourbon_dissent = Math.max(0, Q.dem_bourbon_dissent - 6);
+        Q.dem_redeemer_dissent = Math.max(0, Q.dem_redeemer_dissent - 6);
         Q.conservative_strength += 2;
     }
 
@@ -295,11 +295,11 @@ on-arrival: {!
     }
 
     if (Q.term_patronage === 1) {
-        Q.dem_bourbon_dissent = Math.max(0, Q.dem_bourbon_dissent - 3);
+        Q.dem_redeemer_dissent = Math.max(0, Q.dem_redeemer_dissent - 3);
     }
 
     Q.dem_relation += 6;
-    Q.dem_bourbon_strength = Math.max(0, Q.dem_bourbon_strength - 5);
+    Q.dem_redeemer_strength = Math.max(0, Q.dem_redeemer_strength - 5);
 
     Q.president = Q.Candidate;
     Q.president_party = "rep";
@@ -424,7 +424,7 @@ go-to: commission_success
 
 = The Bargain Holds
 
-The terms are carried south by intermediaries, and word comes back within days: the <span style="color: #002765;">**Bourbon**</span> leadership will accept them. [+ Candidate +] is inaugurated without further incident, and the disputed states quietly stop being disputed. It is not a peace built on principle but on a ledger, paid for in troops, offices, and federal dollars. <span style="color: #7A1F5C;">**Radicals**</span> who spent a decade fighting for Reconstruction watch it get negotiated away in a matter of weeks.
+The terms are carried south by intermediaries, and word comes back within days: the <span style="color: #002765;">**Redeemer**</span> leadership will accept them. [+ Candidate +] is inaugurated without further incident, and the disputed states quietly stop being disputed. It is not a peace built on principle but on a ledger, paid for in troops, offices, and federal dollars. <span style="color: #7A1F5C;">**Radicals**</span> who spent a decade fighting for Reconstruction watch it get negotiated away in a matter of weeks.
 
 - @commission_end: Continue.
 

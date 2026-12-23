@@ -98,7 +98,7 @@ on-arrival: {!
     Q.conservative_strength += 7;
     Q.radical_dissent += 5;
     Q.liberal_dissent += 7;
-    Q.dem_bourbon_strength += 3;
+    Q.dem_redeemer_strength += 3;
 !}
 go-to: puerto_rico_settlement
 

@@ -162,13 +162,6 @@ if (Q.rad_r >= Q.rep_r && Q.rad_r >= Q.dem_r && Q.rad_r >= Q.other_r && Q.rad_r 
 if (Q.other_r >= Q.rep_r && Q.other_r >= Q.dem_r && Q.other_r >= Q.lib_r && Q.other_r >= Q.rad_r) Q.largest_party_r = "other";
 
 if (Q.radical_split === 1 && Q.radical_reunion_seen !== 1) {
-    let radSeatsCount = Q.rad_r || 0;
-    let totalHouse = Q.rep_r + Q.dem_r + Q.lib_r + Q.rad_r + Q.other_r;
-    let radPct = (radSeatsCount / totalHouse) * 100;
-
-    // Radicals have no working-majority coalition to fall back on the way
-    // the Liberals do, so collapse below the seat-share threshold alone
-    // is enough to trigger reunion talk.
     let radCollapsed = radPct < 8;
 
     if (radCollapsed) {

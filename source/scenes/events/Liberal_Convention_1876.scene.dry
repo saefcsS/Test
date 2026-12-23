@@ -26,7 +26,7 @@ endorseChance += demNominee[Q.dem_candidate_1876] || 0;
 
 if (pact) endorseChance += 0.20;
 if (Q.dem_control === "reform") endorseChance += 0.10;
-if (Q.dem_control === "bourbon") endorseChance -= 0.15;
+if (Q.dem_control === "redeemer") endorseChance -= 0.15;
 endorseChance += Math.min(0.15, (Q.liberal_courtship || 0) * 0.005);
 
 let machineCandidates = ["Grant", "Conkling", "Morton", "Wade"];

@@ -20,10 +20,10 @@ on-arrival: {!
 
 // If the Liberal Republican split has occurred, the Democrats
 // weigh fusion against running their own candidate.
-// Now driven by the Reform vs. Bourbon faction system instead of dem_relation.
+// Now driven by the Reform vs. redeemer faction system instead of dem_relation.
 
 let reformFloor = (Q.dem_reform_strength || 0) - (Q.dem_reform_dissent || 0) * 0.5;
-let bourbonFloor = (Q.dem_bourbon_strength || 0) - (Q.dem_bourbon_dissent || 0) * 0.5;
+let redeemerFloor = (Q.dem_redeemer_strength || 0) - (Q.dem_redeemer_dissent || 0) * 0.5;
 
 if (Q.liberal_split === 1) {
 
@@ -34,8 +34,8 @@ if (Q.liberal_split === 1) {
     // Add some randomness
     fusionStrength += (Math.random() * 20) - 10;
 
-    // Independence faction: Bourbon old guard who refuse to back a lifelong enemy
-    let independenceStrength = 14 + (bourbonFloor * 0.4);
+    // Independence faction: redeemer old guard who refuse to back a lifelong enemy
+    let independenceStrength = 14 + (redeemerFloor * 0.4);
     independenceStrength += (Math.random() * 20) - 10;
 
     if (fusionStrength > independenceStrength) {
@@ -51,7 +51,7 @@ if (Q.liberal_split === 1) {
 
         Q.dem_reform_strength += 6;
         Q.dem_reform_dissent = Math.max(0, (Q.dem_reform_dissent || 0) - 4);
-        Q.dem_bourbon_dissent += 8;
+        Q.dem_redeemer_dissent += 8;
 
         Q.middle_class_dem += 3;
         Q.rural_dem += 2;
@@ -67,8 +67,8 @@ if (Q.liberal_split === 1) {
         Q.greeley_fusion = 0;
         Q.dem_independent_1872 = 1;
 
-        Q.dem_bourbon_strength += 6;
-        Q.dem_bourbon_dissent = Math.max(0, (Q.dem_bourbon_dissent || 0) - 4);
+        Q.dem_redeemer_strength += 6;
+        Q.dem_redeemer_dissent = Math.max(0, (Q.dem_redeemer_dissent || 0) - 4);
         Q.dem_reform_dissent += 8;
     }
 
@@ -88,14 +88,14 @@ if (Q.dem_independent_1872 === 1) {
         "Pendleton": 25 + (Math.random() * 20),
     };
 
-    // Hancock: safe establishment pick, favored when the Bourbon machine is running strong and unified
-    weights["Hancock"] += bourbonFloor * 0.3;
+    // Hancock: safe establishment pick, favored when the redeemer machine is running strong and unified
+    weights["Hancock"] += redeemerFloor * 0.3;
 
     // Thurman: mild reform credentials, the "Old Roman" of honest government
     weights["Thurman"] += reformFloor * 0.3;
 
-    // Bayard: the Bourbons' truest favorite, hard money, conservative, Southern-aligned
-    weights["Bayard"] += bourbonFloor * 0.4;
+    // Bayard: the redeemers' truest favorite, hard money, conservative, Southern-aligned
+    weights["Bayard"] += redeemerFloor * 0.4;
 
     // Pendleton: the reform/soft-money populist wing's pick
     weights["Pendleton"] += reformFloor * 0.4;
@@ -139,8 +139,8 @@ if (Q.dem_independent_1872 === 1) {
         Q.conservative_dissent += 2;
         Q.liberal_dissent += 4;
 
-        Q.dem_bourbon_strength += 4;
-        Q.dem_bourbon_dissent = Math.max(0, (Q.dem_bourbon_dissent || 0) - 3);
+        Q.dem_redeemer_strength += 4;
+        Q.dem_redeemer_dissent = Math.max(0, (Q.dem_redeemer_dissent || 0) - 3);
         Q.dem_reform_dissent += 3;
     }
     else if (chosen === "Thurman") {
@@ -159,7 +159,7 @@ if (Q.dem_independent_1872 === 1) {
 
         Q.dem_reform_strength += 4;
         Q.dem_reform_dissent = Math.max(0, (Q.dem_reform_dissent || 0) - 3);
-        Q.dem_bourbon_dissent += 2;
+        Q.dem_redeemer_dissent += 2;
     }
     else if (chosen === "Bayard") {
         Q.dem_vp_candidate_1872 = "Thurman";
@@ -177,8 +177,8 @@ if (Q.dem_independent_1872 === 1) {
         Q.liberal_dissent += 3;
         Q.radical_dissent -= 2;
 
-        Q.dem_bourbon_strength += 6;
-        Q.dem_bourbon_dissent = Math.max(0, (Q.dem_bourbon_dissent || 0) - 4);
+        Q.dem_redeemer_strength += 6;
+        Q.dem_redeemer_dissent = Math.max(0, (Q.dem_redeemer_dissent || 0) - 4);
         Q.dem_reform_dissent += 6;
     }
     else if (chosen === "Pendleton") {
@@ -200,7 +200,7 @@ if (Q.dem_independent_1872 === 1) {
 
         Q.dem_reform_strength += 5;
         Q.dem_reform_dissent = Math.max(0, (Q.dem_reform_dissent || 0) - 4);
-        Q.dem_bourbon_dissent += 6;
+        Q.dem_redeemer_dissent += 6;
     }
 }
 !}

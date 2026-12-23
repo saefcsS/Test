@@ -403,17 +403,17 @@ let economicCrisis = Math.max(0, (2 - Q.economic_growth) / 2);
 let corruptionPressure = Math.max(0, ((Q.corruption || 0) - 25) / 40);
 let moderatePresidentialBoost = (Q.president_party === "rep" && Q.moderate_strength >= 40) ? 0.08 : 0;
 
-let bourbonMonthlyGain = (0.15 * radicalPressure) + (0.06 * redeemerMuscle);
+let redeemerMonthlyGain = (0.15 * radicalPressure) + (0.06 * redeemerMuscle);
 let reformMonthlyGain = (0.10 * liberalPull) + (0.08 * gopDissentPressure) + (0.12 * economicCrisis) + (0.10 * corruptionPressure) + moderatePresidentialBoost;
 
-Q.dem_bourbon_strength += bourbonMonthlyGain;
+Q.dem_redeemer_strength += redeemerMonthlyGain;
 Q.dem_reform_strength += reformMonthlyGain;
 
 if (redeemerMuscle > 0.5) {
-    Q.dem_bourbon_dissent = Math.max(0, Q.dem_bourbon_dissent - 0.05);
+    Q.dem_redeemer_dissent = Math.max(0, Q.dem_redeemer_dissent - 0.05);
 }
 if (radicalPressure > 1) {
-    Q.dem_bourbon_dissent = Math.max(0, Q.dem_bourbon_dissent - 0.03);
+    Q.dem_redeemer_dissent = Math.max(0, Q.dem_redeemer_dissent - 0.03);
 }
 if (gopDissentPressure > 0.5) {
     Q.dem_reform_dissent = Math.max(0, Q.dem_reform_dissent - 0.03);
@@ -424,7 +424,7 @@ if(Q.year >= 1871)
 }
 
 Q.dem_reform_strength = Math.max(0, Q.dem_reform_strength);
-Q.dem_bourbon_strength = Math.max(0, Q.dem_bourbon_strength);
+Q.dem_redeemer_strength = Math.max(0, Q.dem_redeemer_strength);
 
 Q.Base_Support = 0.35 * Q.freemen_rep + 0.20 * Q.workers_rep + 0.20* Q.middle_class_rep + 0.15 * Q.immigrant_laborers_rep + 0.10 * Q.unemployed_rep;
 
@@ -1009,7 +1009,7 @@ if (Q.month_actions >= 1) {
         }
 
         let occAvgRedemption = occRedemptionTotal / Q.southern_states.length;
-        Q.dem_bourbon_strength += (occAvgRedemption / 100) * 0.25;
+        Q.dem_redeemer_strength += (occAvgRedemption / 100) * 0.25;
         Q.rural_dem += (occAvgRedemption / 100) * 0.1;
 
         Q.southern_reaction_cooldown = Math.max(0, (Q.southern_reaction_cooldown || 0) - 1);
@@ -1183,7 +1183,7 @@ if (Q.month_actions >= 1) {
         Q.gov_appeal_state = '';
     }
     
-    let demReformDominant = (Q.dem_reform_strength > Q.dem_bourbon_strength) && (Q.dem_reform_dissent < Q.dem_bourbon_dissent);
+    let demReformDominant = (Q.dem_reform_strength > Q.dem_redeemer_strength) && (Q.dem_reform_dissent < Q.dem_redeemer_dissent);
     let demGrowthStates = demReformDominant ? Q.states : Q.southern_states;
 
     if (Q.year == 1869) {

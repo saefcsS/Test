@@ -17,7 +17,7 @@ go-to: vdr_muster
 
 Congress has assembled to certify [+ Candidate +]'s victory in the Electoral College. Outside the Capitol, however, the struggle over the disputed election has entered a far more dangerous phase.
 
-<span style="color: #002765;">**Bourbon Democrats**</span> have summoned their supporters to Washington. The same organizations that carried Redemption across the South, White League companies, Klan riders, and armed Democratic clubs, have answered the call. Thousands now crowd the Capitol grounds, vowing that the electoral count will not proceed.
+<span style="color: #002765;">**Redeemer Democrats**</span> have summoned their supporters to Washington. The same organizations that carried Redemption across the South, White League companies, Klan riders, and armed Democratic clubs, have answered the call. Thousands now crowd the Capitol grounds, vowing that the electoral count will not proceed.
 
 Inside the chamber, the Vice President gavels the joint session to order.
 
@@ -73,7 +73,7 @@ on-arrival: {!
 
 Word spreads quickly through Washington's Republican clubs and Grand Army posts. Armed Union veterans and <span style="color: #7A1F5C;">**Radical Republicans**</span> begin arriving in small groups, taking up positions beside the police and soldiers. It is an improvised defense, but one determined to see the electoral count completed.
 
-[? if radical_split = 1 : Whatever their quarrel with the regular organization, the breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> is not about to let a Bourbon mob decide the presidency by force. ?]
+[? if radical_split = 1 : Whatever their quarrel with the regular organization, the breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> is not about to let a Redeemer mob decide the presidency by force. ?]
 
 @vdr_to_confrontation
 choose-if: riot_prep_choices >= 2
@@ -87,7 +87,7 @@ on-arrival: {!
         + (Q.Us_police_strength * Q.Us_police_militancy * Q.Us_police_loyalty * 1.5)
         + (Q.vdr_radicals_committed ? radicalMultiplier : 0);
 
-    Q.attacker_power = (Q.dem_bourbon_strength * 1.2)
+    Q.attacker_power = (Q.dem_redeemer_strength * 1.2)
         + (Q.whiteL_strength * Q.whiteL_militancy * 0.6)
         + (Q.kkk_strength * Q.kkk_militancy * 0.3);
 
@@ -109,8 +109,8 @@ Behind them, the electoral certificates still lie on the Clerk's desk.
 
 @vdr_victory
 on-arrival: {!
-    Q.dem_bourbon_strength = Math.max(0, Q.dem_bourbon_strength - 20);
-    Q.dem_bourbon_dissent += 15;
+    Q.dem_redeemer_strength = Math.max(0, Q.dem_redeemer_strength - 20);
+    Q.dem_redeemer_dissent += 15;
     Q.whiteL_militancy = Math.max(0, Q.whiteL_militancy - 0.1);
     Q.kkk_militancy = Math.max(0, Q.kkk_militancy - 0.05);
     if (Q.radical_split == 1) {
@@ -129,13 +129,13 @@ Repeated attempts to force the entrances collapse under disciplined volleys from
 
 Inside, a shaken Congress resumes its work and formally certifies [+ Candidate +]'s election.
 
-For years afterward, Americans remember the image of an armed political mob driven back from the nation's Capitol. Even many <span style="color: #0015bc;">**Democrats**</span> who opposed the electoral count condemn the actions of the <span style="color: #002765;">**Bourbon**</span> leadership, which came perilously close to replacing constitutional government with violence.
+For years afterward, Americans remember the image of an armed political mob driven back from the nation's Capitol. Even many <span style="color: #0015bc;">**Democrats**</span> who opposed the electoral count condemn the actions of the <span style="color: #002765;">**Redemptive**</span> leadership, which came perilously close to replacing constitutional government with violence.
 
 - @vdr_end: Continue.
 
 @vdr_holdout
 on-arrival: {!
-    Q.dem_bourbon_strength += 5;
+    Q.dem_redeemer_strength += 5;
     if (Q.radical_split == 1) {
         Q.radical_relation -= 4;
     } else {
@@ -156,8 +156,8 @@ The electoral count is suspended as both sides scramble for reinforcements.
 
 @vdr_defeat
 on-arrival: {!
-    Q.dem_bourbon_strength += 15;
-    Q.dem_bourbon_dissent = Math.max(0, Q.dem_bourbon_dissent - 5);
+    Q.dem_redeemer_strength += 15;
+    Q.dem_redeemer_dissent = Math.max(0, Q.dem_redeemer_dissent - 5);
     if (Q.radical_split == 1) {
         Q.radical_relation -= 12;
     } else {
@@ -190,7 +190,7 @@ on-arrival: {!
     Q.army_strength -= 10;
     Q.whiteL_strength = Math.max(0, Q.whiteL_strength - 25);
     Q.kkk_strength = Math.max(0, Q.kkk_strength - 15);
-    Q.dem_bourbon_strength = Math.max(0, Q.dem_bourbon_strength - 10);
+    Q.dem_redeemer_strength = Math.max(0, Q.dem_redeemer_strength - 10);
     Q.dem_relation -= 15;
     if (Q.radical_split == 1) {
         Q.radical_relation += 7;
@@ -211,8 +211,8 @@ Yet Americans will remember not only the certification, but also the sight of Un
 
 @vdr_negotiate_withdrawal
 on-arrival: {!
-    Q.dem_bourbon_strength += 10;
-    Q.dem_bourbon_dissent = Math.max(0, Q.dem_bourbon_dissent - 10);
+    Q.dem_redeemer_strength += 10;
+    Q.dem_redeemer_dissent = Math.max(0, Q.dem_redeemer_dissent - 10);
     if (Q.radical_split == 1) {
         Q.radical_relation -= 15;
     } else {

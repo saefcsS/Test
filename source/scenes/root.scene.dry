@@ -68,8 +68,8 @@ Q.Greeley_Camp = 0;
 Q.liberal_split_timer = 0;
 
 //Democrat Factions
-Q.dem_bourbon_strength = 60;
-Q.dem_bourbon_dissent = 5;
+Q.dem_redeemer_strength = 60;
+Q.dem_redeemer_dissent = 5;
 Q.dem_reform_strength = 30;
 Q.dem_reform_dissent = 10;
 

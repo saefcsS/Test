@@ -11,7 +11,7 @@ The <span style="color: #00AEEF;">**National Conservative Party**</span> gathers
 
 Carl Schurz's <span style="color: #DAA520;">**Liberal Republicans**</span> want a standard-bearer who can win over independents, and they put forward Lyman Trumbull and David Davis. The <span style="color: #B5651D;">**Conservative Republicans**</span>, who broke with their party over Radicalism, argue that the surest path to the White House is a candidate with a record against the scandals of the <span style="color: #c00000;">**Republican**</span> administration. Four factions arrive in St. Louis, each convinced the party was built for its own purposes.
 
-[? if dem_reform_strength > dem_bourbon_strength : The Reformers arrive with the largest delegation, though no single faction commands a majority. ?][? if dem_bourbon_strength >= dem_reform_strength : The Redeemers arrive with more delegates than the Reformers expected, and they intend to use them. ?]
+[? if dem_reform_strength > dem_redeemer_strength : The Reformers arrive with the largest delegation, though no single faction commands a majority. ?][? if dem_redeemer_strength >= dem_reform_strength : The Redeemers arrive with more delegates than the Reformers expected, and they intend to use them. ?]
 
 - @ncp_convention_decision_76: See what the convention decides...
 
@@ -22,8 +22,8 @@ on-arrival: {!
     reformFloor -= (Q.dem_reform_dissent || 0) * 0.5;
     reformFloor += (Math.random() * 20) - 10;
 
-    let redeemerFloor = Q.dem_bourbon_strength || 0;
-    redeemerFloor -= (Q.dem_bourbon_dissent || 0) * 0.5;
+    let redeemerFloor = Q.dem_redeemer_strength || 0;
+    redeemerFloor -= (Q.dem_redeemer_dissent || 0) * 0.5;
     redeemerFloor -= 10;
     redeemerFloor += (Math.random() * 20) - 10;
 
@@ -71,7 +71,7 @@ on-arrival: {!
 
         Q.dem_reform_strength += 6;
         Q.dem_reform_dissent -= 4;
-        Q.dem_bourbon_dissent += 8;
+        Q.dem_redeemer_dissent += 8;
         Q.liberal_dissent -= 3;
 
         Q.dem_relation += 3;
@@ -116,8 +116,8 @@ on-arrival: {!
         }
 
         Q.dem_candidate_1876 = chosen;
-        Q.dem_bourbon_strength += 6;
-        Q.dem_bourbon_dissent -= 4;
+        Q.dem_redeemer_strength += 6;
+        Q.dem_redeemer_dissent -= 4;
         Q.dem_reform_dissent += 8;
         Q.liberal_dissent += 10;
         Q.conservative_dissent += 6;
@@ -182,7 +182,7 @@ on-arrival: {!
         Q.dem_candidate_1876 = chosen;
         Q.liberal_strength += 6;
         Q.liberal_dissent -= 4;
-        Q.dem_bourbon_dissent += 10;
+        Q.dem_redeemer_dissent += 10;
         Q.dem_reform_dissent += 3;
         Q.dem_relation += 1;
 
@@ -228,7 +228,7 @@ on-arrival: {!
         Q.dem_candidate_1876 = chosen;
         Q.conservative_strength += 6;
         Q.conservative_dissent -= 4;
-        Q.dem_bourbon_dissent += 8;
+        Q.dem_redeemer_dissent += 8;
         Q.liberal_dissent += 3;
         Q.dem_relation += 1;
 

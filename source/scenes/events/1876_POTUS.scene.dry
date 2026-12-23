@@ -670,7 +670,7 @@ go-to: Disputed
 
 = A Disputed Election
 
-Neither candidate has secured an undisputed majority. Returning boards in [+ disputed_states_1876 +] have submitted competing sets of electoral votes: one certified by <span style="color: #002765;">**Bourbon Democrat**</span>-aligned officials, the other by Republican-appointed returning boards backed by federal troops. Both candidates claim victory. The Constitution offers no clear mechanism for resolving a dispute of this kind, and the nation has never faced one before.
+Neither candidate has secured an undisputed majority. Returning boards in [+ disputed_states_1876 +] have submitted competing sets of electoral votes: one certified by <span style="color: #002765;">**Redeemer**</span>-aligned officials, the other by Republican-appointed returning boards backed by federal troops. Both candidates claim victory. The Constitution offers no clear mechanism for resolving a dispute of this kind, and the nation has never faced one before.
 
 How does the administration proceed?
 
@@ -896,7 +896,7 @@ on-arrival: {!
     }
 !}
 
-Rather than contest returning boards openly aligned with armed Redeemer organizations, the administration accepts the [? if ncp_founded = 0 : Democratic certifications. [+ dem_candidate_1876 +] will be the next President. It avoids a constitutional crisis, but it hands the <span style="color: #002765;">**Bourbon**</span> wing of the Democratic Party exactly the validation it wanted, in exactly the states where the ballot was least free. ?][? if ncp_founded = 1 : certifications submitted by the former Democratic machine. [+ dem_candidate_1876 +] will be the next President. It avoids a constitutional crisis, but it gives the remaining <span style="color: #002765;">**Bourbon**</span> organizations a major victory in the states where the ballot was least free. ?]
+Rather than contest returning boards openly aligned with armed Redeemer organizations, the administration accepts the [? if ncp_founded = 0 : Democratic certifications. [+ dem_candidate_1876 +] will be the next President. It avoids a constitutional crisis, but it hands the <span style="color: #002765;">**Redeemer**</span> wing of the Democratic Party exactly the validation it wanted, in exactly the states where the ballot was least free. ?][? if ncp_founded = 1 : certifications submitted by the former Democratic machine. [+ dem_candidate_1876 +] will be the next President. It avoids a constitutional crisis, but it gives the remaining <span style="color: #002765;">**BourboRn**</span> organizations a major victory in the states where the ballot was least free. ?]
 
 @broker_compromise
 on-arrival: {!
