@@ -30,7 +30,7 @@ on-arrival: {!
 - @collect: <span style="color: #07690b;">**COLLECT OUR CASH**</span>
 
 @decrease_dues
-subtitle: New dues: -[+ dues - 0.5 +] resources
+subtitle: New dues: [+ dues - 0.5 +] resources
 choose-if: dues > 0.5 and resource_monthly_limit >= 1
 unavailable-subtitle: [? if dues <= 0.5: Dues are already as low as they can go. ?][? if resource_monthly_limit < 1: We can't change the system all at once. ?]
 on-arrival: dues -= 0.5; workers_rep += 2; unemployed_rep += 2; middle_class_dissent -= 1; resource_monthly_limit -= 1

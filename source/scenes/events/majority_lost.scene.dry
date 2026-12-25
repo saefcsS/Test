@@ -2,95 +2,64 @@ title: The New Balance in Congress
 subtitle: Do we still control Congress?
 new-page: true
 tags: event
-view-if: (radical_split = 1 and majority_check_rad = 0) or (liberal_split = 1 and majority_check_lib = 0) or (conservative_defection = 1 and majority_check_con = 0)
+view-if: (radical_split = 1 and majority_check_rad = 0) or (liberal_split = 1 and majority_check_lib = 0) or (conservative_defection = 1 and majority_check_con = 0) or coalition_pending = 1
 on-arrival: {!
-
     if (Q.radical_split == 1) Q.majority_check_rad = 1;
     if (Q.liberal_split == 1) Q.majority_check_lib = 1;
     if (Q.conservative_defection == 1) Q.majority_check_con = 1;
+    Q.coalition_pending = 0;
 
     // ===== HOUSE =====
     let totalHouse = Q.rep_r + Q.dem_r + Q.lib_r + Q.rad_r + Q.other_r;
     let repPct = (Q.rep_r / totalHouse) * 100;
-    if (repPct >= 66.7) {
-        Q.house_majority = 2;
-    } else if (repPct >= 50) {
-        Q.house_majority = 1;
-    } else {
-        Q.house_majority = 0;
-    }
+    if (repPct >= 66.7) { Q.house_majority = 2; }
+    else if (repPct >= 50) { Q.house_majority = 1; }
+    else { Q.house_majority = 0; }
 
-    let repLibPct = ((Q.rep_r + Q.lib_r) / totalHouse) * 100;
-    let repRadPct = ((Q.rep_r + Q.rad_r) / totalHouse) * 100;
-    let repBothPct = ((Q.rep_r + Q.lib_r + Q.rad_r) / totalHouse) * 100;
-    Q.rep_lib_working_majority = (Q.liberal_split == 1 && repLibPct >= 50) ? 1 : 0;
-    Q.rep_rad_working_majority = (Q.radical_split == 1 && repRadPct >= 50) ? 1 : 0;
+    let libHouse = Q.liberal_split == 1 && ((Q.rep_r + Q.lib_r) / totalHouse) * 100 >= 50;
+    let radHouse = Q.radical_split == 1 && ((Q.rep_r + Q.rad_r) / totalHouse) * 100 >= 50;
+    let bothHouse = ((Q.rep_r + Q.lib_r + Q.rad_r) / totalHouse) * 100 >= 50;
 
-    if (Q.house_majority >= 1) {
-        Q.house_status = "rep";
-    } else if ((Q.dem_r / totalHouse) * 100 > 50) {
-        Q.house_status = "dem";
-    } else if (Q.rep_lib_working_majority == 1 && Q.rep_rad_working_majority == 1) {
-        Q.house_status = "either";
-    } else if (Q.rep_lib_working_majority == 1) {
-        Q.house_status = "lib";
-    } else if (Q.rep_rad_working_majority == 1) {
-        Q.house_status = "rad";
-    } else if (repBothPct >= 50) {
-        Q.house_status = "both";
-    } else {
-        Q.house_status = "none";
-    }
+    if (Q.house_majority >= 1) { Q.house_status = "rep"; }
+    else if ((Q.dem_r / totalHouse) * 100 > 50) { Q.house_status = "dem"; }
+    else if (libHouse && radHouse) { Q.house_status = "either"; }
+    else if (libHouse) { Q.house_status = "lib"; }
+    else if (radHouse) { Q.house_status = "rad"; }
+    else if (bothHouse) { Q.house_status = "both"; }
+    else { Q.house_status = "none"; }
 
     // ===== SENATE =====
     let totalSenate = Q.rep_senate_r + Q.dem_senate_r + Q.lib_senate_r + Q.rad_senate_r + Q.other_senate_r;
     let repSenPct = (Q.rep_senate_r / totalSenate) * 100;
-    if (repSenPct >= 66.7) {
-        Q.sen_majority = 2;
-    } else if (repSenPct >= 50) {
-        Q.sen_majority = 1;
-    } else {
-        Q.sen_majority = 0;
-    }
+    if (repSenPct >= 66.7) { Q.sen_majority = 2; }
+    else if (repSenPct >= 50) { Q.sen_majority = 1; }
+    else { Q.sen_majority = 0; }
 
-    let repLibSenPct = ((Q.rep_senate_r + Q.lib_senate_r) / totalSenate) * 100;
-    let repRadSenPct = ((Q.rep_senate_r + Q.rad_senate_r) / totalSenate) * 100;
-    let repBothSenPct = ((Q.rep_senate_r + Q.lib_senate_r + Q.rad_senate_r) / totalSenate) * 100;
-    Q.rep_lib_working_majority_senate = (Q.liberal_split == 1 && repLibSenPct >= 50) ? 1 : 0;
-    Q.rep_rad_working_majority_senate = (Q.radical_split == 1 && repRadSenPct >= 50) ? 1 : 0;
+    let libSen = Q.liberal_split == 1 && ((Q.rep_senate_r + Q.lib_senate_r) / totalSenate) * 100 >= 50;
+    let radSen = Q.radical_split == 1 && ((Q.rep_senate_r + Q.rad_senate_r) / totalSenate) * 100 >= 50;
+    let bothSen = ((Q.rep_senate_r + Q.lib_senate_r + Q.rad_senate_r) / totalSenate) * 100 >= 50;
 
-    if (Q.sen_majority >= 1) {
-        Q.senate_status = "rep";
-    } else if ((Q.dem_senate_r / totalSenate) * 100 > 50) {
-        Q.senate_status = "dem";
-    } else if (Q.rep_lib_working_majority_senate == 1 && Q.rep_rad_working_majority_senate == 1) {
-        Q.senate_status = "either";
-    } else if (Q.rep_lib_working_majority_senate == 1) {
-        Q.senate_status = "lib";
-    } else if (Q.rep_rad_working_majority_senate == 1) {
-        Q.senate_status = "rad";
-    } else if (repBothSenPct >= 50) {
-        Q.senate_status = "both";
-    } else {
-        Q.senate_status = "none";
-    }
+    if (Q.sen_majority >= 1) { Q.senate_status = "rep"; }
+    else if ((Q.dem_senate_r / totalSenate) * 100 > 50) { Q.senate_status = "dem"; }
+    else if (libSen && radSen) { Q.senate_status = "either"; }
+    else if (libSen) { Q.senate_status = "lib"; }
+    else if (radSen) { Q.senate_status = "rad"; }
+    else if (bothSen) { Q.senate_status = "both"; }
+    else { Q.senate_status = "none"; }
 
-    // ===== GOVERNMENT (same rule as post_event) =====
-    if (Q.house_majority >= 1 && Q.sen_majority >= 1) {
-        Q.rep_majority = 1;
-    } else if ((Q.house_majority >= 1 || Q.rep_lib_working_majority == 1 || Q.rep_rad_working_majority == 1) && (Q.sen_majority >= 1 || Q.rep_lib_working_majority_senate == 1 || Q.rep_rad_working_majority_senate == 1)) {
-        Q.rep_majority = 0.5;
-    } else {
-        Q.rep_majority = 0;
-    }
+    // Which chambers each partner would win back for us
+    Q.lib_house_deal = (Q.house_majority == 0 && libHouse) ? 1 : 0;
+    Q.lib_sen_deal = (Q.sen_majority == 0 && libSen) ? 1 : 0;
+    Q.rad_house_deal = (Q.house_majority == 0 && radHouse) ? 1 : 0;
+    Q.rad_sen_deal = (Q.sen_majority == 0 && radSen) ? 1 : 0;
 
+    Q.rep_majority = (Q.house_majority >= 1 && Q.sen_majority >= 1) ? 1 : 0;
     if (Q.house_majority == 0) Q.majority_lost = 1;
-
 !}
 
 = The New Balance in Congress
 
-With the walkout complete, the clerks have counted heads in both chambers.
+The clerks have counted heads in both chambers.
 
 **House:** <span style="color: #c00000;">**Republicans**</span> [+ rep_r +], <span style="color: [+ dem_color +];">**[+ dem_name +]**</span> [+ dem_r +][? if liberal_split = 1 : , <span style="color: #DAA520;">**Liberal Republicans**</span> [+ lib_r +] ?][? if radical_split = 1 : , <span style="color: #7A1F5C;">**Radical Republicans**</span> [+ rad_r +] ?], Others [+ other_r +]
 
@@ -99,3 +68,31 @@ With the walkout complete, the clerks have counted heads in both chambers.
 **Senate:** <span style="color: #c00000;">**Republicans**</span> [+ rep_senate_r +], <span style="color: [+ dem_color +];">**[+ dem_name +]**</span> [+ dem_senate_r +][? if liberal_split = 1 : , <span style="color: #DAA520;">**Liberal Republicans**</span> [+ lib_senate_r +] ?][? if radical_split = 1 : , <span style="color: #7A1F5C;">**Radical Republicans**</span> [+ rad_senate_r +] ?], Others [+ other_senate_r +]
 
 [? if senate_status = "rep" : We still hold a majority in the Senate. ?][? if senate_status = "dem" : **We have lost the Senate.** The [+ dem_name +] now hold an outright majority. ?][? if senate_status = "lib" : **We have lost our Senate majority.** We need a working agreement with the <span style="color: #DAA520;">**Liberal Republicans**</span> to control the chamber. ?][? if senate_status = "rad" : **We have lost our Senate majority.** We need a working agreement with the <span style="color: #7A1F5C;">**Radical Republicans**</span> to control the chamber. ?][? if senate_status = "either" : **We have lost our Senate majority.** An agreement with either the Liberals or the Radicals would give us control. ?][? if senate_status = "both" : **We have lost our Senate majority.** Only an agreement with both the Liberals and the Radicals would give us control. ?][? if senate_status = "none" : **We have lost our Senate majority.** No party holds a majority, and the splinter parties cannot make up the difference. ?]
+
+- @deal_lib: Make a deal with the Liberal Republicans.
+- @deal_rad: Make a deal with the Radical Republicans.
+- @deal_none: Continue without a new agreement.
+
+@deal_lib
+view-if: lib_house_deal = 1 or lib_sen_deal = 1
+on-arrival: {!
+    Q.rep_lib_working_majority = Q.lib_house_deal;
+    Q.rep_lib_working_majority_senate = Q.lib_sen_deal;
+    Q.rep_majority = ((Q.house_majority >= 1 || Q.lib_house_deal == 1) && (Q.sen_majority >= 1 || Q.lib_sen_deal == 1)) ? 0.5 : 0;
+!}
+
+The agreement is signed. The <span style="color: #DAA520;">**Liberal Republicans**</span> will work with us in Congress.
+
+@deal_rad
+view-if: rad_house_deal = 1 or rad_sen_deal = 1
+on-arrival: {!
+    Q.rep_rad_working_majority = Q.rad_house_deal;
+    Q.rep_rad_working_majority_senate = Q.rad_sen_deal;
+    Q.rep_majority = ((Q.house_majority >= 1 || Q.rad_house_deal == 1) && (Q.sen_majority >= 1 || Q.rad_sen_deal == 1)) ? 0.5 : 0;
+!}
+
+The agreement is signed. The <span style="color: #7A1F5C;">**Radical Republicans**</span> will work with us in Congress.
+
+@deal_none
+
+We make no new promises and move on to the business of Congress.

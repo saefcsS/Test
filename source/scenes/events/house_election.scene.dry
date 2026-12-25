@@ -200,6 +200,7 @@ if (repPctHouse >= 66.7) {
 // === 9. Check if rep + lib together form a working majority ===
 let repLibPct = ((Q.rep_r + Q.lib_r) / totalHouse) * 100;
 Q.rep_lib_working_majority = repLibPct >= 50 ? 1 : 0;
+Q.rep_rad_working_majority = (Q.radical_split == 1 && ((Q.rep_r + Q.rad_r) / totalHouse) * 100 >= 50) ? 1 : 0;
 
 !}
 on-display: {!

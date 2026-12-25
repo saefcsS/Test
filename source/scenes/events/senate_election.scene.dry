@@ -223,6 +223,7 @@ on-arrival: {!
   // === 8. Check if rep + lib together form a working majority ===
   let repLibSenPct = ((Q.rep_senate_r + Q.lib_senate_r) / totalSeats) * 100;
   Q.rep_lib_working_majority_senate = repLibSenPct >= 50 ? 1 : 0;
+  Q.rep_rad_working_majority_senate = (Q.radical_split == 1 && ((Q.rep_senate_r + Q.rad_senate_r) / totalSeats) * 100 >= 50) ? 1 : 0;
 
 !}
 on-display: {!

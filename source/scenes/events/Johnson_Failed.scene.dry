@@ -1,43 +1,84 @@
 title: The South Rejects Reconstruction
 subtitle: JOHNSON!!!!!!!!!!!!!!
-on-arrival: {! 
-
+on-arrival: {!
     if (Q.radical_split == 1) {
         Q.radical_relation += 1;
     } else {
         Q.radical_strength += 1;
     }
-    Q.moderate_strength -= 1; 
-    Q.conservative_strength -= 2; 
-    Q.liberal_strength -= 2; 
+    Q.moderate_strength -= 1;
+    Q.conservative_strength -= 2;
+    Q.liberal_strength -= 2;
 
-    let seatsRemoved = 0; 
-    let senateSeatsRemoved = 0; 
+    // House seats under the 1860 apportionment
+    let seats = {VA: 8, NC: 7, SC: 4, GA: 7, AL: 6, FL: 1, MS: 5, AR: 3, TX: 4, LA: 5};
 
-    for (let state of Q.southern_states) { 
-        if (Q.states.indexOf(state) === -1) continue; 
-        let demVotes = 0; 
-        let totalVotes = 0; 
-    
-        for (let cls of Q.classes) { 
-            let pop = Q[state + "_" + cls] || 0; 
-            let dem = Q[state + "_" + cls + "_dem"] || 0; 
-            let rep = Q[state + "_" + cls + "_rep"] || 0; 
-            let other = Q[state + "_" + cls + "_other"] || 0; 
-            demVotes += pop * dem; 
-            totalVotes += pop * (dem + rep + other); 
-        } 
-        let demShare = totalVotes > 0 ? demVotes / totalVotes : 0.6; 
-        let stateHouseSeats = 6; 
-        let stateDemSeats = Math.round(stateHouseSeats * demShare); 
-        let stateRepSeats = stateHouseSeats - stateDemSeats; 
-        seatsRemoved += stateHouseSeats; 
-        let stateDemSenate = Math.round(2 * demShare); 
-        let stateRepSenate = 2 - stateDemSenate; 
-        senateSeatsRemoved += 2; 
-    } 
-    Q.seats_removed = seatsRemoved; 
-    Q.senate_seats_removed = senateSeatsRemoved;
+    for (let party of Q.parties) {
+        Q["south_" + party + "_r"] = 0;
+        Q["south_" + party + "_senate_r"] = 0;
+    }
+
+    for (let state of Q.southern_states) {
+        // skips Tennessee and any state already seated
+        if (!seats[state] || Q.states.indexOf(state) !== -1) continue;
+
+        let votes = {rep: 0, dem: 0, lib: 0, rad: 0, other: 0};
+
+        for (let cls of Q.classes) {
+            if (cls === "freemen" && Q.fifthteen == 0) continue;
+
+            let pop = Q[state + "_" + cls] || 0;
+            if (cls === "freemen") pop = pop * (Q.freedmen_turnout / 100);
+
+            let support = {};
+            let total = 0;
+            for (let party of Q.parties) {
+                support[party] = 0.8 * (Q[state + "_" + cls + "_" + party] || 0) + 0.2 * (Q[cls + "_" + party] || 0);
+                if (party === "lib" && !Q.liberal_split) support[party] = 0;
+                if (party === "rad" && !Q.radical_split) support[party] = 0;
+                total += support[party];
+            }
+            if (total === 0) continue;
+
+            for (let party of Q.parties) votes[party] += pop * (support[party] / total);
+        }
+
+        let allVotes = votes.rep + votes.dem + votes.lib + votes.rad + votes.other;
+        if (allVotes === 0) continue;
+
+        // House: cube law, like your House elections
+        let powerTotal = 0;
+        for (let party of Q.parties) powerTotal += Math.pow(votes[party] / allVotes, 3);
+
+        let results = [];
+        let given = 0;
+        for (let party of Q.parties) {
+            let won = Math.floor(seats[state] * Math.pow(votes[party] / allVotes, 3) / powerTotal);
+            Q["south_" + party + "_r"] += won;
+            given += won;
+            results.push({party: party, pct: 100 * votes[party] / allVotes});
+        }
+        results.sort((a, b) => b.pct - a.pct);
+        let first = results[0];
+        let second = results[1];
+        Q["south_" + first.party + "_r"] += seats[state] - given;
+
+        // Senate: same rules as your Senate elections
+        let gap = first.pct - second.pct;
+        if (first.pct < 66 && gap <= 12 && !(first.pct >= 55 && gap > 10)) {
+            Q["south_" + first.party + "_senate_r"] += 1;
+            Q["south_" + second.party + "_senate_r"] += 1;
+        } else {
+            Q["south_" + first.party + "_senate_r"] += 2;
+        }
+    }
+
+    Q.seats_removed = 0;
+    Q.senate_seats_removed = 0;
+    for (let party of Q.parties) {
+        Q.seats_removed += Q["south_" + party + "_r"];
+        Q.senate_seats_removed += Q["south_" + party + "_senate_r"];
+    }
     Q.southgone = Q.seats_removed + Q.senate_seats_removed;
 !}
 tags: event
@@ -66,60 +107,9 @@ The decision now rests with us.
 @Refuse
 choose-if: radical_strength >= 30
 unavailable-subtitle: Our party doesn't support such radical ideas
-on-arrival: {!    
-    let seatsRemoved = 0;
-    let senateSeatsRemoved = 0;
-    
-    for (let state of Q.southern_states) {
-        if (Q.states.indexOf(state) === -1) continue;
-        
-        let statePop = 0;
-        let demVotes = 0;
-        let totalVotes = 0;
-        
-        for (let cls of Q.classes) {
-            let pop = Q[state + "_" + cls] || 0;
-            let dem = Q[state + "_" + cls + "_dem"] || 0;
-            let rep = Q[state + "_" + cls + "_rep"] || 0;
-            let other = Q[state + "_" + cls + "_other"] || 0;
-            statePop += pop;
-            demVotes += pop * dem;
-            totalVotes += pop * (dem + rep + other);
-        }
-        
-        let demShare = totalVotes > 0 ? demVotes / totalVotes : 0.6;
-        
-        let stateHouseSeats = 6;
-        let stateDemSeats = Math.round(stateHouseSeats * demShare);
-        let stateRepSeats = stateHouseSeats - stateDemSeats;
-        
-        Q.dem_r = Math.max(0, (Q.dem_r || 0) - stateDemSeats);
-        Q.rep_r = Math.max(0, (Q.rep_r || 0) - stateRepSeats);
-        seatsRemoved += stateHouseSeats;
-        
-        let stateDemSenate = Math.round(2 * demShare);
-        let stateRepSenate = 2 - stateDemSenate;
-        Q.dem_senate_r = Math.max(0, (Q.dem_senate_r || 0) - stateDemSenate);
-        Q.rep_senate_r = Math.max(0, (Q.rep_senate_r || 0) - stateRepSenate);
-        senateSeatsRemoved += 2;
-    }
-    
+on-arrival: {!
     Q.southern_seats_refused = 1;
-    Q.seats_removed = seatsRemoved;
-    Q.senate_seats_removed = senateSeatsRemoved;
-    
-    let totalHouse = Q.rep_r + Q.dem_r + (Q.lib_r || 0) + (Q.rad_r || 0) + (Q.other_r || 0);
-    let repPct = (Q.rep_r / totalHouse) * 100;
-    if (repPct >= 66.7) { Q.house_majority = 2; }
-    else if (repPct >= 50) { Q.house_majority = 1; }
-    else { Q.house_majority = 0; }
-    
-    let totalSenate = Q.rep_senate_r + Q.dem_senate_r + (Q.rad_senate_r || 0) + (Q.other_senate_r || 0);
-    let repSenPct = (Q.rep_senate_r / totalSenate) * 100;
-    if (repSenPct >= 66.7) { Q.sen_majority = 2; }
-    else if (repSenPct >= 50) { Q.sen_majority = 1; }
-    else { Q.sen_majority = 0; }
-    
+
     if (Q.radical_split == 1) {
         Q.radical_relation += 6;
     } else {
@@ -138,10 +128,27 @@ When the House Clerk begins the roll call, the names of the Southern delegations
 
 <span style="color: #0015bc;">**Democrats**</span> denounce the decision as an unconstitutional seizure of power, while President Johnson condemns Congress for usurping the will of the states.
 
-With [+ seats_removed +] House seats and [+ senate_seats_removed +] Senate seats left vacant, the balance of power in Washington shifts dramatically in favor of the <span style="color: #c00000;">**Republicans**</span>.
+By turning away [+ seats_removed +] Representatives and [+ senate_seats_removed +] Senators, the <span style="color: #c00000;">**Republicans**</span> keep their hold on Congress.
 
 @allow_seating
 on-arrival: {!
+    for (let party of Q.parties) {
+        Q[party + "_r"] += Q["south_" + party + "_r"];
+        Q[party + "_senate_r"] += Q["south_" + party + "_senate_r"];
+    }
+
+    let totalHouse = Q.rep_r + Q.dem_r + Q.lib_r + Q.rad_r + Q.other_r;
+    let repPct = (Q.rep_r / totalHouse) * 100;
+    if (repPct >= 66.7) { Q.house_majority = 2; }
+    else if (repPct >= 50) { Q.house_majority = 1; }
+    else { Q.house_majority = 0; }
+
+    let totalSenate = Q.rep_senate_r + Q.dem_senate_r + Q.lib_senate_r + Q.rad_senate_r + Q.other_senate_r;
+    let repSenPct = (Q.rep_senate_r / totalSenate) * 100;
+    if (repSenPct >= 66.7) { Q.sen_majority = 2; }
+    else if (repSenPct >= 50) { Q.sen_majority = 1; }
+    else { Q.sen_majority = 0; }
+
     if (Q.radical_split == 1) {
         Q.radical_relation -= 8;
     } else {
