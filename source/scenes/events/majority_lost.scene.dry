@@ -2,12 +2,13 @@ title: The New Balance in Congress
 subtitle: Do we still control Congress?
 new-page: true
 tags: event
-view-if: (radical_split = 1 and majority_check_rad = 0) or (liberal_split = 1 and majority_check_lib = 0) or (conservative_defection = 1 and majority_check_con = 0) or coalition_pending = 1
+view-if: view-if: majority_check_time != time and ((radical_split = 1 and majority_check_rad = 0) or (liberal_split = 1 and majority_check_lib = 0) or (conservative_defection = 1 and majority_check_con = 0) or coalition_pending = 1)
 on-arrival: {!
+    Q.majority_check_time = Q.time;
     if (Q.radical_split == 1) Q.majority_check_rad = 1;
     if (Q.liberal_split == 1) Q.majority_check_lib = 1;
     if (Q.conservative_defection == 1) Q.majority_check_con = 1;
-    Q.coalition_pending = 0;
+    Q.coalition_pending = ((Q.liberal_split == 1 || Q.radical_split == 1) && (Q.house_majority == 0 || Q.sen_majority == 0)) ? 1 : 0;
 
     // ===== HOUSE =====
     let totalHouse = Q.rep_r + Q.dem_r + Q.lib_r + Q.rad_r + Q.other_r;
