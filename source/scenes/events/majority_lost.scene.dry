@@ -2,7 +2,7 @@ title: The New Balance in Congress
 subtitle: Do we still control Congress?
 new-page: true
 tags: event
-view-if: view-if: majority_check_time != time and ((radical_split = 1 and majority_check_rad = 0) or (liberal_split = 1 and majority_check_lib = 0) or (conservative_defection = 1 and majority_check_con = 0) or coalition_pending = 1)
+view-if: majority_check_time != time and ((radical_split = 1 and majority_check_rad = 0) or (liberal_split = 1 and majority_check_lib = 0) or (conservative_defection = 1 and majority_check_con = 0) or coalition_pending = 1)
 on-arrival: {!
     Q.majority_check_time = Q.time;
     if (Q.radical_split == 1) Q.majority_check_rad = 1;
