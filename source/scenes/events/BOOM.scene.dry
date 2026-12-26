@@ -12,7 +12,7 @@ on-display: {!
     image.src = "img/BOOM.png";  
 
     cardEl.appendChild(image);  
-    var contentDiv = document.querySelector("#page #mid_panel #content");
+    var contentDiv = document.getElementById('content');
     contentDiv.appendChild(cardEl);
 !}
 
