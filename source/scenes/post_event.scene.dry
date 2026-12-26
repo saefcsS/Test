@@ -43,12 +43,11 @@ for (let c of Q.classes) {
     for (let party of partyKeys) {
         total += Q[c + '_' + party] || 0;
     }
+    if (total <= 0) continue;
 
-    if (total > 0) {
-        let scale = 100 / total;
-        for (let party of partyKeys) {
-            Q[c + '_' + party] *= scale;
-        }
+    let scale = 100 / total;
+    for (let party of partyKeys) {
+        Q[c + '_' + party] = (Q[c + '_' + party] || 0) * scale;
     }
 
     // Step 4: round while preserving the sum to exactly 100 (largest-remainder
@@ -83,37 +82,6 @@ for (let c of Q.classes) {
 
 // Clamp pro_republic
 Q.pro_republic = Math.min(Math.max(Q.pro_republic, 0), 99);
-
-for (let c of Q.classes) {
-    let classVotes = 0;
-    for (let party of Q.parties) classVotes += Q[c + '_' + party];
-    if (classVotes === 0) classVotes = 1; // prevent divide by zero
-    for (let party of Q.parties) {
-        let val = Q[c + '_' + party];
-        let normalized = val / classVotes;
-        Q[c + '_' + party + '_normalized'] = normalized;
-        Q[c + '_' + party + '_display'] = Math.min(100, Math.round(100 * normalized));
-    }
-}
-
-// Party support
-let totalSupport = 0;
-for (let party of Q.parties) {
-    let support = 0;
-    for (let c of Q.classes) {
-        if (Q.old_demographics) support += Q[c] * Q[c + '_' + party];
-        else support += Q[c] * Q[c + '_' + party + '_normalized'];
-    }
-    Q[party + '_support'] = support;
-    totalSupport += support;
-}
-
-// Normalize overall party support
-for (let party of Q.parties) {
-    Q[party + '_normalized'] = totalSupport ? Q[party + '_support'] / totalSupport : 1 / Q.parties.length;
-    Q[party + '_votes'] = Math.round(Q[party + '_normalized'] * 100);
-    Q[party + '_votes_display'] = Q[party + '_votes'];
-}
 
 // === House Projections ===
 let repVotesHouse = 0, demVotesHouse = 0, libVotesHouse = 0, radVotesHouse = 0, otherVotesHouse = 0;
@@ -287,8 +255,6 @@ for (let state of Q.states) {
     let libPct = (libVotes / totalVotes) * 100;
     let radPct = (radVotes / totalVotes) * 100;
     let otherPct = (otherVotes / totalVotes) * 100;
-    
-
 
     // === Electoral Pact Standings ===
     let results = [
@@ -331,7 +297,7 @@ for (let state of Q.states) {
             }
         }
     }
-    
+
     // === Apply Senate Allocation Rules ===
     if (first.pct >= 66 || (first.pct >= 55 && first.pct - second.pct > 10)) {
         addSeatsPro(first.party, 2);
@@ -448,7 +414,7 @@ for (let state of Q.states) {
   let otherVotes = 0;
 
   for (let cls of Q.classes) {
-    
+
     if (cls === "freemen" && Q.fifthteen == 0){
         // skip freemen if 15th amendment not passed
     }
@@ -912,7 +878,7 @@ if (Q.month_actions >= 1) {
 
         Q[state + "_unemployed"] = Math.max(0, Math.round(current_unemployed + change));
     }
- 
+
     let nationalOccupationLevel = Q.occupation || 0;
 
     let avgPostureTotal = 0;
@@ -931,6 +897,7 @@ if (Q.month_actions >= 1) {
             Q.army_strength += excess;
             Q.South_army_strength = Math.max(0, (Q.South_army_strength || 0) - excess);
         }
+        avgPostureTotal += Q[state + '_occupation_posture'] || 0;
     }
     let avgPosture = Q.southern_states.length ? avgPostureTotal / Q.southern_states.length : 0;
 
@@ -1043,7 +1010,7 @@ if (Q.month_actions >= 1) {
                 Q[bestState + '_reaction_stage'] = bestStage;
             }
         }
-        
+
         let kkkDelta = Q.kkk_strength - (Q.kkk_strength_last || 0);
         let whiteLDelta = Q.whiteL_strength - (Q.whiteL_strength_last || 0);
         for (let state of Q.southern_states) {
@@ -1087,7 +1054,7 @@ if (Q.month_actions >= 1) {
         Q.kkk_strength_last = Q.kkk_strength;
         Q.whiteL_strength_last = Q.whiteL_strength;
     }
-    
+
     // POLICE LOYALTY EFFECT
     if (Q.Us_police_loyalty < 0.41) {
         Q.kkk_strength += 3;   // +360 per year
@@ -1182,7 +1149,7 @@ if (Q.month_actions >= 1) {
         Q.gov_appeal_active = 0;
         Q.gov_appeal_state = '';
     }
-    
+
     let demReformDominant = (Q.dem_reform_strength > Q.dem_redeemer_strength) && (Q.dem_reform_dissent < Q.dem_redeemer_dissent);
     let demGrowthStates = demReformDominant ? Q.states : Q.southern_states;
 
@@ -1308,6 +1275,78 @@ if (corrTier >= 3) {
 if (corrTier >= 4) {
     // Borderline Criminal - conservatives smell blood, this compounds beyond the linear rate above
     Q.conservative_strength += (0.2 / 12) * (corrSeverity - 3);
+}
+
+// === FINAL ROUNDING (after every change to national class support) ===
+// Set precision to 100 to keep two decimals instead of whole numbers
+let precision = 1;
+
+for (let c of Q.classes) {
+    let partyKeys = ['rep', 'dem', 'other'];
+    if (Q.liberal_split) partyKeys.push('lib');
+    if (Q.radical_split) partyKeys.push('rad');
+
+    let total = 0;
+    for (let party of partyKeys) {
+        Q[c + '_' + party] = Math.max(0, Math.min(100, Q[c + '_' + party] || 0));
+        total += Q[c + '_' + party];
+    }
+    if (total <= 0) continue;
+
+    let floors = {};
+    let remainders = [];
+    let flooredSum = 0;
+
+    for (let party of partyKeys) {
+        let val = Q[c + '_' + party] * (100 * precision / total);
+        let f = Math.floor(val);
+        floors[party] = f;
+        remainders.push({ party: party, remainder: val - f });
+        flooredSum += f;
+    }
+
+    let leftover = 100 * precision - flooredSum;
+    remainders.sort((a, b) => b.remainder - a.remainder);
+
+    for (let i = 0; i < remainders.length; i++) {
+        floors[remainders[i].party] += (i < leftover) ? 1 : 0;
+    }
+
+    for (let party of partyKeys) {
+        Q[c + '_' + party] = floors[party] / precision;
+    }
+}
+
+// Normalized and display values
+for (let c of Q.classes) {
+    let classVotes = 0;
+    for (let party of Q.parties) classVotes += Q[c + '_' + party];
+    if (classVotes === 0) classVotes = 1; // prevent divide by zero
+    for (let party of Q.parties) {
+        let val = Q[c + '_' + party];
+        let normalized = val / classVotes;
+        Q[c + '_' + party + '_normalized'] = normalized;
+        Q[c + '_' + party + '_display'] = Math.min(100, Math.round(100 * normalized));
+    }
+}
+
+// Party support
+let totalSupport = 0;
+for (let party of Q.parties) {
+    let support = 0;
+    for (let c of Q.classes) {
+        if (Q.old_demographics) support += Q[c] * Q[c + '_' + party];
+        else support += Q[c] * Q[c + '_' + party + '_normalized'];
+    }
+    Q[party + '_support'] = support;
+    totalSupport += support;
+}
+
+// Normalize overall party support
+for (let party of Q.parties) {
+    Q[party + '_normalized'] = totalSupport ? Q[party + '_support'] / totalSupport : 1 / Q.parties.length;
+    Q[party + '_votes'] = Math.round(Q[party + '_normalized'] * 100);
+    Q[party + '_votes_display'] = Q[party + '_votes'];
 }
 
 Q.has_event = 0;
