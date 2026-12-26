@@ -25,7 +25,7 @@ on-display: {!
     image.src = "img/John_Hay_signs_Treaty_of_Paris,_1899.JPG";  
 
     cardEl.appendChild(image);  
-    var contentDiv = document.querySelector("#page #mid_panel #content");
+    var contentDiv = document.getElementById('content');
     contentDiv.appendChild(cardEl);
 !}
 

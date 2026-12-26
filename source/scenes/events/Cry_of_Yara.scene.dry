@@ -13,7 +13,7 @@ on-display: {!
     image.src = "img/Cry_of_Yara.jpg";  
 
     cardEl.appendChild(image);  
-    var contentDiv = document.querySelector("#page #mid_panel #content");
+    var contentDiv = document.getElementById('content');
     contentDiv.appendChild(cardEl);
 !}
 

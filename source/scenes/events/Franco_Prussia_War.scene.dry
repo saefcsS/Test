@@ -13,7 +13,7 @@ on-display: {!
     image.src = "img/A_v_Werner_-_Kaiserproklamation_am_18_Januar_1871_(3._Fassung_1885).jpg";  
 
     cardEl.appendChild(image);  
-    var contentDiv = document.querySelector("#page #mid_panel #content");
+    var contentDiv = document.getElementById('content');
     contentDiv.appendChild(cardEl);
 !}
 

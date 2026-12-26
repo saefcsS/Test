@@ -12,7 +12,7 @@ on-display: {!
     image.src = "img/General_Robert_E._Lee_surrenders_at_Appomattox_Court_House_1865.jpg";  
 
     cardEl.appendChild(image);  
-    var contentDiv = document.querySelector("#page #mid_panel #content");
+    var contentDiv = document.getElementById('content');
     contentDiv.appendChild(cardEl);
 !}
 max-visits: 1
