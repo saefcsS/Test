@@ -572,17 +572,36 @@ for (let state of Q.southern_states) {
 
 }
 
-if ((Q.house_majority === 1 || Q.house_majority === 2) && (Q.sen_majority === 1 || Q.sen_majority === 2)) 
-{
-    Q.rep_majority = 1;
-} 
-else if ((Q.house_majority === 1 || Q.house_majority === 2 || Q.rep_lib_working_majority === 1 || Q.rep_rad_working_majority === 1) && (Q.sen_majority === 1 || Q.sen_majority === 2 || Q.rep_lib_working_majority_senate === 1 || Q.rep_rad_working_majority_senate === 1)) 
-{
-    Q.rep_majority = 0.5;
-} 
-else {
-    Q.rep_majority = 0;
-}
+let houseTotal = Q.rep_r + Q.dem_r + Q.lib_r + Q.rad_r + Q.other_r;
+let senTotal = Q.rep_senate_r + Q.dem_senate_r + Q.lib_senate_r + Q.rad_senate_r + Q.other_senate_r;
+let housePct = (Q.rep_r / houseTotal) * 100;
+let senPct = (Q.rep_senate_r / senTotal) * 100;
+Q.house_majority = housePct >= 66.7 ? 2 : (housePct >= 50 ? 1 : 0);
+Q.sen_majority = senPct >= 66.7 ? 2 : (senPct >= 50 ? 1 : 0);
+if (Q.house_majority == 0) Q.majority_lost = 1;
+
+let libHouse = Q.liberal_split == 1 && Q.house_majority == 0 && (Q.rep_r + Q.lib_r) * 2 >= houseTotal;
+let libSen = Q.liberal_split == 1 && Q.sen_majority == 0 && (Q.rep_senate_r + Q.lib_senate_r) * 2 >= senTotal;
+let radHouse = Q.radical_split == 1 && Q.house_majority == 0 && (Q.rep_r + Q.rad_r) * 2 >= houseTotal;
+let radSen = Q.radical_split == 1 && Q.sen_majority == 0 && (Q.rep_senate_r + Q.rad_senate_r) * 2 >= senTotal;
+Q.lib_deal = (libHouse || libSen) ? 1 : 0;
+Q.rad_deal = (radHouse || radSen) ? 1 : 0;
+
+if (Q.coalition_partner == "lib" && !Q.lib_deal) Q.coalition_partner = 0;
+if (Q.coalition_partner == "rad" && !Q.rad_deal) Q.coalition_partner = 0;
+
+Q.rep_lib_working_majority = (Q.coalition_partner == "lib" && libHouse) ? 1 : 0;
+Q.rep_lib_working_majority_senate = (Q.coalition_partner == "lib" && libSen) ? 1 : 0;
+Q.rep_rad_working_majority = (Q.coalition_partner == "rad" && radHouse) ? 1 : 0;
+Q.rep_rad_working_majority_senate = (Q.coalition_partner == "rad" && radSen) ? 1 : 0;
+
+let houseHeld = Q.house_majority >= 1 || Q.rep_lib_working_majority == 1 || Q.rep_rad_working_majority == 1;
+let senHeld = Q.sen_majority >= 1 || Q.rep_lib_working_majority_senate == 1 || Q.rep_rad_working_majority_senate == 1;
+if (Q.house_majority >= 1 && Q.sen_majority >= 1) Q.rep_majority = 1;
+else Q.rep_majority = (houseHeld && senHeld) ? 0.5 : 0;
+
+Q.seat_key = [Q.rep_r, Q.dem_r, Q.lib_r, Q.rad_r, Q.rep_senate_r, Q.dem_senate_r, Q.lib_senate_r, Q.rad_senate_r].join("-");
+Q.coalition_available = (!Q.coalition_partner && (Q.lib_deal || Q.rad_deal) && Q.seat_key != Q.coalition_offer_key) ? 1 : 0;
 
 if (Q.fifthteen == 0) {
     Q.freedmen_turnout = 0;

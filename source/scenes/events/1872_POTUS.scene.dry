@@ -70,9 +70,9 @@ let baselineDem = 42;
 let nationalRepSwing = (Q.workers_rep + Q.middle_class_rep + Q.rural_rep + Q.freemen_rep + Q.immigrant_laborers_rep + Q.unemployed_rep) / 6 - baselineRep;
 let nationalDemSwing = (Q.workers_dem + Q.middle_class_dem + Q.rural_dem + Q.freemen_dem + Q.immigrant_laborers_dem + Q.unemployed_dem) / 6 - baselineDem;
 
-// If fusion occurred, dem and lib vote combine against republicans
-// We need to track the fusion candidate separately
 let fusionCandidate = Q.greeley_fusion ? "lib" : "dem";
+
+let popTotals = { rep: 0, dem: 0, lib: 0, rad: 0 };
 
 for (let state of Q.states) {
   let votes = { rep: 0, dem: 0, lib: 0, rad: 0 };
@@ -197,6 +197,10 @@ for (let state of Q.states) {
   let margin = votes.rep - (votes.dem + votes.lib + votes.rad);
   let marginPct = ((Math.abs(margin) / (votes.rep + votes.dem + (votes.lib || 0) + (votes.rad || 0))) * 100).toFixed(2);
   console.log(`${state} winner: ${winner}, rep=${votes.rep.toFixed(0)}, dem=${votes.dem.toFixed(0)}, lib=${votes.lib.toFixed(0)}, rad=${votes.rad.toFixed(0)}, margin=${marginPct}%`);
+  popTotals.rep += votes.rep;
+  popTotals.dem += votes.dem;
+  popTotals.lib += votes.lib;
+  popTotals.rad += votes.rad;
 }
 
 // Allocate EVs
@@ -219,13 +223,6 @@ else if (Q.demEVTotal >= majority) Q.potus_winner = "dem";
 else if (Q.libEVTotal >= majority) Q.potus_winner = "lib";
 else if (Q.radEVTotal >= majority) Q.potus_winner = "rad";
 else Q.potus_winner = "house";
-
-let popTotals = { rep: 0, dem: 0, lib: 0, rad: 0 };
-
-popTotals.rep += votes.rep;
-popTotals.dem += votes.dem;
-popTotals.lib += votes.lib;
-popTotals.rad += votes.rad;
 
 let popTotal = popTotals.rep + popTotals.dem + popTotals.lib + popTotals.rad;
 Q.lib_popular_pct = popTotal > 0 ? Math.round((popTotals.lib / popTotal) * 1000) / 10 : 0;

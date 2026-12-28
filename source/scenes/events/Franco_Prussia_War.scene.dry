@@ -10,7 +10,8 @@ on-display: {!
 
     var image = new Image();  
     image.className = "face-img";  
-    image.src = "img/A_v_Werner_-_Kaiserproklamation_am_18_Januar_1871_(3._Fassung_1885).jpg";  
+    image.src = "img/A_v_Werner_-_Kaiserproklamation_am_18_Januar_1871_(3._Fassung_1885).jpg";
+    image.title = "Omg, Germany to Save reference!?!??!!?";
 
     cardEl.appendChild(image);  
     var contentDiv = document.getElementById('content');

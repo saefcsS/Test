@@ -2,7 +2,7 @@ title: Civil Rights
 new-page: true
 is-card: true
 tags: cotus_affairs, cabinet
-view-if: rep_majority = 1 and civil_rights_timer = 0 and civil_service_act_available = 1
+view-if: rep_majority = 1 and civil_rights_timer = 0
 card-image: img/Freedmen.jpg
 on-arrival: civil_rights_timer += 6; month_actions += 1
 
