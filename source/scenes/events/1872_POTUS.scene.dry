@@ -64,7 +64,6 @@ let closeStates = {
 
 let fusionModifier = Q.greeley_fusion ? 0.5 : 1.0;
 
-// National swing calculation
 let baselineRep = 55;
 let baselineDem = 42;
 let nationalRepSwing = (Q.workers_rep + Q.middle_class_rep + Q.rural_rep + Q.freemen_rep + Q.immigrant_laborers_rep + Q.unemployed_rep) / 6 - baselineRep;
@@ -102,14 +101,12 @@ for (let state of Q.states) {
     let adjLib = Q.liberal_split ? (0.5 * localLib + 0.5 * nationalLib) : 0;
     let adjRad = Q.radical_split ? (0.5 * localRad + 0.5 * nationalRad) : 0;
 
-    // Apply national swing
     adjRep = Math.max(0, adjRep + nationalRepSwing * 0.3);
     adjDem = Math.max(0, adjDem + nationalDemSwing * 0.3);
 
-    // If fusion occurred, Democratic voters fold into the Greeley/lib vote
     if (Q.greeley_fusion) {
       adjLib += adjDem * 0.70;
-      adjDem = adjDem * 0.30; // residual protest vote / abstentions modeled as reduced dem
+      adjDem = adjDem * 0.30;
     }
 
     if (Q.liberal_split && !Q.greeley_fusion) {
@@ -117,7 +114,6 @@ for (let state of Q.states) {
       adjDem = adjDem * 0.85;
     }
 
-    // RNG noise before normalizing
     adjRep *= (0.92 + Math.random() * 0.16);
     adjDem *= (0.92 + Math.random() * 0.16);
     if (Q.liberal_split || Q.greeley_fusion) adjLib *= (0.92 + Math.random() * 0.16);
@@ -132,7 +128,6 @@ for (let state of Q.states) {
     if (Q.radical_split) votes.rad += pop * (adjRad / total);
   }
 
-  // Close state nudge, weakened by fusion modifier
   if (closeStates[state] !== undefined) {
     let nudge = closeStates[state] * 0.1 * fusionModifier;
     let randomJitter = (Math.random() * 0.8) - 0.4;
@@ -159,7 +154,6 @@ for (let state of Q.states) {
     }
   }
 
-  // Determine state winner
   let winner = "rep";
   if (Q.greeley_fusion) 
   {
@@ -203,7 +197,6 @@ for (let state of Q.states) {
   popTotals.rad += votes.rad;
 }
 
-// Allocate EVs
 for (let state of Q.states) {
   let ev = Q[state + "_EV_" + Q.year];
   if (!ev) continue;
@@ -249,7 +242,6 @@ Q.faithless_elector = 1;
 
 Q.faithless_vote_for = (sweepParty === "rep") ? (Q.greeley_fusion ? "Greeley" : Q.dem_candidate_1872) : Q.Candidate;
 
-// Washington Reborn: sweeping every state is still rewarded
 if (sweepParty === "rep") this.achieve("washington");
 }
 
@@ -450,15 +442,15 @@ on-arrival: {!
 
 The <span style="color: #c00000;">**Republicans**</span> have won the election. [? if Candidate = "Grant" : Grant's victory is a resounding endorsement of his first term. ?][? if liberal_split = 1: The <span style="color: #DAA520;">**Liberal Republican**</span> revolt has been crushed at the polls. ?]
 
-[? if Candidate = "Wade" : Wade's Radical coalition has held together long enough to win. ?][? if liberal_split = 1: The <span style="color: #DAA520;">**Liberal Republicans**</span> are routed. Reconstruction enters a new, more forceful phase. ?]
+[? if Candidate = "Wade" : Wade's Radical coalition has held together long enough to win. ?][? if liberal_split = 1: The <span style="color: #DAA520;">**Liberal Republicans**</span> are routed. ?]
 
-[? if Candidate = "Chase" : Chase wins a second term, vindicating his moderate course. The Radicals are displeased but powerless. ?][? if liberal_split = 1 and Candidate = "Chase": The <span style="color: #DAA520;">**Liberal Republican**</span> challenge has collapsed. ?]
+[? if Candidate = "Chase" : Chase wins a second term with his moderatism. The Radicals are displeased but powerless. ?][? if liberal_split = 1 and Candidate = "Chase": The <span style="color: #DAA520;">**Liberal Republican**</span> challenge has collapsed. ?]
 
-[? if Candidate = "Blaine" : James Blaine carries the <span style="color: #c00000;">**Republican**</span> banner to victory. The new president will chart his own course, distinct from the Radical era. ?]
+[? if Candidate = "Blaine" : James Blaine carries the <span style="color: #c00000;">**Republican**</span> banner to victory. The new president will chart his own course distinct from the Radical era. ?][? if liberal_split = 1: The <span style="color: #DAA520;">**Liberal Republicans**</span> are routed. ?]
 
-[? if Candidate = "Conkling" : Roscoe Conkling, the New York machine boss, has won the presidency. The spoils system is safe for another four years. ?]
+[? if Candidate = "Conkling" : Roscoe Conkling, the New York machine boss has won the presidency.?][? if liberal_split = 1: The <span style="color: #DAA520;">**Liberal Republicans**</span> are routed. ?]
 
-[? if greeley_fusion = 1 : Despite the unified opposition of <span style="color: #0015bc;">**Democrats**</span> and <span style="color: #DAA520;">**Liberal Republicans**</span>, the <span style="color: #c00000;">**Republican**</span> machine proved too strong. The fusion experiment has failed. ?]
+[? if greeley_fusion = 1 : Despite the unified opposition of <span style="color: #0015bc;">**Democrats**</span> and <span style="color: #DAA520;">**Liberal Republicans**</span>, the <span style="color: #c00000;">**Republicans**</span> proved too strong. ?]
 
 @defeat_dem_1872
 title: The <span style="color: #0015bc;">**Democrats**</span> have won the presidency.
@@ -538,11 +530,11 @@ on-arrival:{!
 
 [? if dem_candidate_1872 = "Hancock" : General Hancock's formidable coalition of <span style="color: #0015bc;">**Democrats**</span> and disaffected <span style="color: #c00000;">**Republicans**</span> has carried enough states to deny the <span style="color: #c00000;">**Republicans**</span> an electoral majority. The soldier who held the line at Gettysburg now takes the White House. Reconstruction faces an uncertain future under a <span style="color: #0015bc;">**Democratic**</span> president. ?]
 
-[? if dem_candidate_1872 = "Thurman" : The "Old Roman" has pulled off a stunning upset. Thurman's Ohio base proved decisive, and the <span style="color: #0015bc;">**Democrats**</span> have reclaimed the White House for the first time since Buchanan. ?]
+[? if dem_candidate_1872 = "Thurman" : The "Old Roman" has pulled off a stunning upset. The <span style="color: #0015bc;">**Democrats**</span> have reclaimed the White House for the first time since Buchanan. ?]
 
-[? if dem_candidate_1872 = "Bayard" : Bayard's conservative coalition has won enough Southern and border states to reach the presidency. It is the end of the Radical Reconstruction era. ?]
+[? if dem_candidate_1872 = "Bayard" : Bayard's conservative coalition has won enough states to reach the presidency. He plans to begin the end of the Radical Reconstruction era. ?]
 
-[? if dem_candidate_1872 = "Pendleton" : Pendleton's Greenback platform has mobilized an unlikely coalition of debtors, farmers, and workers sufficient to reach the White House. The financial establishment is in a panic. ?]
+[? if dem_candidate_1872 = "Pendleton" : Pendleton's Greenback platform has mobilized an unlikely coalition of debtors, farmers, and workers sufficient to reach the White House. The financial establishment is in a panic over his populist policies. ?]
 
 @defeat_greeley_fusion
 title: The Greeley fusion ticket has won!
@@ -571,9 +563,9 @@ on-arrival:{!
 
 !}
 
-The impossible has happened. The combined <span style="color: #0015bc;">**Democratic**</span> and <span style="color: #DAA520;">**Liberal Republican**</span> coalition has carried enough states to deny the <span style="color: #c00000;">**Republicans**</span> an electoral majority. Horace Greeley the eccentric editor who spent decades denouncing the <span style="color: #0015bc;">**Democratic Party**</span> will be the next President of the United States, carried there on <span style="color: #0015bc;">**Democratic**</span> votes.
+The impossible has happened. The combined <span style="color: #0015bc;">**Democratic**</span> and <span style="color: #DAA520;">**Liberal Republican**</span> coalition has carried enough states to deny the <span style="color: #c00000;">**Republicans**</span> an electoral majority. Horace Greeley the eccentric editor who spent decades denouncing the <span style="color: #0015bc;">**Democratic Party**</span> will be the next President of the United States with the help of his former enemies.
 
-The victory is bittersweet for everyone. <span style="color: #0015bc;">**Democrats**</span> feel they have swallowed a bitter pill. <span style="color: #DAA520;">**Liberal Republicans**</span> are triumphant but uncertain whether Greeley can govern. The <span style="color: #c00000;">**Republican Party**</span>, for the first time since the war, finds itself locked out of the White House. Reconstruction's future hangs in the balance.
+<span style="color: #0015bc;">**Democrats**</span> feel they have swallowed a bitter pill while <span style="color: #DAA520;">**Liberal Republicans**</span> are triumphant but uncertain whether Greeley can govern with rumors spreading of his sickness getting out to the public. The <span style="color: #c00000;">**Republican Party**</span> for the first time since the war finds itself locked out of the White House.
 
 @defeat_greeley_independent
 title: The <span style="color: #DAA520;">**Liberal Republicans**</span> have won!
@@ -603,7 +595,7 @@ on-arrival: {!
 
 !}
 
-In a stunning three-way upset, Horace Greeley and the <span style="color: #DAA520;">**Liberal Republicans**</span> have won an electoral majority without <span style="color: #0015bc;">**Democratic**</span> fusion. The split opposition vote has somehow broken in Greeley's favor. The <span style="color: #c00000;">**Republican Party**</span> is shattered, and Reconstruction faces an uncertain future under a president who campaigned on ending military occupation of the South.
+In a stunning upset, Horace Greeley and the <span style="color: #DAA520;">**Liberal Republicans**</span> have won an electoral majority against the two electoral juggernauts of the <span style="color: #c00000;">**Republicans**</span> and <span style="color: #0015bc;">**Democrats**</span>. The <span style="color: #c00000;">**Republican Party**</span> is humilated by this defeat and Reconstruction faces an uncertain future under a president who campaigned on ending military occupation of the South.
 
 @house_decides_1872
 title: No majority with the election going to the House!
@@ -850,7 +842,7 @@ on-arrival: {!
   }
 !}
 
-No candidate has secured a majority of electoral votes. Under the Constitution, the election is thrown to the House of Representatives, where each state delegation casts a single vote.
+No candidate has secured a majority of electoral votes. Under the Constitution, the election is decided by the House of Representatives, where each state delegation casts a single vote.
 
 [? if house_majority >= 1 : With <span style="color: #c00000;">**Republicans**</span> controlling a majority of state delegations, the House elects [+ Candidate +] as President. ?]
 [? if house_majority < 1 : The <span style="color: #0015bc;">**Democratic**</span>-leaning delegations carry the day. [+ dem_candidate_1872 +] is elected President by the House. ?]
@@ -882,7 +874,7 @@ on-arrival: {!
     Q.sect_agriculture_party = "Rad";
 !}
 
-The <span style="color: #7A1F5C;">**Radical Republicans**</span> have carried an outright electoral majority, breaking away from the regular party organization entirely. Reconstruction enters its most uncompromising phase yet, with the new administration committed to a hard line against the Redeemers of the South.
+The <span style="color: #7A1F5C;">**Radical Republicans**</span> somehow carried an outright electoral majority. Reconstruction will enter its most uncompromising phase yet with the new president committed to a hard line against the <span style="color: #002765;">**Redeemers**</span> of the South.
 
 @defeat_O_1872
 title: Something has gone very wrong.

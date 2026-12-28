@@ -7,9 +7,9 @@ max-visits: 1
 
 = A Deal in the North
 
-The Russian Empire has quietly offered to sell its vast territory of Alaska to the United States. Secretary of State William H. Seward is eager to accept, viewing it as a strategic and economic opportunity.
+The Russian Empire has offered to sell its North American territory of Alaska to the United States. Secretary of State William H. Seward is eager to accept viewing it as a strategic and economic opportunity.
 
-Skeptics mock the idea saying that the land is just a frozen wasteland. With Congress still embroiled in Reconstruction, many question the wisdom of spending $7 million on an icebox.
+Skeptics like New York Tribune editor Horace Greeley mock the idea, saying that the land is just a frozen wasteland and are using the planned treaty to undermine President Johnson, while <span style="color: #7A1F5C;">**Radicals**</span> see it as a distraction from the mission of rebuilding the South after the Civil War.
 
 Should we proceed with this purchase or focus our resources at home?
 
@@ -35,11 +35,11 @@ on-display: {!
 !}
 
 
-We finalize the Alaska Purchase. While critics remain vocal, visionaries hail the acquisition as a step toward America's growing influence in the Pacific and Arctic. However, many question prioritizing expansion over justice at home.
+We finalize the Alaska Purchase. While critics remain vocal, visionaries hail the purchase as a step toward America's growing influence beyond our borders.
 
 @reject_alaska
 subtitle: Focus on Reconstruction
 on-arrival: conservative_strength += 1; radical_dissent += 1; uk_relation += 2;
 
-We decline the offer. For now, we must focus on mending the Union. Russia expresses disappointment, but our critics applaud our restraint.
+We decline the offer for whatever reason. For now, we are focused on mending the Union. Russia expresses disappointment as the British Empire continues to eye the territory as part of the broader "Great Game".
 

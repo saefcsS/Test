@@ -15,11 +15,11 @@ face-image: img/thomas-nast-camilla-cartoon_001.jpg
 
 = The Camilla Massacre
 
-A procession of Black <span style="color: #c00000;">**Republicans**</span> and their white allies marches from Albany to Camilla, the county seat of Mitchell County. They have come to hear <span style="color: #c00000;">**Republican**</span> candidates speak and hold a political rally. Among them are Philip Joiner, a Black legislator recently expelled from the state assembly, and several white <span style="color: #c00000;">**Republican**</span> organizers.
+A procession of Black <span style="color: #c00000;">**Republicans**</span> and their white allies marches from Albany to Camilla, the county seat of Mitchell County. They have come to hear <span style="color: #c00000;">**Republican**</span> candidates speak and hold a political rally. Among them are Philip Joiner, a Black legislator recently expelled from the state assembly and several white <span style="color: #c00000;">**Republican**</span> organizers.
 
-White <span style="color: #0015bc;">**Democrats**</span> in Camilla have made clear that no <span style="color: #c00000;">**Republicans**</span> rally will be allowed. As the procession enters the courthouse square, armed white men open fire. The marchers scatter into the surrounding fields and woods. The attackers pursue them along the roads toward Albany, shooting and beating those they catch. About a dozen Black men are killed, and many more are wounded.
+White <span style="color: #0015bc;">**Democrats**</span> in Camilla have made clear that no <span style="color: #c00000;">**Republican**</span> rally will be allowed. As the procession enters the courthouse square, armed white men open fire causing the marchers to scatter into the surrounding fields and woods. The attackers pursue them along the roads toward Albany, shooting and beating those they catch. About a dozen Black men are killed and many more are wounded.
 
-Local authorities blame the victims, claiming the procession threatened the town. Survivors tell a different story. Their accounts reach the Freedmen's Bureau and Northern newspapers, turning the massacre into a national scandal. The attack has achieved one of its aims: Black voters across southwest Georgia have been warned what may happen if they take part in <span style="color: #c00000;">**Republican**</span> politics.
+Local authorities falsely blame the victims claiming the procession threatened the town. The victims accounts reach the Freedmen's Bureau and Northern newspapers turning the massacre into a national scandal. The attack has achieved one of its aims in showing Black voters across southwest Georgia what may happen if they take part in <span style="color: #c00000;">**Republican**</span> politics.
 
 [? if GA_occupation_posture >= 1 : There are [+ GA_garrison_troops +] thousand federal troops in Georgia, but none were near enough to Camilla to matter. ?][? if GA_occupation_posture < 1 : There are no federal troops stationed in Georgia to send. ?]
 
@@ -45,9 +45,7 @@ on-arrival: {!
 
 We send federal officers to take testimony from survivors and identify the men who led the attack. The investigation is conducted under military authority, beyond the reach of local officials who have refused to act.
 
-[? if GA_garrison_troops >= 8 : With a substantial garrison nearby, soldiers can protect witnesses and help investigators make arrests. Several men identified by survivors are taken into custody. ?][? if GA_garrison_troops < 8 : The force is too small to protect every witness. Some survivors agree to testify, but others fear retaliation from the men who still live in their neighborhoods. The investigation identifies several suspects, though many escape arrest. ?]
-
-The arrests provoke an angry response from <span style="color: #0015bc;">**Democrats**</span> across Georgia. They denounce the commission as an abuse of military power. <span style="color: #7A1F5C;">**Radicals**</span> insist that ordinary courts have already failed the victims. The commission may secure a measure of justice, but its authority depends on the federal government's willingness to enforce it.
+[? if GA_garrison_troops >= 8 : With a substantial garrison nearby, soldiers can protect witnesses and help investigators make arrests. Several men identified by survivors are taken into custody. ?][? if GA_garrison_troops < 8 : The force is too small to protect every witness. Some survivors agree to testify, but others fear retaliation from the men who still live in their neighborhoods. The investigation identifies several suspects though many escape arrest. ?] The arrests provoke an angry response from <span style="color: #0015bc;">**Democrats**</span> across Georgia denouncing the commission as an abuse of military power.
 
 @congress_inquiry
 choose-if: rep_majority >= 1
@@ -63,11 +61,9 @@ on-arrival: {!
     Q.conservative_dissent += 1;
 !}
 
-We ask Congress to investigate the massacre and hear testimony from survivors, Freedmen's Bureau officers and <span style="color: #c00000;">**Republican**</span> organizers. Witnesses can speak outside Mitchell County, away from the men who attacked them and the local officials who have defended the attackers.
+We ask Congress to investigate the massacre and hear testimony from survivors, Freedmen's Bureau officers and <span style="color: #c00000;">**Republican**</span> organizers. Witnesses will speak outside Mitchell County, away from the men who attacked them and the local officials who have defended the attackers.
 
-<span style="color: #7A1F5C;">**Radicals**</span> demand federal action against those responsible. <span style="color: #0015bc;">**Democrats**</span> dismiss the investigation as a partisan attack on the South.
-
-The hearings bring the massacre before the country, and Northern newspapers carry the survivors' accounts. The investigation does little to protect <span style="color: #c00000;">**Republicans**</span> in Mitchell County in the immediate term, but it strengthens the case for continued federal supervision of Georgia. Whether Congress will act on the evidence remains to be seen.
+The hearings bring the massacre before the country and Northern newspapers report about the survivors' accounts. The investigation does little to protect <span style="color: #c00000;">**Republicans**</span> in Mitchell County in the immediate term, but it strengthens the case for continued federal supervision of Georgia and broader military reconstruction.
 
 @state_courts
 go-to: courts_remade if judicial_reform >= 3; courts_divided if judicial_reform >= 2 and judicial_reform < 3; courts_closed if judicial_reform < 2
@@ -84,9 +80,7 @@ on-arrival: {!
     Q.conservative_dissent += 1;
 !}
 
-The proceedings expose the weakness of Georgia's courts. A judge willing to pursue the case manages to secure a handful of indictments, but local officials obstruct the investigation and several suspects escape trial. The leading figures behind the attack walk free. A few lesser participants face charges, giving prosecutors a limited success to show for their efforts.
-
-The result offers little comfort to the survivors. Justice is possible in Georgia, but it depends on finding officials willing to pursue a case that much of the local establishment wants buried.
+The proceedings expose the weakness of Georgia's courts. A judge willing to pursue the case manages to secure a handful of indictments, but local officials obstruct the investigation and several suspects escape trial. The leading figures behind the attack walk free and lesser participants face charges.
 
 @courts_divided
 on-arrival: {!
@@ -99,9 +93,7 @@ on-arrival: {!
     Q.conservative_dissent += 1;
 !}
 
-The county grand jury balks, but a judge friendly to Reconstruction takes up one narrow part of the case. A handful of men are indicted, fewer are tried, and the leading figures walk free on technicalities.
-
-The message is ambiguous. Justice is possible in Georgia, but no one at the rally's next meeting will count on it.
+A handful of men are indicted, fewer are tried, and the leading figures walk free on technicalities. The ruling is ambiguous due to the mixed nature of the judicial system across the south.
 
 @courts_closed
 on-arrival: {!
@@ -115,6 +107,6 @@ on-arrival: {!
     Q.dem_relation += 2;
 !}
 
-The case goes before a local grand jury, where the sheriff's account carries more weight than the testimony of the survivors. The jurors conclude that the marchers provoked the violence and refuse to return indictments. [? if judicial_reform >= 1 : The few judges we have managed to replace are too far removed from Mitchell County to overcome the local authorities' resistance. ?][? if judicial_reform < 1 : The courts remain under the control of men whose loyalties have changed little since the war. ?]
+The case goes before a local grand jury and the jurors conclude that the marchers provoked the violence and refuse to return indictments. [? if judicial_reform >= 1 : The few judges we have managed to replace are too far removed from Mitchell County to overcome the local authorities' resistance. ?][? if judicial_reform < 1 : The courts remain under the control of men whose loyalties have changed little since the war. ?]
 
-No one is punished for the killings. Some survivors are accused of provoking the attack, while witnesses who spoke to federal investigators face threats of their own. <span style="color: #0015bc;">**Democrats**</span> praise the verdict as a defense of local self-government. Republican organizers draw a different lesson. In Mitchell County, a man can be killed for attending a political meeting, and the courts will do nothing about it.
+No one is punished for the killings with <span style="color: #0015bc;">**Democrats**</span> praising the verdict as a defense of local self-government.

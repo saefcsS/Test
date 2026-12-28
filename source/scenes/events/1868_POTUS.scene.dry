@@ -8,7 +8,7 @@ max-visits: 1
 
 The Presidential election are to be held now.
 
-[? if liberal_split = 1 : The <span style="color: #DAA520;">**Liberal Republicans**</span> have fielded their own candidate, threatening to split the anti-<span style="color: #0015bc;">**Democrat**</span> vote. ?]
+[? if liberal_split = 1 : The <span style="color: #DAA520;">**Liberal Republicans**</span> have fielded their own candidate threatening to split the anti-<span style="color: #0015bc;">**Democrat**</span> vote. ?]
 
 [? if radical_split = 1 : The <span style="color: #7A1F5C;">**Radical Republicans**</span> have fielded their own candidate to counter our candidate for president. ?]
 
@@ -21,8 +21,6 @@ Q.demEVTotal = 0;
 Q.libEVTotal = 0;
 Q.radEVTotal = 0;
 
-// Close states add a small nudge toward historical margins, but
-// player actions can fully override them
 let closeStates = {
   "VT": 57.14,
   "MA": 39.53,
@@ -59,8 +57,6 @@ let closeStates = {
   "KY": -49.10
 };
 
-// National swing: how far each party's national support deviates from baseline
-// This means campaigning and events actually move the needle
 let baselineRep = 52;
 let baselinedem = 45;
 let nationalRepSwing = (Q.workers_rep + Q.middle_class_rep + Q.rural_rep + Q.freemen_rep + Q.immigrant_laborers_rep + Q.unemployed_rep) / 6 - baselineRep;
@@ -131,7 +127,6 @@ for (let state of Q.states) {
     }
   }
 
-  // Determine state winner
   let winner = "rep";
   if (votes.dem >= votes.rep && votes.dem >= votes.lib && votes.dem >= votes.rad) winner = "dem";
   if (Q.liberal_split && votes.lib >= votes.rep && votes.lib >= votes.dem && votes.lib >= votes.rad) winner = "lib";
@@ -151,7 +146,6 @@ for (let state of Q.states) {
   console.log(`${state} winner: ${winner}, rep=${votes.rep.toFixed(0)}, dem=${votes.dem.toFixed(0)}, lib=${votes.lib.toFixed(0)}, rad=${votes.rad.toFixed(0)}, margin=${marginPct}%`);
 }
 
-// Allocate EVs
 for (let state of Q.states) {
   let ev = Q[state + "_EV_" + Q.year];
   if (!ev) continue;
@@ -187,10 +181,8 @@ if (sweepParty !== "") {
   Q[rivalParty + "EVTotal"] += 1;
   Q.faithless_elector = 1;
 
-  // 1872: (Q.greeley_fusion ? "Greeley" : Q.dem_candidate_1872)   1876: Q.dem_candidate_1876
   Q.faithless_vote_for = (sweepParty === "rep") ? "Seymour" : Q.Candidate;
 
-  // Washington Reborn: sweeping every state is still rewarded
   if (sweepParty === "rep") this.achieve("washington");
 }
 
@@ -239,8 +231,6 @@ on-display: {!
     dc: Q.dc_winner_color,
   };
 
-  // NEW: build results from the percentages saved during on-arrival,
-  // instead of hardcoding two states by hand
   let results = {};
   for (let state of Q.states) {
     let key = state.toLowerCase();
@@ -420,15 +410,18 @@ on-arrival: {!
     Q.sect_agriculture_party = "Rad";
 !}
 
+The Radicals won somehow?
+
 @house_decides
 title: No majority with the election going to the House!
-subtitle: Rep: [+ repEVTotal +] | Dem: [+ demEVTotal +][? if liberal_split = 1 : | Lib: [+ libEVTotal +] ?] | Rad: [+ radEVTotal +]
+subtitle: Rep: [+ repEVTotal +], Dem: [+ demEVTotal +][? if liberal_split = 1 : , Lib: [+ libEVTotal +] ?] , Rad: [+ radEVTotal +]
 view-if: potus_winner = "house"
 on-arrival: {!
   if (Q.house_majority >= 1) {
     Q.potus_winner = "rep";
     Q.president = Q.Candidate;
     Q.president_party = "rep"
+
     if (Q.Candidate == "Grant") {
       Q.Winner_68 = "Grant";
       Q.president_party = "rep"
@@ -512,7 +505,7 @@ on-arrival: {!
   }
 !}
 
-No candidate has secured a majority of electoral votes. Under the Constitution, the election is thrown to the House of Representatives, where each state delegation casts a single vote.
+No candidate has secured a majority of electoral votes. Under the Constitution, the election is thrown to the House of Representatives where each state delegation casts a single vote.
 
 [? if house_majority >= 1 : With <span style="color: #c00000;">**Republicans**</span> controlling a majority of state delegations, the House elects our candidate as President. ?][? if house_majority < 1 : The <span style="color: #0015bc;">**Democratic**</span>-leaning delegations carry the day, and Seymour is elected President by the House. ?]
 
