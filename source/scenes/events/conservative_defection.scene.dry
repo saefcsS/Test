@@ -7,13 +7,13 @@ max-visits: 1
 
 = The Conservative Republican Defection
 
-The tensions within the <span style="color: #c00000;">**Republican Party**</span> have finally reached a breaking point, this time from the opposite direction. A faction of the party's most committed conservatives, veterans, businessmen, and border-state moderates who backed the war and the Union but never much cared for military Reconstruction or radical experiments in the South, has decided it can no longer work within the regular organization.
+The tensions within the <span style="color: #c00000;">**Republican Party**</span> have finally reached a breaking point. A faction of the party's most committed conservatives, veterans, businessmen, and border-state moderates who backed the war and the Union but never much cared for Reconstruction or radical experiments in the South has decided it can no longer tolerate our actions.
 
-[? if radical_strength >= 40 : The **<span style="color: #7A1F5C;">Radical</span>** wing's growing influence over party policy has been the final straw. These conservatives see continued military enforcement, sweeping civil rights guarantees, and open hostility to the South's old leadership as a betrayal of the Union the war was supposed to restore, not remake. ?]
+[? if radical_strength >= 40 : The **<span style="color: #7A1F5C;">Radical</span>** wing's growing influence over party policy has been the final straw. These conservatives see continued military enforcement, sweeping civil rights guarantees, and open hostility to the South's old leadership as a betrayal of the Union the war was supposed to restore. ?]
 
-[? if radical_strength < 40 : Even without a strong Radical faction to blame, these conservatives remain convinced that the party has grown too entangled with federal power, too indulgent of corruption, and too unwilling to let the South govern its own affairs again. ?]
+[? if radical_strength < 40 : These conservatives remain convinced that the party has grown too entangled with federal power, too corruption, and unwilling to let the South govern its own affairs again. ?]
 
-They have broken away, some crossing the floor to the <span style="color: #0015bc;">**Democratic Party**</span> outright, others declaring themselves independent rather than answer to a party they no longer recognize. Sympathetic newspapers and business circles across the North and border states have already begun treating the break as settled fact.
+Some crossing the floor to the <span style="color: #0015bc;">**Democratic Party**</span> outright while others declaring themselves independent rather than answer to a party they no longer recognize. Sympathetic newspapers and business circles across the North and border states have already begun treating the break as settled fact.
 
 - @accept_defection: Accept the defection and focus on consolidating the remaining party.
 - @reach_out: Attempt to bring the conservatives back into the fold.
@@ -22,11 +22,6 @@ They have broken away, some crossing the floor to the <span style="color: #0015b
 @accept_defection
 on-arrival: {!
 
-    // Each class bleeds a share of Republican support proportional to
-    // conservative_strength itself, scaled by how aligned that class is
-    // with the conservative cause. Middle-class and rural voters, the
-    // conservatives' strongest base, bleed well above average; freedmen
-    // and immigrant laborers barely move.
     let classMultiplier = {
         workers: 0.2,
         middle_class: 1.4,
@@ -36,7 +31,7 @@ on-arrival: {!
         unemployed: 0.1
     };
 
-    let splitIntensity = 1.0; // clean, uncontested break
+    let splitIntensity = 1.0;
     let conFraction = (Q.conservative_strength || 0) / 100;
 
     function clamp(x) {
@@ -91,9 +86,9 @@ on-arrival: {!
 
 !}
 
-A painful but perhaps inevitable rupture. The conservative wing departs with [+ conservative_defectors_house +] House seats and [+ conservative_defectors_senate +] Senate seats, most of them crossing straight to the <span style="color: #0015bc;">**Democrats**</span>. Their appeal was strongest among the middle class and rural, business-minded voters who never fully trusted federal enforcement in the South.
+The conservative wing departs with [+ conservative_defectors_house +] House seats and [+ conservative_defectors_senate +] Senate seats, most of them crossing straight to the <span style="color: #0015bc;">**Democrats**</span>. Their base was strongest among the middle class, rural, and business-minded voters who never fully trusted federal enforcement in the South.
 
-Without them, the party is more ideologically coherent and easier to govern, but it has lost its most reliable defenders against charges of radicalism.
+Without them, the party is more ideologically coherent and easier to govern but it has lost its most reliable defenders against radicalism.
 
 @reach_out
 subtitle: -2 resources
@@ -110,7 +105,7 @@ on-arrival: {!
         unemployed: 0.1
     };
 
-    let splitIntensity = 0.5; // outreach softens the break
+    let splitIntensity = 0.5;
     let conFraction = (Q.conservative_strength || 0) / 100;
 
     function clamp(x) {
@@ -180,7 +175,7 @@ on-arrival: {!
         unemployed: 0.1
     };
 
-    let splitIntensity = 1.3; // public condemnation drives out even the wavering
+    let splitIntensity = 1.3;
     let conFraction = (Q.conservative_strength || 0) / 100;
 
     function clamp(x) {
@@ -235,6 +230,6 @@ on-arrival: {!
     }
 !}
 
-Our condemnation only hardens their resolve. The conservative wing departs with [+ conservative_defectors_house +] House seats and [+ conservative_defectors_senate +] Senate seats more than they might have taken otherwise, nearly all of them crossing straight to the <span style="color: #0015bc;">**Democrats**</span>.
+Our condemnation only hardens their resolve causing [+ conservative_defectors_house +] House seats and [+ conservative_defectors_senate +] Senate seats to defect more than they might have taken otherwise nearly all of them crossing straight to the <span style="color: #0015bc;">**Democrats**</span>.
 
-<span style="color: #0015bc;">**Democrats**</span> are pleased to see the party's conservative wing cast out and warmly welcome its defectors. But we have made enemies of men who were, until recently, our most reliable check on the party's radical impulses.
+<span style="color: #0015bc;">**Democrats**</span> are pleased to see the party's conservative wing cast out and warmly welcome its defectors.

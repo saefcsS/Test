@@ -15,11 +15,6 @@ The Canadian Confederation are to hold their 1st legislative elections now.
 @Canada
 on-arrival: {!
 
-// con = Conservative Party of Canada
-// libcon = Liberal-Conservative Party
-// clib = Liberal Party of Canada
-// ac = Anti-Confederation Party
-
 var canada_adjustment_factors = {
     con: 1.0,
     libcon: 1.0,
@@ -32,8 +27,6 @@ Q.libcon_canada_elections_vote = 11.08;
 Q.clib_canada_elections_vote = 22.67;
 Q.ac_canada_elections_vote = 7.92;
 
-
-// Washington Treaty
 if (Q.treaty_Washington == 0) {
     canada_adjustment_factors.con += 0.06;
     canada_adjustment_factors.libcon += 0.06;
@@ -50,7 +43,6 @@ if (Q.treaty_Washington == 0) {
 }
 
 
-// Fenian activity
 if (Q.fenian >= 4) {
     canada_adjustment_factors.con += 0.06;
     canada_adjustment_factors.libcon += 0.06;
@@ -73,7 +65,6 @@ if (Q.fenian >= 4) {
 }
 
 
-// British relations
 if (Q.uk_relation >= 3 && Q.rep_majority) {
 
     canada_adjustment_factors.clib += (Q.uk_relation / 50);
@@ -84,8 +75,6 @@ if (Q.uk_relation >= 3 && Q.rep_majority) {
     }
 }
 
-
-// Economic growth
 if (Q.economic_growth >= 6) {
     canada_adjustment_factors.clib += (Q.economic_growth / 150);
 
@@ -94,14 +83,12 @@ if (Q.economic_growth >= 6) {
     canada_adjustment_factors.con += 0.02;
 }
 
-// American Tariffs
 if (Q.tariffs > 0)
 {
     canada_adjustment_factors.con += (Q.tariffs / 100);
     canada_adjustment_factors.clib -= (Q.tariffs / 100);
 }
 
-// Inflation
 if (Q.inflation >= 7) {
     canada_adjustment_factors.ac += 0.04;
     canada_adjustment_factors.clib -= 0.02;
@@ -111,29 +98,22 @@ if (Q.inflation >= 7) {
 }
 
 
-// Alaska purchase
 if (Q.alaska_purchased == 1) {
     canada_adjustment_factors.con += 0.05;
     canada_adjustment_factors.libcon += 0.05;
 }
 
-
-// Apply adjustments
 Q.con_canada_elections_vote *= canada_adjustment_factors.con;
 Q.libcon_canada_elections_vote *= canada_adjustment_factors.libcon;
 Q.clib_canada_elections_vote *= canada_adjustment_factors.clib;
 Q.ac_canada_elections_vote *= canada_adjustment_factors.ac;
 
-
-// Calculate total votes
 Q.total_votes_canada =
     Q.con_canada_elections_vote +
     Q.libcon_canada_elections_vote +
     Q.clib_canada_elections_vote +
     Q.ac_canada_elections_vote;
 
-
-// Convert to percentage vote shares
 Q.con_canada_elections_vote =
     Math.round((Q.con_canada_elections_vote / Q.total_votes_canada) * 10000) / 100;
 
@@ -146,8 +126,6 @@ Q.clib_canada_elections_vote =
 Q.ac_canada_elections_vote =
     Math.round((Q.ac_canada_elections_vote / Q.total_votes_canada) * 10000) / 100;
 
-
-// Seat calculation
 Q.con_r = 0;
 Q.libcon_r = 0;
 Q.clib_r = 0;
@@ -204,8 +182,6 @@ while (seatsLeft > 0) {
     seatsLeft -= 1;
 }
 
-
-// Store final seat totals
 for (let party of canadaParties) {
     Q[party + "_r"] = flooredSeats[party];
 }
@@ -333,7 +309,7 @@ on-arrival: uk_relation -= 3; economic_growth -= 0.02; conservative_strength += 
 
 The <span style="color: #6495ED;">**Conservative**</span> and <span style="color: #9999FF;">**Liberal-Conservative**</span> coalition has secured a majority in the first Parliament of Canada. John A. Macdonald will form the first federal government of the new Dominion.
 
-Washington watches the new government closely. Macdonald's ministry is firmly aligned with Confederation and maintains strong ties to Britain.
+Washington watches the new government closely as Macdonald's new government is firmly aligned with Confederation and maintains strong ties to Britain.
 
 @Lib
 view-if: Canada_Gov = "Liberal"
@@ -351,9 +327,7 @@ on-arrival: uk_relation += 1; economic_growth -= 0.01; liberal_strength += 2; co
 
 The <span style="color: #EA6D6A;">**Liberal**</span> Party has emerged as the largest governing force, but it has fallen short of a majority. To remain in office, the Liberals must rely on the <span style="color: #EABB94;">**Anti-Confederation**</span> members for support in the House.
 
-The arrangement is an uneasy one. The Liberals and Anti-Confederation members share an opposition to the Liberal-Conservative government, but their visions for Confederation differ sharply. For now, both sides have reason to keep the new ministry alive.
-
-Canada therefore begins its first Parliament under a fragile Liberal government dependent on the very forces that had opposed Confederation.
+The arrangement is an uneasy one but they both share an opposition to a Liberal-Conservative government, but their visions for Confederation differ sharply. For now, both sides have reason to keep the new ministry alive.
 
 @Hung
 view-if: Canada_Gov = "Hung"
@@ -366,4 +340,4 @@ Q.liberal_dissent += 1;
 
 The first Canadian election has produced a <span style="color: #B5651D;">**Hung Parliament**</span>. Neither the <span style="color: #6495ED;">**Conservative**</span> and <span style="color: #9999FF;">**Liberal-Conservative**</span> forces nor the <span style="color: #EA6D6A;">**Liberal**</span> opposition can command a majority on their own.
 
-The new Dominion faces its first test of responsible government. A ministry must now be formed through negotiation between the parties, with the possibility of an unstable minority government or another election hanging over Parliament.
+A ministry must now be formed through negotiation between the parties on what will happen next.

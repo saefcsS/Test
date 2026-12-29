@@ -13,11 +13,11 @@ on-arrival: {!
 
 = The Red River Valley
 
-The White League has begun forcing <span style="color: #c00000;">**Republican**</span> governments out of office along the Red River. In a neighboring parish, its men occupied the courthouse and compelled the local officials to resign. The takeover was orderly enough to avoid a battle. Its message was plain: the League could decide who governed, and the law would not stop it.
+The White League has begun forcing <span style="color: #c00000;">**Republican**</span> governments out of office along the Red River. In a neighboring parish, its men occupied the courthouse and forced the local officials to resign without a single shot.
 
-Now several white <span style="color: #c00000;">**Republican**</span> officeholders in another parish have been arrested by armed League members. They stand accused of plotting an uprising by freedmen, a charge for which the League has offered no evidence. The men are told to sign their resignations and leave Louisiana. If they cooperate, they will be allowed to go. If they refuse, their captors make no promises.
+Now, several white <span style="color: #c00000;">**Republican**</span> officeholders in another parish have been arrested by armed League members. They stand accused of plotting an uprising by freedmen despite no evidence of such plots existing. The men are told to sign their resignations and leave Louisiana, or else.
 
-The parish sheriff has few deputies and no reason to trust the men holding his colleagues. The area's leading <span style="color: #c00000;">**Republican**</span> is away at a party convention, leaving the sheriff to decide whether to resist or bargain. He sends an urgent wire to the governor, who passes the matter to us.
+The parish sheriff has few deputies and no reason to trust the men holding his colleagues. The area's leading <span style="color: #c00000;">**Republican**</span> is away at a party convention leaving the sheriff to decide whether to resist or bargain. He sends an urgent wire to the governor, who passes the matter to us.
 
 [? if LA_occupation_posture >= 1 : There are [+ LA_garrison_troops +] thousand federal troops in Louisiana. ?][? if LA_occupation_posture < 1 : There are no federal troops in Louisiana. ?]
 
@@ -32,7 +32,7 @@ We order the officials to stand their ground. They were chosen under the law, an
 @negotiate_passage
 go-to: passage_kept if LA_garrison_troops >= 5; passage_betrayed
 
-We authorize a negotiated departure. The officials will sign their resignations and leave the state under escort, with the governor responsible for securing their passage. It may spare their lives, but it also gives the League what it came for. We can promise protection only if we have the means to provide it.
+We authorize a negotiated departure allowing the officials to sign their resignations and leave the state under escort with the governor responsible for securing their passage. It may spare their lives but it also gives the League what it came for.
 
 @posts_held
 on-arrival: {!
@@ -43,9 +43,9 @@ on-arrival: {!
     Q.dem_relation = (Q.dem_relation || 0) - 2;
 !}
 
-The League's leaders reconsider when they learn how many federal soldiers are within reach. An attack on the parish seat could bring the Army down on them, and they withdraw rather than risk a direct confrontation. The officials retain their posts, and <span style="color: #c00000;">**Republican**</span> organizers regain some confidence.
+= League Retreats 
 
-The retreat is tactical. The League's men leave the parish without surrendering their weapons or facing arrest. They have learned where the government is prepared to draw a line, and they will look for a weaker place to cross it.
+The League's leaders reconsider when they learn how many federal soldiers are within reach. An attack on the parish seat could bring the Army down on them and they withdraw rather than risk a direct confrontation. The officials retain their posts and <span style="color: #c00000;">**Republican**</span> organizers regain some confidence. The League's men leave the parish without surrendering their weapons or facing arrest.
 
 @posts_overrun
 on-arrival: {!
@@ -61,9 +61,11 @@ on-arrival: {!
 !}
 go-to: aftermath
 
-The captive officials refuse to sign, and the sheriff refuses to surrender the parish government. The League advances on the seat in force, and the sheriff's deputies are quickly overwhelmed. The officials are killed. Black <span style="color: #c00000;">**Republicans**</span> who had gathered to defend the courthouse are hunted through the surrounding streets and countryside.
+= White League Attacks
 
-The courthouse falls within hours. No arrests follow, and the parish's surviving <span style="color: #c00000;">**Republican**</span> officeholders flee or go into hiding. The League has secured the result it wanted: an elected government removed by force, with no effective punishment from the state.
+The captive officials refused to sign and the sheriff refuses to surrender the parish government. The League advances on the seat in force and the sheriff's deputies are quickly overwhelmed. The officials are killed and Black <span style="color: #c00000;">**Republicans**</span> who had gathered to defend the courthouse are hunted through the surrounding streets and countryside.
+
+The parish's surviving <span style="color: #c00000;">**Republican**</span> officeholders flee or go into hiding. The League has secured what it wanted: the removal of the elected government by force, with no effective punishment from the state.
 
 @passage_kept
 on-arrival: {!
@@ -74,11 +76,11 @@ on-arrival: {!
     Q.Union_League_strength = Math.max(0, (Q.Union_League_strength || 0) - 6);
     Q.radical_dissent = (Q.radical_dissent || 0) + 2;
     Q.dem_relation = (Q.dem_relation || 0) + 1;
-!}
+!} 
 
-The resignations are signed. Under escort, the officials reach the river and board a boat bound north. None is killed, and the immediate crisis passes without a clash between the League and federal troops.
+Under escort, the officials reach the river and board a boat bound north. No one is killed, and the immediate crisis passes without a clash between the League and federal troops.
 
-The League has still won. Its men have removed a parish government by threatening its officers, and they have paid no price for doing so. <span style="color: #c00000;">**Republican**</span> organizers across the valley begin to wonder whether holding office is worth the danger. The next sheriff who receives such an ultimatum will know what happened here.
+The League has still won this fight by removing a parish government by threatening its upholders with little repercussion. <span style="color: #c00000;">**Republican**</span> organizers across the valley begin to wonder whether holding office is worth the danger. The next sheriff who receives such an ultimatum will know what happened here.
 
 @passage_betrayed
 on-arrival: {!
@@ -94,15 +96,17 @@ on-arrival: {!
 !}
 go-to: aftermath
 
-The officials sign their resignations and set out under escort. The arrangement holds until the road bends away from the parish seat. The escort halts, the officials are ordered out, and gunmen open fire. The survivors are left beside the road.
+The officials sign their resignations and set out under escort. The arrangement holds until the road bends away from the parish seat. The escort halts by armed men ordering the officials out of the cart, then the gunmen open fire on them and ride away into the darkness, leaving the survivors and bodies on the side of the road.
 
-Black men who accompanied the party as witnesses are hunted down over the following days. Some flee to neighboring parishes; others disappear without a trace. No arrests are made. The League has shown that its guarantees are worth nothing once its victims are beyond public view.
+Black men who accompanied the party as witnesses are hunted down over the following days. Some flee to neighboring parishes and others disappear without a trace. No arrests are made.
 
 @aftermath
 
-Word of the killings travels north, and the affair becomes another test of the government's willingness to defend Reconstruction. <span style="color: #7A1F5C;">**Radicals**</span> demand action against the League. <span style="color: #0015bc;">**Democrats**</span> in Louisiana deny that the organization ordered the murders and accuse <span style="color: #c00000;">**Republicans**</span> of inventing a conspiracy to justify military rule.
+= Aftermath
 
-The governor asks us to reinforce the Red River parishes. The survivors are frightened, the local authorities are compromised, and the men responsible have had time to scatter. We can put soldiers in the area, seek prosecutions, or leave the investigation to officials who have already failed to act.
+Word of the killings travels north, and the newspapers and northern circles are enraged over this blatant attempt to erode republican government in the south. <span style="color: #7A1F5C;">**Radicals**</span> demand action against the League, but <span style="color: #0015bc;">**Democrats**</span> in Louisiana deny that the organization ordered the murders and accuse <span style="color: #c00000;">**Republicans**</span> of inventing a conspiracy to justify military rule.
+
+The governor asks us to reinforce the Red River parishes to stablize the region from the White League's terror and bring justice to these criminals.
 
 - @send_troops: Send troops into the Red River valley
 - @demand_charges: Demand that federal marshals bring charges
@@ -122,9 +126,7 @@ on-arrival: {!
     Q.conservative_dissent = (Q.conservative_dissent || 0) + 1;
 !}
 
-Federal reinforcements arrive within weeks. By then, the League's armed companies have dispersed into the countryside, leaving no concentration of men for the Army to confront. Patrols restore a measure of order around the parish seat, but the witnesses remain silent and the officials' killers are still at large.
-
-The deployment protects the government from an immediate second attack. It does little to repair the damage already done. The League has learned that it can withdraw before the troops arrive and return when they leave.
+Federal reinforcements arrive within weeks causing the League's armed companies to disperse into the countryside allowing them to avoid punishment for their crimes. The military is able to restore some order around the parish but the witnesses remain silent and the officials' killers are still at large.
 
 @demand_charges
 on-arrival: {!
@@ -134,9 +136,7 @@ on-arrival: {!
     Q.liberal_dissent = (Q.liberal_dissent || 0) + 1;
 !}
 
-We direct the federal marshals to identify the men responsible and bring charges wherever the evidence permits. They find frightened witnesses, missing records, and local officials unwilling to cooperate. The courthouse offers little help, and the League's sympathizers make clear that anyone who speaks may be next.
-
-The investigation produces a report but no indictments. <span style="color: #7A1F5C;">**Radicals**</span> point to the affair as proof that <span style="color: #c00000;">**Republican**</span> officeholders cannot rely on local law to protect them. The governor renews his request for troops, while the League remains free to organize.
+We direct the federal marshals to identify the men responsible and bring charges wherever the evidence permits. The investigation produces a report but no indictments due to scared witnesses and the local courts' unwillingness to convict these men. <span style="color: #7A1F5C;">**Radicals**</span> point to the affair as proof that <span style="color: #c00000;">**Republican**</span> officeholders cannot rely on local law to protect them.
 
 @leave_to_state
 on-arrival: {!
@@ -148,6 +148,4 @@ on-arrival: {!
     Q.dem_relation = (Q.dem_relation || 0) + 2;
 !}
 
-We decline to intervene and leave the investigation to the state's own officers. The governor, who has no force of his own to spare, can do little more than collect the testimony that frightened witnesses are willing to give.
-
-<span style="color: #0015bc;">**Democrats**</span> welcome the decision as a respect for local self-government. In the Red River parishes, no one expects an arrest, and the League's men carry on as before. <span style="color: #7A1F5C;">**Radicals**</span> condemn the administration for treating the killings as a matter for the same authorities the League has already defied.
+We decline to intervene and leave the investigation to the state's own officers. The governor unable to project any meaningful power on his own can do little more than collect the testimony from the witnesses. <span style="color: #0015bc;">**Democrats**</span> welcome the decision as a respect for local self-government but in reality they know that the White League's men will go unpunished for the crime.
