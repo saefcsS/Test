@@ -1,5 +1,5 @@
 title: Democrats Sue
-subtitle: A challenge to federal authority
+subtitle: A challenge to Habeas Corpus
 tags: event
 new-page: true
 view-if: habeas_suspended = 1
@@ -7,19 +7,17 @@ max-visits: 1
 
 = The Courts Push Back
 
-The mass prosecutions and military tribunals have drawn a legal counterattack. [? if ncp_founded = 0 : <span style="color: #0015bc;">**Democratic**</span> lawyers ?][? if ncp_founded = 1 : <span style="color: #00AEEF;">**National Conservative**</span> lawyers ?], joined by several conservative legal figures and at least one former Republican judge, have filed suits in federal circuit courts challenging the constitutionality of the military tribunals and the suspension of habeas corpus.
+Our mass prosecutions and military tribunals have drawn a legal counterattack. [? if ncp_founded = 0 : <span style="color: #0015bc;">**Democratic**</span> lawyers ?][? if ncp_founded = 1 : <span style="color: #00AEEF;">**Conservative**</span> lawyers ?], joined by several top legal figures and at least one former Republican judge, have filed suits in federal circuit courts challenging the constitutionality of the military tribunals and the suspension of habeas corpus.
 
-Their argument is straightforward: the Constitution permits suspension only in cases of rebellion or invasion, and the war has been over for years. What is happening in the South is not a rebellion. It is, they argue, a peacetime military occupation of American citizens with no legal basis.
+They claim that the Constitution permits suspension only in cases of rebellion or invasion, so the South is not a rebellion, which has been pacified since the surrender of the Confederacy. The cases are working their way toward the Supreme Court, and we must respond to the question at hand.
 
-The cases are working their way toward the Supreme Court. How we respond now will shape what the Court eventually sees.
+[? if judicial_reform >= 2 : Our reforms have placed enough reliable justices on the federal bench that the lower court rulings have so far gone in our favor.. ?]
+[? if judicial_reform < 2 : The lower courts are unpredictable, with several circuit judges having already ruled against us, and the cases climbing toward the Supreme Court carry real momentum. ?]
 
-[? if judicial_reform >= 2 : Our reforms have placed enough reliable justices on the federal bench that the lower court rulings have so far gone in our favor. But the Supreme Court is another matter. ?]
-[? if judicial_reform < 2 : The lower courts are unpredictable. Several circuit judges have already ruled against us, and the cases climbing toward the Supreme Court carry real momentum. ?]
-
-- @fight_in_court: Defend the suspensions aggressively in federal court.
-- @narrow_the_scope: Quietly lift the suspension in some counties to reduce the legal exposure.
-- @lift_habeas: Lift the suspension entirely and move to civilian prosecutions.
-- @pack_the_argument: Use congressional authority to limit the Court's jurisdiction.
+- @fight_in_court: Fight the lawsuit
+- @narrow_the_scope: Slightly lift the suspension to reduce the legal exposure.
+- @lift_habeas: Lift the suspension entirely.
+- @pack_the_argument: Limit the Court's jurisdiction.
 
 @fight_in_court
 choose-if: judicial_reform >= 2

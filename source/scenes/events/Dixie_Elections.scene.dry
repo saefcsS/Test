@@ -8,7 +8,7 @@ max-visits: 1
 
 Seven Southern states go to the polls in the first elections since the rebellion collapsed. With the old political order shattered, Unionists hope to rebuild within the restored Union, while Conservatives, drawn largely from the planter class and the former Confederacy, move to reclaim control of Southern affairs.
 
-President Johnson's lenient Reconstruction has returned civilian government to the South with remarkable speed. Freedmen remain barred from the ballot, and pardoned Confederates are returning to public office across the region. Whether these elections mark a genuine reunion or the restoration of the old order will be decided in Washington.
+President Johnson's lenient Reconstruction has returned civilian government to the South with remarkable speed. Whether these elections mark a genuine reunion or the restoration of the old order will be decided in Washington.
 
 - @Dixie: Let's see the results
 
@@ -29,8 +29,8 @@ let dixie1865 = {
     leg: { winner: "dem", margin: 80, contested: false, seats: 105 },
   },
   SC: {
-    gub: { winner: "rep", margin: 4,  contested: true },
-    leg: { winner: "rep", margin: 8,  contested: true, seats: 124 },
+    gub: { winner: "rep", margin: 4, contested: true },
+    leg: { winner: "rep", margin: 8, contested: true, seats: 124 },
   },
   NC: {
     gub: { winner: "rep", margin: 12, contested: true },
@@ -38,7 +38,7 @@ let dixie1865 = {
   },
   AL: {
     gub: { winner: "rep", margin: 10, contested: true },
-    leg: { winner: "rep", margin: 5,  contested: true, seats: 100 },
+    leg: { winner: "rep", margin: 5, contested: true, seats: 100 },
   },
   MS: {
     gub: { winner: "dem", margin: 15, contested: true },
@@ -48,56 +48,64 @@ let dixie1865 = {
 
 let partyLabel = { rep: "Unionist", dem: "Conservative" };
 
-function clamp(value, low, high) {
-  return Math.max(low, Math.min(high, value));
-}
-
-let startWhiteRep = (52 + 65 + 58) / 3;   // starting workers, middle class, rural
+let startWhiteRep = (52 + 65 + 58) / 3;
 let currentWhiteRep = (Q.workers_rep + Q.middle_class_rep + Q.rural_rep) / 3;
-let supportShift = clamp((currentWhiteRep - startWhiteRep) * 0.4, -3, 3);
 
-let armyShift = clamp(((Q.South_army_strength || 0) - 100) / 100 * 4, -4, 4);
+let supportShift = Math.max(-3, Math.min(3, (currentWhiteRep - startWhiteRep) * 0.4));
 
-let leagueShift = clamp(((Q.Union_League_strength || 0) - 60) / 60 * 2, -2, 2);
+let armyShift = Math.max(-4, Math.min(4, ((Q.South_army_strength || 0) - 100) / 100 * 4));
 
-let directionShift = clamp(((Q.radical_strength - 20) - (Q.conservative_strength - 15)) * 0.1, -2, 2);
+let leagueShift = Math.max(-2, Math.min(2, ((Q.Union_League_strength || 0) - 60) / 60 * 2));
 
-let playerShift = clamp(supportShift + armyShift + leagueShift + directionShift, -8, 8);
+let directionShift = Math.max(-2, Math.min(2, ((Q.radical_strength - 20) - (Q.conservative_strength - 15)) * 0.1));
+
+let playerShift = Math.max(-8, Math.min(8, supportShift + armyShift + leagueShift + directionShift));
+
 Q.dixie_1865_shift = Math.round(playerShift * 10) / 10;
-
-function resolveRace(race) {
-  let sign = race.winner === "rep" ? 1 : -1;
-  let signedMargin = sign * race.margin;   // positive = Unionist lead
-
-  if (race.contested) {
-    signedMargin += playerShift * 0.5;
-    signedMargin += (Math.random() * 6) - 3;
-    // Never lets the margin cross zero, so the storybook winner always wins
-    signedMargin = sign * Math.max(0.5, sign * signedMargin);
-  } else {
-    signedMargin += playerShift * 0.3;
-    signedMargin += (Math.random() * 4) - 2;
-    signedMargin = sign * clamp(sign * signedMargin, 70, 99);
-  }
-
-  let repShare = clamp(50 + signedMargin / 2, 1, 99);
-  let demShare = 100 - repShare;
-  return { repShare: repShare, demShare: demShare, winner: race.winner };
-}
 
 for (let state in dixie1865) {
   let data = dixie1865[state];
 
-  let gubResult = resolveRace(data.gub);
-  Q[state + "_gub_winner"] = gubResult.winner;
-  Q[state + "_gub_rep_pct"] = gubResult.repShare.toFixed(1);
-  Q[state + "_gub_dem_pct"] = gubResult.demShare.toFixed(1);
+  let sign = data.gub.winner === "rep" ? 1 : -1;
+  let signedMargin = sign * data.gub.margin;
 
-  let legResult = resolveRace(data.leg);
-  let repSeats = Math.round(data.leg.seats * (legResult.repShare / 100));
+  if (data.gub.contested) {
+    signedMargin += playerShift * 0.5;
+    signedMargin += (Math.random() * 6) - 3;
+    signedMargin = sign * Math.max(0.5, sign * signedMargin);
+  } else {
+    signedMargin += playerShift * 0.3;
+    signedMargin += (Math.random() * 4) - 2;
+    signedMargin = sign * Math.max(70, Math.min(99, sign * signedMargin));
+  }
+
+  let repShare = Math.max(1, Math.min(99, 50 + signedMargin / 2));
+  let demShare = 100 - repShare;
+
+  Q[state + "_gub_winner"] = data.gub.winner;
+  Q[state + "_gub_rep_pct"] = repShare.toFixed(1);
+  Q[state + "_gub_dem_pct"] = demShare.toFixed(1);
+
+  sign = data.leg.winner === "rep" ? 1 : -1;
+  signedMargin = sign * data.leg.margin;
+
+  if (data.leg.contested) {
+    signedMargin += playerShift * 0.5;
+    signedMargin += (Math.random() * 6) - 3;
+    signedMargin = sign * Math.max(0.5, sign * signedMargin);
+  } else {
+    signedMargin += playerShift * 0.3;
+    signedMargin += (Math.random() * 4) - 2;
+    signedMargin = sign * Math.max(70, Math.min(99, sign * signedMargin));
+  }
+
+  repShare = Math.max(1, Math.min(99, 50 + signedMargin / 2));
+  demShare = 100 - repShare;
+
+  let repSeats = Math.round(data.leg.seats * (repShare / 100));
   let demSeats = data.leg.seats - repSeats;
 
-  Q[state + "_leg_winner"] = legResult.winner;
+  Q[state + "_leg_winner"] = data.leg.winner;
   Q[state + "_leg_rep_seats"] = repSeats;
   Q[state + "_leg_dem_seats"] = demSeats;
   Q[state + "_leg_total_seats"] = data.leg.seats;

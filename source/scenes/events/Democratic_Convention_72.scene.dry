@@ -7,39 +7,31 @@ face-image: img/960px-1872_Democratic_National_Convention_-_Maryland_(cropped).j
 
 = Democratic National Convention, 1872
 
-The <span style="color: #0015bc;">**Democratic Party**</span> gathers in Baltimore, divided and badly out of power. Four years of Republican rule have left the party searching for a way back.
+The <span style="color: #0015bc;">**Democratic Party**</span> gathers in Baltimore to select its candidate for the 1872 presidential election.
 
-[? if liberal_split = 1 : Two strategies have emerged. One faction wants to nominate a <span style="color: #0015bc;">**Democrat**</span> and rebuild the party on its own terms. The other, led by figures such as August Belmont, wants to support the <span style="color: #DAA520;">**Liberal Republican**</span> ticket of Horace Greeley and B. Gratz Brown. Greeley has spent much of his career attacking the <span style="color: #0015bc;">**Democrats**</span>, but he has one advantage: he is running against [+ Candidate +]. ?]
+[? if liberal_split = 1 : Two strategies have emerged. One faction wants to nominate a <span style="color: #0015bc;">**Democrat**</span> for president, which is the strategy that they have always used since the party's inception in 1828. While a new and bold idea lingers, the convention wants to support the <span style="color: #DAA520;">**Liberal Republican**</span> ticket of Horace Greeley and B. Gratz Brown to form a united opposition against the GOP, but Greeley has spent much of his career attacking the <span style="color: #0015bc;">**Democrats**</span>, and they are willing to overlook that for the campaign. ?]
 
-[? if liberal_split = 0 : The party must choose its own standard-bearer. The <span style="color: #0015bc;">**Democrats**</span> must stand on their own. ?]
+[? if liberal_split = 0 : Many competent candidates emerge to fight for the nomination, ranging from Senators, Governors, and esteemed Generals. It's anyone's pick as to who will actually win the nomination. ?]
+
 
 - @dem_convention_decision: See what the convention decides...
 
 @dem_convention_decision
 on-arrival: {!
 
-// If the Liberal Republican split has occurred, the Democrats
-// weigh fusion against running their own candidate.
-// Now driven by the Reform vs. redeemer faction system instead of dem_relation.
-
 let reformFloor = (Q.dem_reform_strength || 0) - (Q.dem_reform_dissent || 0) * 0.5;
 let redeemerFloor = (Q.dem_redeemer_strength || 0) - (Q.dem_redeemer_dissent || 0) * 0.5;
 
 if (Q.liberal_split === 1) {
 
-    // Fusion faction: Reform-minded Democrats who see Greeley as a natural ally
     let fusionStrength = 31 + (reformFloor * 0.8);
-    // High liberal dissent within Republicans means Greeley is weaker, dems less keen
     fusionStrength -= (Q.liberal_dissent || 0) * 0.3;
-    // Add some randomness
     fusionStrength += (Math.random() * 20) - 10;
 
-    // Independence faction: redeemer old guard who refuse to back a lifelong enemy
     let independenceStrength = 14 + (redeemerFloor * 0.4);
     independenceStrength += (Math.random() * 20) - 10;
 
     if (fusionStrength > independenceStrength) {
-        // Dems endorse Greeley
         Q.dem_candidate_1872 = "Greeley";
         Q.dem_vp_candidate_1872 = "Brown";
         Q.greeley_fusion = 1;
@@ -77,10 +69,8 @@ if (Q.liberal_split === 1) {
     Q.dem_independent_1872 = 1;
 }
 
-// If running independently, pick a candidate based on RNG weighted by game state
 if (Q.dem_independent_1872 === 1) {
 
-    // Each candidate has a base weight, modified by game state
     let weights = {
         "Hancock":  50 + (Math.random() * 20),
         "Thurman":  30 + (Math.random() * 20),
@@ -88,27 +78,17 @@ if (Q.dem_independent_1872 === 1) {
         "Pendleton": 25 + (Math.random() * 20),
     };
 
-    // Hancock: safe establishment pick, favored when the redeemer machine is running strong and unified
     weights["Hancock"] += redeemerFloor * 0.3;
-
-    // Thurman: mild reform credentials, the "Old Roman" of honest government
     weights["Thurman"] += reformFloor * 0.3;
-
-    // Bayard: the redeemers' truest favorite, hard money, conservative, Southern-aligned
     weights["Bayard"] += redeemerFloor * 0.4;
-
-    // Pendleton: the reform/soft-money populist wing's pick
     weights["Pendleton"] += reformFloor * 0.4;
 
-    // Hancock becomes more likely if Republicans are weak
     let repStrength = (Q.rep_r || 0) / ((Q.total_house_seats || 241) / 100);
     if (repStrength < 55) weights["Hancock"] += 15;
 
-    // Pendleton more likely if economic distress is high
     if ((Q.unemployed || 0) > 8) weights["Pendleton"] += 15;
     if ((Q.inflation || 0) < 0) weights["Pendleton"] += 10;
 
-    // Pick winner via weighted random
     let totalWeight = Object.values(weights).reduce((a, b) => a + b, 0);
     let roll = Math.random() * totalWeight;
     let cumulative = 0;
@@ -123,7 +103,6 @@ if (Q.dem_independent_1872 === 1) {
 
     Q.dem_candidate_1872 = chosen;
 
-    // Apply effects based on who won
     if (chosen === "Hancock") {
         Q.dem_vp_candidate_1872 = "English";
         Q.dem_relation += 8;
@@ -212,18 +191,18 @@ go-to: dem_convention_end
 
 [? if greeley_fusion = 1 : <div class="face-figure"><img src="img/portraits/500px-Horace_Greeley_restored.jpg" alt="Horace Greeley" class="face-img"></div> ?][? if dem_candidate_1872 = "Hancock" : <div class="face-figure"><img src="img/portraits/Gen._Winfield_S._Hancock_-_NARA_-_529369_(cropped,_retouched).jpg" alt="Winfield Hancock" class="face-img"></div> ?][? if dem_candidate_1872 = "Thurman" : <div class="face-figure"><img src="img/portraits/Allen_G._Thurman_-_Brady-Handy.jpg" alt="Allen Thurman" class="face-img"></div> ?][? if dem_candidate_1872 = "Bayard" : <div class="face-figure"><img src="img/portraits/960px-Thomas_F._Bayard,_Brady-Handy_photo_portrait,_circa_1870-1880_(cropped)(b).jpg" alt="Thomas Bayard" class="face-img"></div> ?][? if dem_candidate_1872 = "Pendleton" : <div class="face-figure"><img src="img/portraits/250px-GeorgeHPendleton.png" alt="George Pendleton" class="face-img"></div> ?]
 
-[? if greeley_fusion = 1 : After bitter debate, the convention endorses the <span style="color: #DAA520;">**Liberal Republican**</span> ticket. Horace Greeley and B. Gratz Brown will now carry the <span style="color: #0015bc;">**Democratic**</span> nomination alongside the <span style="color: #DAA520;">**Liberal Republican**</span> one. Some delegates object loudly, while several Southern delegates leave the convention. The chairman describes the arrangement as a "coalition of necessity." ?]
+[? if greeley_fusion = 1 : After bitter debate, the convention endorses the <span style="color: #DAA520;">**Liberal Republican**</span> ticket. Horace Greeley and B. Gratz Brown will now carry the <span style="color: #0015bc;">**Democratic**</span> nomination alongside the <span style="color: #DAA520;">**Liberal Republican**</span> one. ?]
 
-[? if greeley_fusion = 0 : The old guard prevails. The convention nominates its own ticket: [+ dem_candidate_1872 +] for President and [+ dem_vp_candidate_1872 +] for Vice President. ?]
+[? if greeley_fusion = 0 : The convention nominates [+ dem_candidate_1872 +] for President and [+ dem_vp_candidate_1872 +] for Vice President. ?]
 
-[? if dem_candidate_1872 = "Hancock" : General Hancock is seen as the <span style="color: #0015bc;">**Democrats'**</span> strongest candidate. The <span style="color: #c00000;">**Republicans**</span> will have to take the race seriously. ?]
+[? if dem_candidate_1872 = "Hancock" : General Hancock, "the Superb," is seen as the <span style="color: #0015bc;">**Democrats'**</span> strongest candidate, thanks to his Civil War fame in the Eastern Theater. The <span style="color: #c00000;">**Republicans**</span> will have to take the race seriously. ?]
 
-[? if dem_candidate_1872 = "Thurman" : The "Old Roman" is a dependable choice. Ohio, once safely Republican, becomes a genuine battleground. ?]
+[? if dem_candidate_1872 = "Thurman" : The "Old Roman" is a dependable choice for the party from the state of Ohio. We expect that it will be somewhat competitive with him on the ticket. ?]
 
-[? if dem_candidate_1872 = "Bayard" : Bayard offers a clear conservative alternative to the <span style="color: #c00000;">**Republicans**</span>, though his hard-money views may cost him support among working-class voters. ?]
+[? if dem_candidate_1872 = "Bayard" : Bayard offers a clear conservative alternative to the <span style="color: #c00000;">**Republicans**</span> though his hard-money views may cost him support among working-class voters. ?]
 
 [? if dem_candidate_1872 = "Pendleton" : Pendleton's financial platform appeals to workers and farmers but leaves little room for cooperation with the reformers. ?]
 
-[? if greeley_fusion = 0 and liberal_split = 1 : The opposition to [+ Candidate +] is now divided between two tickets. The <span style="color: #c00000;">**Republicans**</span> are the immediate beneficiaries. ?]
+[? if greeley_fusion = 0 and liberal_split = 1 : The opposition to [+ Candidate +] is now divided between the anti-Republican vote. The <span style="color: #c00000;">**Republicans**</span> are sure to benefit from it. ?]
 
-[? if greeley_fusion = 1 : The <span style="color: #0015bc;">**Democrats**</span> and <span style="color: #DAA520;">**Liberal Republicans**</span> now have to campaign together despite years of hostility between them. ?]
+[? if greeley_fusion = 1 : The <span style="color: #0015bc;">**Democrats**</span> and <span style="color: #DAA520;">**Liberal Republicans**</span> now have to campaign together despite years of hostility between them. But this election will be the closest one we have faced for quite some time. ?]

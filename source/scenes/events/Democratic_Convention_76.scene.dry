@@ -7,14 +7,14 @@ face-image: img/1876_Democratic_National_Convention_-_Missouri.jpg
 
 = Democratic National Convention, 1876
 
-The <span style="color: #0015bc;">**Democratic Party**</span> gathers in St. Louis divided over what the party should become.
+The <span style="color: #0015bc;">**Democratic Party**</span> gathers in St. Louis, divided over the trajectory of the party.
 
-The <span style="color: #4682B4;">**Northern Democrats**</span> want to run on reform, hard money and an end to corruption, led by New York Governor Samuel J. Tilden and his reputation for breaking the Tweed Ring.
+The <span style="color: #4682B4;">**Northern Democrats**</span> led by New York Governor Samuel J. Tilden, want to run on reform, hard money, and an end to corruption, which has wide appeal across the electorate, particularly across the North.
 
-The <span style="color: #002765;">**Redeemer Democrats**</span>, strongest in the South and among the soft-money men of the Midwest, want "home rule" and an end to Reconstruction. To them, Redemption remains the central issue.
+The <span style="color: #002765;">**Redeemer Democrats**</span> based in the South and among the soft-money men of the Midwest want "home rule" and an end to Reconstruction. They claim Tilden and the Bourbon Democrats are traitors to the Southern cause.
 
-[? if dem_reform_strength > dem_redeemer_strength : The reform wing arrives with real momentum, though the Redeemers still control many Southern delegations. ?]
-[? if dem_redeemer_strength >= dem_reform_strength : The Redeemer wing enters the convention in a strong position, though the reformers have enough delegates to make their presence felt. ?]
+[? if dem_reform_strength > dem_redeemer_strength : The reformist wing arrives at the convention with real momentum, though the Redeemers still control many Southern delegations. ?]
+[? if dem_redeemer_strength >= dem_reform_strength : The Redeemer wing enters the convention in a strong position, though the reformers have enough delegates to contest the convention. ?]
 
 - @dem_convention_decision_76: See what the convention decides...
 
@@ -29,21 +29,17 @@ let redeemerFloor = Q.dem_redeemer_strength || 0;
 redeemerFloor -= (Q.dem_redeemer_dissent || 0) * 0.5;
 redeemerFloor += (Math.random() * 20) - 10;
 
-// Democratic electoral weakness check: are the Democrats actually in danger of losing nationally?
-// If national support is weak, the party needs Tilden's cross-sectional electability to have a real shot at the White House.
-// If Democrats are already comfortably ahead, the redeemers feel safe running one of their own instead.
 let demNationalSupport = (Q.workers_dem + Q.middle_class_dem + Q.rural_dem + Q.immigrant_laborers_dem + Q.unemployed_dem) / 5;
 
 if (demNationalSupport < 45) {
-    reformFloor += 20;  // struggling party turns to its most electable figure
+    reformFloor += 20;
 } else {
-    redeemerFloor += 15; // comfortable majority lets the base pick a true believer
+    redeemerFloor += 15;
 }
 
 Q.dem_reform_dominant_76 = (reformFloor > redeemerFloor) ? 1 : 0;
 
 if (Q.dem_reform_dominant_76 === 1) {
-    // Reform wing wins: the Tilden ticket
     Q.dem_candidate_1876 = "Tilden";
     Q.dem_vp_candidate_1876 = "Hendricks";
 
@@ -65,7 +61,6 @@ if (Q.dem_reform_dominant_76 === 1) {
     Q.whiteL_militancy -= 0.02;
 
 } else {
-    // redeemer/Redeemer wing wins: weighted pick among redeemer standard-bearers
     let weights = {
         "Hendricks": 45 + (Math.random() * 20),
         "Bayard":    30 + (Math.random() * 20),
@@ -150,7 +145,7 @@ go-to: dem_convention_end_76
 
 [? if dem_reform_dominant_76 = 0 : The <span style="color: #002765;">**Redeemer Democrats**</span> prevail. [+ dem_candidate_1876 +] is nominated for President with [+ dem_vp_candidate_1876 +] for Vice President. The ticket will campaign on Redemption and home rule in the South. ?]
 
-[? if dem_candidate_1876 = "Tilden" : Tilden's record against the Tweed Ring gives the <span style="color: #4682B4;">**reformers**</span> a strong candidate in the North, though Southern <span style="color: #002765;">**Redeemers**</span> remain wary of his position on Reconstruction. ?]
+[? if dem_candidate_1876 = "Tilden" : Tilden's record against the Tweed Ring gives the <span style="color: #4682B4;">**reformers**</span> a strong candidate in the North though Southern <span style="color: #002765;">**Redeemers**</span> remain wary of his position on Reconstruction. ?]
 
 [? if dem_candidate_1876 = "Hendricks" : Hendricks' soft-money views and ties to the <span style="color: #002765;">**Redeemer Democrats**</span> make him a reliable choice for the Redeemer cause, though hard-money <span style="color: #4682B4;">**reformers**</span> in the Northeast are dissatisfied. ?]
 
