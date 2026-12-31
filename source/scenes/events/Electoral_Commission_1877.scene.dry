@@ -7,7 +7,7 @@ max-visits: 1
 
 = The Electoral Commission
 
-Congress forms a special Electoral Commission with members drawn from the House, the Senate, and the Supreme Court to rule on the disputed returns once and for all. Its finding, by law, will be final. Whichever way it rules, the country has agreed in advance to accept it rather than fight over it any further.
+Congress forms a special Electoral Commission with members drawn from the House, the Senate, and the Supreme Court to rule on the disputed electoral votes once and for all. Whichever way it goes, the country has agreed in advance to accept it rather than fight over it any further because the last thing we need is another civil war.
 
 - @commission_convenes: The Commission convenes.
 
@@ -23,7 +23,7 @@ on-arrival: {!
 !}
 go-to: commission_rules_dem if commission_outcome = "dem"; commission_rules_rep if commission_outcome = "rep"
 
-The Commission deliberates behind closed doors for the better part of a week. Whatever the outcome, both parties have already committed publicly to abide by it.
+The Commission deliberates behind closed doors for the better part of a week. Let us hope that they rule in our favor.
 
 @commission_rules_dem
 on-arrival: {!
@@ -114,7 +114,7 @@ on-arrival: {!
 !}
 go-to: commission_end
 
-The Commission rules in favor of [+ dem_candidate_1876 +], and both parties, having agreed in advance to abide by the finding, accept it without further incident. [+ dem_candidate_1876 +] will be the next President of the United States. It is a quiet end to what could have been a genuine constitutional crisis, and the <span style="color: #002765;">**Redeemer**</span> wing of the party gets exactly what it wanted without having to bargain for a single term.
+The Commission rules in favor of [+ dem_candidate_1876 +] and will be the next President of the United States. This is a devastating result, but we tell our supporters to back down and accept it for the sake of democracy.
 
 @commission_rules_rep
 on-arrival: {!
@@ -139,7 +139,7 @@ on-arrival: {!
 !}
 go-to: commission_negotiate if ncp_founded = 0; commission_end if ncp_founded = 1
 
-The Commission rules for [+ Candidate +]. But a ruling on paper is not the same as a peace the country will actually accept. Word reaches the White House that Southern <span style="color: #002765;">**Redeemer**</span> Democrats are prepared to let the ruling stand quietly for a price.
+The Commission's rules for [+ Candidate +] drew applause from our party members. But the ruling remains controversial, and the opposition might view it as a stolen result. Word reaches our doorstep that Southern <span style="color: #002765;">**Redeemer**</span> Democrats are prepared to accept the election result for a price.
 
 @commission_negotiate
 
@@ -153,7 +153,7 @@ Intermediaries are carrying offers back and forth between Washington and the Sou
 - @term_cabinet: Offer a Cabinet position to a Southern Democrat.
 - @term_railroad: Offer federal backing for a Southern Transcontinental Railroad.
 - @term_improvements: Offer federal money for Southern Internal Improvements.
-- @term_patronage: Offer Federal Patronage (local postmasterships and appointments)
+- @term_patronage: Offer Federal Patronage to Democrats
 - @lock_in_deal: Lock in the deal.
 
 @term_total_troops
@@ -167,7 +167,7 @@ on-arrival: {!
 !}
 go-to: commission_negotiate
 
-We offer to withdraw federal troops from the South entirely, ending occupation everywhere it still exists. It is the single term the <span style="color: #002765;">**Redemptive**</span> wing wants most - and the one <span style="color: #7A1F5C;">**Radicals**</span> will least forgive us for.
+We offer to withdraw federal troops from the South entirely ending occupation everywhere it still exists. It is the single term the <span style="color: #002765;">**Redemptive**</span> wing wanted most and the one <span style="color: #7A1F5C;">**Radicals**</span> will least forgive us for.
 
 @term_partial_troops
 choose-if: commission_leverage >= 15 and term_troops != "partial"
@@ -181,7 +181,7 @@ on-arrival: {!
 !}
 go-to: commission_negotiate
 
-We offer a significant drawdown of federal troops in the South, short of a full withdrawal. It will satisfy the <span style="color: #002765;">**Redeemers**</span> less than total removal, but it costs us less standing to offer.
+We offer a significant drawdown of federal troops in the South. It will satisfy the <span style="color: #002765;">**Redeemers**</span> less than total removal but it costs us less standing to offer.
 
 @term_home_rule
 choose-if: commission_leverage >= 25 and term_home_rule = 0
@@ -205,7 +205,7 @@ on-arrival: {!
 !}
 go-to: commission_negotiate
 
-We offer a seat in the Cabinet to a Southern Democrat of the <span style="color: #002765;">**Redeemer**</span> wing's choosing - a real hand in the new administration, not just a promise.
+We offer a seat in the Cabinet to a Southern Democrat of the <span style="color: #002765;">**Redeemer**</span> wing's choosing.
 
 @term_railroad
 choose-if: commission_leverage >= 12 and term_railroad = 0
@@ -217,7 +217,7 @@ on-arrival: {!
 !}
 go-to: commission_negotiate
 
-We commit federal backing to a Southern transcontinental line, the kind of project Southern boosters have wanted funded for a decade.
+We commit federal backing to a Southern transcontinental line that will boost the southern economy and catch up with the rest of the nation.
 
 @term_improvements
 choose-if: commission_leverage >= 8 and term_improvements = 0
@@ -229,7 +229,7 @@ on-arrival: {!
 !}
 go-to: commission_negotiate
 
-We commit federal money to levees, harbors, and river improvements across the South - real spending, if modest next to a railroad.
+We promise to spend money on levees, harbors, and river improvements across the South to boost its local economy.
 
 @term_patronage
 choose-if: commission_leverage >= 6 and term_patronage = 0 and civil_service_reform = 0
@@ -241,7 +241,7 @@ on-arrival: {!
 !}
 go-to: commission_negotiate
 
-We agree to hand local postmasterships and federal appointments across the South to Democratic nominees rather than Republican loyalists.
+We agree to hand local postmasterships and federal appointments across the South to Democratic nominees.
 
 @lock_in_deal
 view-if: concession_value >= satisfaction_needed
@@ -424,7 +424,7 @@ go-to: commission_success
 
 = The Bargain Holds
 
-The terms are carried south by intermediaries, and word comes back within days: the <span style="color: #002765;">**Redeemer**</span> leadership will accept them. [+ Candidate +] is inaugurated without further incident, and the disputed states quietly stop being disputed. It is not a peace built on principle but on a ledger, paid for in troops, offices, and federal dollars. <span style="color: #7A1F5C;">**Radicals**</span> who spent a decade fighting for Reconstruction watch it get negotiated away in a matter of weeks.
+The terms are carried south by intermediaries and word comes back within days that the <span style="color: #002765;">**Redeemer**</span> leadership accepts them, letting [+ Candidate +] be inaugurated without further incident, and the disputed states quietly stop being disputed. This victory came at the cost of our integrity and even reconstruction.
 
 - @commission_end: Continue.
 

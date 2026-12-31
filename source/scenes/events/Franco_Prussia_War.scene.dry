@@ -20,9 +20,9 @@ on-display: {!
 
 = The Franco-Prussian War
 
-Napoleon III has marched France into war against Prussia and its German allies, and the results have stunned the world. Prussian arms have crushed the French at Sedan and captured Napoleon III is a prisoner. The Second French Empire has collapsed into a new French Republic overnight. The Prussian King was proclaimed German Emperor at Versailles itself in a humiliating ceremony for the French.
+Napoleon III has led France into war against Prussia and its German allies, and the results have stunned the world. Prussian arms have crushed the French at Sedan and captured Napoleon III as a prisoner, leading to the French Empire's collapse into a new French Republic. The Prussian King was proclaimed German Emperor at Versailles itself in a humiliating ceremony for the French.
 
-American opinion is split. Sympathy for republican France runs deep, especially among Irish and Catholic communities who have no love for Prussian Protestantism. But the country's large German-American population (a growing and organized bloc), especially across the Midwest watches the birth of a unified Fatherland with pride, and expects Washington to notice.
+American opinion is split, with sympathy for republican France running deep, especially among Irish and Catholic communities who have no love for Prussian Protestantism. But the country's large German-American population (a growing and organized bloc), especially across the Midwest, watches the birth of a unified Fatherland with pride.
 
 Where do our sympathies lie?
 
@@ -38,7 +38,7 @@ on-arrival: {!
     Q.immigrant_laborers_dem += 2;
 !}
 
-We lean toward Paris, extending informal sympathy to the beleaguered French Republic and quietly criticizing the harshness of Prussia's terms. It plays well with Irish and Catholic voters. German-American papers are considerably less pleased.
+We extend informal sympathy to the beleaguered French Republic and quietly criticize the harshness of Prussia's terms. It plays well with Irish and Catholic voters, and German-American papers are considerably less pleased.
 
 @favor_prussia
 on-arrival: {!
@@ -48,7 +48,7 @@ on-arrival: {!
     Q.immigrant_laborers_rep += 2;
 !}
 
-We lean toward Berlin, with administration figures offering warm public toasts to German unification. The country's German-American community, a serious voting bloc, takes notice and takes it well. Irish and French-sympathizing voters take notice too, less happily.
+We lean toward Berlin offering warm public toasts to German unification. This plays well with the country's German-American community. Irish and French-sympathizing voters are unpleased with this decision.
 
 @stay_neutral
 on-arrival: {!
@@ -56,4 +56,4 @@ on-arrival: {!
     Q.moderate_strength += 1;
 !}
 
-We stay carefully, deliberately neutral, declining to take sides in a European war that is none of America's business. It is the safe choice, and the unremarkable one.
+We stay neutral declining to take sides in a European war that is none of America's business.

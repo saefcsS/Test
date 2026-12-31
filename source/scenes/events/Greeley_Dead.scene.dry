@@ -10,11 +10,11 @@ face-image: img/portraits/500px-Horace_Greeley_restored.jpg
 
 = The Death of Horace Greeley
 
-Horace Greeley is dead. Exhausted by the campaign, humiliated at the polls, and broken by his wife's death only weeks before, the editor of the *New York Tribune* has succumbed within days of the election. The electors who pledged themselves to him have not yet met. Under the Constitution, the formal vote of the Electoral College does not take place until December.
+Horace Greeley has unexpectedly died. Exhausted by the campaign and broken by his wife's death only weeks before, the editor of the *New York Tribune* has succumbed within days of the election.[? if libEVTotal > 0: The electors who pledged themselves to him have not yet met. Under the Constitution, the formal vote of the Electoral College does not take place until December. ?]
 
-[? if potus_winner != "lib" : His death changes little politically. He lost, and the question of his electors is a footnote rather than a crisis. ?]
+[? if potus_winner != "lib" : His death changes little politically since he lost the election. ?]
 
-[? if potus_winner = "lib" : But here, his death is not a footnote. Greeley did not lose. His ticket carried a majority of the Electoral College, and the man who was to be President of the United States will never take the oath. No elector in the nation's history has faced this question with the presidency itself at stake. ?]
+[? if potus_winner = "lib" : His death has sent shockwaves across the nation as his ticket carried a majority of the Electoral College, and he was supposed to be President of the United States. We have entered murky constitutional territory about what should happen next. ?]
 
 @greeley_loss
 
@@ -38,7 +38,7 @@ The papers run respectful obituaries. Our editors recall his decades crusading a
 
 @crisis_menu
 
-The electors are in chaos. Some want to cast their ballots for Greeley's running mate, B. Gratz Brown, as the only way to honor the outcome of the election. Others argue no elector can be bound to a dead man and that the question must be settled by the courts or by Congress before December's elector meetings make matters worse.
+The electors are in chaos. Some want to cast their ballots for Greeley's running mate, B. Gratz Brown in order to honor the outcome of the election. Others argue no elector can be bound to a dead man and that the question must be settled by the courts or by Congress before December's elector meetings make matters worse.
 
 - @demand_court_intervention: Petition the Supreme Court for an emergency ruling.
 - @push_congress: Push the question to the House under the Twelfth Amendment.
@@ -72,13 +72,9 @@ on-arrival: {!
 !}
 go-to: greeley_end
 
-The Court, stacked over years with justices who owe their seats to this administration, rules swiftly: electoral votes cast for a deceased candidate cannot be lawfully certified, and with no surviving candidate able to claim a majority of valid votes, the Constitution's remedy is to install the candidate who *did* receive a lawful plurality. [+ Candidate +] will be President.
+The Court rules swiftly: electoral votes cast for a deceased candidate cannot be lawfully certified and with no surviving candidate able to claim a majority of valid votes. The Constitution's remedy is to install the candidate who *did* receive a lawful plurality. [+ Candidate +] will be President.
 
-The ruling is legally creative, to put it gently that even some <span style="color: #c00000;">**Republicans**</span> wince. But the Court has spoken, and the country exhausted by four months of scandal and a dead president-elect largely accepts it rather than face a second crisis on top of the first.
-
-The years of careful judicial appointments have paid off in the only currency that mattered.
-
-[? if radical_split = 1 : The breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> denounces the ruling as a judicial coup dressed up in legal language, and says so from the same podiums where it once denounced executive overreach from inside the party. ?]
+The ruling is dubious at best that even some <span style="color: #c00000;">**Republicans**</span> feel uneasy. But the Court has spoken and the country exhausted by four months of scandal and a dead president-elect largely accepts it rather than face a second crisis on top of the first.
 
 @court_ruling_against
 on-arrival: {!
@@ -98,11 +94,7 @@ on-arrival: {!
 face-image: img/portraits/BGratzBrown.png
 go-to: greeley_end
 
-The Court will not be rushed into rewriting the Constitution on the administration's behalf. The bench still thick with holdovers unmoved by reform rules that the electors are bound by their state's popular result and free to cast their ballots for whichever living man they judge their pledge most honors. In state after state, the opposing electors coalesce behind B. Gratz Brown.
-
-The attempt to intervene is now part of the story. <span style="color: #0015bc;">**Democratic**</span> papers brand it an attempted judicial coup, and the charge sticks. Brown will be inaugurated in March.
-
-[? if radical_split = 1 : The breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> takes some satisfaction in the outcome, having warned from the outside that the administration would try exactly this. ?]
+The bench still thick with holdovers rules that the electors are bound by their state's popular result and free to cast their ballots for whichever living man they judge their pledge most honors. In state after state, the Greeley electors coalesce behind B. Gratz Brown.
 
 @push_congress
 on-arrival: {!
@@ -122,9 +114,7 @@ on-arrival: {!
 !}
 go-to: greeley_end
 
-We argue that with no living candidate holding a certifiable majority, the contingent election procedure of the Twelfth Amendment applies, and the question falls to the House, voting by state delegation. With a <span style="color: #c00000;">**Republican**</span> majority of delegations, the outcome is not seriously in doubt. [+ Candidate +] is elected President by the House.
-
-It is a narrower, less dramatic path than a court ruling, and it draws correspondingly less outrage as Congress settling a presidential election is, after all, a remedy the Constitution explicitly provides for.
+We argue that with no living candidate holding a certifiable majority, then a contingent election procedure of the Twelfth Amendment is triggered, with the question falling to the House. With a <span style="color: #c00000;">**Republican**</span> majority of state delegations, [+ Candidate +] is elected President by the House.
 
 @congress_ruling_against
 on-arrival: {!
@@ -142,7 +132,7 @@ on-arrival: {!
 face-image: img/portraits/BGratzBrown.png
 go-to: greeley_end
 
-The argument goes nowhere. Without a <span style="color: #c00000;">**Republican**</span> majority of state delegations behind us, pushing the question to the House only hands the opposition a forum to ratify what was already happening in the states. The electors cast their ballots for B. Gratz Brown, and Congress, when it counts them in February, raises no objection.
+Without a <span style="color: #c00000;">**Republican**</span> majority of state delegations behind us. The electors will cast their ballots for B. Gratz Brown and Congress when it counts them in February will raise no objection.
 
 @let_electors_decide
 on-arrival: {!
@@ -153,9 +143,7 @@ on-arrival: {!
 face-image: img/portraits/BGratzBrown.png
 go-to: greeley_end
 
-We choose not to intervene. It is the path of least chaos, and perhaps the most honest one the Constitution gives the electors discretion, and discretion is what they exercise. State by state, the electors settle on B. Gratz Brown as the only candidate who can plausibly inherit the mandate Greeley won. There is no court fight, no charge of a stolen election, and no precedent broken beyond the one already broken by a dead man winning the presidency in the first place.
-
-It is also, unambiguously, a loss.
+We choose not to intervene. It is the path of least chaos and perhaps the most honest one the Constitution gives the electors discretion. State by state, the electors settle on B. Gratz Brown as the only candidate who can plausibly inherit the mandate Greeley won.
 
 @greeley_end
 
@@ -163,8 +151,8 @@ It is also, unambiguously, a loss.
 
 @Resolved
 
-[? if potus_winner = "lib" and president_party = "rep" : The Republic has its answer, however uneasy. [+ Candidate +] will take the oath in March, in a term that began under a cloud no one can quite dispel. ?]
+[? if potus_winner = "lib" and president_party = "rep" : The Republic has its answer as [+ Candidate +] will take the oath in March with a shaky mandate. ?]
 
-[? if potus_winner = "lib" and president_party = "lib" : Horace Greeley's running mate, a man few Americans could have named in October, will be inaugurated President in March. The coalition holds the White House after all not through Greeley's vision, but through the accident of his death and the law's strange mechanics. ?]
+[? if potus_winner = "lib" and president_party = "lib" : Horace Greeley's running mate will be inaugurated President in March. The coalition holds the White House after all not through Greeley's vision but through the accident of his death and the law's strange mechanics. ?]
 
 [? if potus_winner != "lib" : Whatever else can be said of the 1872 campaign, it will be remembered as the one that killed Horace Greeley. ?]

@@ -21,11 +21,9 @@ on-arrival: {!
 
 = The Public Tires of Reconstruction
 
-A decade of occupation, military tribunals, and federal oversight has worn down Northern patience. Newspapers North and South increasingly call Reconstruction a failed, endless project, and even sympathetic Republicans admit the public no longer has the stomach to hold the remaining Southern states outside the Union indefinitely.
+Newspapers North and South increasingly call Reconstruction a failed, endless project, and even sympathetic Republicans admit the public no longer has the stomach to hold the remaining Southern states outside the Union indefinitely.
 
-Still outside Congress: [+ fatigue_readmit_list +].
-
-Do you let public pressure force the issue and clear these states for readmission regardless of where their Reconstruction Score currently stands?
+Still outside Congress: [+ fatigue_readmit_list +]. Do you fold under public pressure and clear these states for readmission regardless of where their Reconstruction Score currently stands?
 
 - @force_readmit: Clear the remaining states for readmission.
 - @refuse_readmit: Keep Reconstruction's conditions in place, popularity be damned.

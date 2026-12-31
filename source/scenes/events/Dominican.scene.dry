@@ -9,22 +9,22 @@ face-image: img/Annexation_demonstration_in_San_Domingo_City-the_Seybo_regiment_
 
 = A Treaty from the Tropics
 
-Orville Babcock, personal secretary to President [+ president +], has returned from Santo Domingo with a draft annexation treaty. The Dominican Republic, wracked by debt and political instability, is willing to become part of the United States.
+The personal secretary to President [+ president +] has returned from Santo Domingo with a draft annexation treaty. The Dominican Republic which has been wracked by debt and political instability is willing to become part of the United States.
 
-The terms are generous to the Dominicans: the United States would assume $1,500,000 of Dominican national debt, offer the Dominican Republic the right to eventual statehood, and separately lease the strategic harbor of **Samaná Bay** at $150,000 per year for 50 years. In exchange, the United States gains a Caribbean foothold, a potential new state, and a naval base that could enforce the Monroe Doctrine across the hemisphere.
+The terms are quite generous to the Dominicans as the United States would assume $1,500,000 of Dominican national debt, offer the Dominican Republic the right to eventual statehood, and separately lease the strategic harbor of **Samaná Bay** at $150,000 per year for 50 years. In exchange, we are gaining a stepping stone for our expanding Empire that could enforce the Monroe Doctrine across the hemisphere.
 
-The proposal has powerful enemies. Senator Charles Sumner, chairman of the Senate Foreign Relations Committee, regards it as a scheme to drag the country into Caribbean adventurism. The <span style="color: #0015bc;">**Democrats**</span> are largely opposed.
+Senator Charles Sumner who chairs the Senate Foreign Relations Committee, regards it as a scheme to drag the country into Caribbean adventurism. The <span style="color: #0015bc;">**Democrats**</span> are largely opposed to more racial reasons that incorporating these peoples will dilute the United States as an "Anglo-Saxon" republic.
 
-[? if president = "Wade" : President Wade is personally enthusiastic about the treaty, seeing expansion as consistent with <span style="color: #c00000;">**Republican**</span> ambitions. But his radical base is divided with some seeing Caribbean annexation as imperialism dressed up in republican clothing. ?]
+[? if president = "Wade" : President Wade is personally enthusiastic about the treaty who sees expansion as consistent with <span style="color: #c00000;">**Republican**</span> ambitions. But some in the radical base is divided with some seeing Caribbean annexation as imperialism dressed up in republican clothing. ?]
 
 [? if president = "Grant" : President Grant is personally committed to the treaty and has dispatched Babcock precisely because he wanted a favorable result. His reputation is now somewhat tied to its passage. ?]
 
-[? if radical_split = 1 : Sumner's position carries even more weight now, sitting as he does with the breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> rather than inside the President's own caucus, free to organize opposition without any restraint from party leadership. ?]
+[? if radical_split = 1 : Sumner who sits with the breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> begins to organize an opposition to the treaty. ?]
 
 - @push_hard: Push hard for ratification using political capital to bring wavering Republicans on board.
 - @moderate_push: Support the treaty but leave the Senate to its own deliberations.
-- @oppose: Come out against the treaty and side with Sumner.
-- @samanabay_only: Abandon full annexation but pursue the Samaná Bay lease alone.
+- @oppose: Come out against the Treaty
+- @samanabay_only: Only pursue the Samaná Bay lease
 
 @push_hard
 subtitle: -2 resources. Requires Senate majority.
@@ -45,18 +45,15 @@ let otherSeats = Q.other_senate_r || 0;
 let totalSenate = repSeats + demSeats + libSeats + radSeats + otherSeats;
 Q.dominican_total_senate = totalSenate;
 
-// Two-thirds majority required for treaty
 let requiredVotes = Math.ceil(totalSenate * (2/3));
 Q.dominican_required = requiredVotes;
 
-// Base support by faction, plus the push bonus
 let pushBonus = 0.35;
 let conYea = 0.85 + pushBonus;
 let modYea = 0.60 + pushBonus;
 let libYea = 0.15 + pushBonus;
 let radYea = 0.50 + pushBonus;
 
-// Dissent reduces support
 let conDis = (Q.conservative_dissent || 0) / 100;
 let modDis = (Q.moderate_dissent || 0) / 100;
 let libDis = (Q.liberal_dissent || 0) / 100;
@@ -67,14 +64,12 @@ modYea = Math.max(0, Math.min(1, modYea - modDis * 0.4));
 libYea = Math.max(0, Math.min(1, libYea - libDis * 0.4));
 radYea = Math.max(0, Math.min(1, radYea - radDis * 0.4));
 
-// Faction strength weights
 let factionTotal = (Q.conservative_strength || 0) + (Q.moderate_strength || 0) + (Q.liberal_strength || 0) + (Q.radical_strength || 0);
 let conStr = factionTotal ? (Q.conservative_strength || 0) / factionTotal : 0.25;
 let modStr = factionTotal ? (Q.moderate_strength || 0) / factionTotal : 0.25;
 let libStr = factionTotal ? (Q.liberal_strength || 0) / factionTotal : 0.25;
 let radStr = factionTotal ? (Q.radical_strength || 0) / factionTotal : 0.25;
 
-// Republican votes weighted by faction composition
 let repYea = Math.round(repSeats * (
     conStr * conYea +
     modStr * modYea +
@@ -82,7 +77,6 @@ let repYea = Math.round(repSeats * (
     radStr * radYea
 ));
 
-// Other parties mostly oppose
 let demYea = Math.round(demSeats * 0.05);
 let libYea_votes = Math.round(libSeats * 0.15);
 let radYea_votes = Math.round(radSeats * 0.15);
@@ -96,14 +90,13 @@ Q.dominican_passes = (Q.dominican_yea >= requiredVotes) ? 1 : 0;
 !}
 go-to: treaty_result
 
-We throw the party's weight behind ratification. Patronage is offered, arm-twisting is done behind closed doors, and the President makes clear that this is a matter of personal priority.
+We throw the party's weight behind ratification by offering different politicians within our caucus backdoor deals to secure their votes for the annexation
 
 @moderate_push
 on-arrival: {!
 
 Q.dominican_pushed_hard = 0;
 
-// Senate composition
 let repSeats = Q.rep_senate_r || 0;
 let demSeats = Q.dem_senate_r || 0;
 let libSeats = Q.lib_senate_r || 0;
@@ -113,17 +106,14 @@ let otherSeats = Q.other_senate_r || 0;
 let totalSenate = repSeats + demSeats + libSeats + radSeats + otherSeats;
 Q.dominican_total_senate = totalSenate;
 
-// Two-thirds majority required for treaty
 let requiredVotes = Math.ceil(totalSenate * (2/3));
 Q.dominican_required = requiredVotes;
 
-// Base rates only
 let conYea = 0.85;
 let modYea = 0.60;
 let libYea = 0.15;
 let radYea = 0.50;
 
-// Dissent reduces support
 let conDis = (Q.conservative_dissent || 0) / 100;
 let modDis = (Q.moderate_dissent || 0) / 100;
 let libDis = (Q.liberal_dissent || 0) / 100;
@@ -134,14 +124,12 @@ modYea = Math.max(0, Math.min(1, modYea - modDis * 0.4));
 libYea = Math.max(0, Math.min(1, libYea - libDis * 0.4));
 radYea = Math.max(0, Math.min(1, radYea - radDis * 0.4));
 
-// Faction strength weights
 let factionTotal = (Q.conservative_strength || 0) + (Q.moderate_strength || 0) + (Q.liberal_strength || 0) + (Q.radical_strength || 0);
 let conStr = factionTotal ? (Q.conservative_strength || 0) / factionTotal : 0.25;
 let modStr = factionTotal ? (Q.moderate_strength || 0) / factionTotal : 0.25;
 let libStr = factionTotal ? (Q.liberal_strength || 0) / factionTotal : 0.25;
 let radStr = factionTotal ? (Q.radical_strength || 0) / factionTotal : 0.25;
 
-// Republican votes weighted by faction composition
 let repYea = Math.round(repSeats * (
     conStr * conYea +
     modStr * modYea +
@@ -149,7 +137,6 @@ let repYea = Math.round(repSeats * (
     radStr * radYea
 ));
 
-// Other parties mostly oppose
 let demYea = Math.round(demSeats * 0.05);
 let libYea_votes = Math.round(libSeats * 0.15);
 let radYea_votes = Math.round(radSeats * 0.15);
@@ -163,14 +150,13 @@ Q.dominican_passes = (Q.dominican_yea >= requiredVotes) ? 1 : 0;
 !}
 go-to: treaty_result
 
-We endorse the treaty publicly but leave the Senate to debate on its merits.
+We endorse the treaty publicly but leave the Senate to debate on its own.
 
 @oppose
 on-arrival: {!
 
 Q.dominican_pushed_hard = 0;
 
-// Senate composition
 let repSeats = Q.rep_senate_r || 0;
 let demSeats = Q.dem_senate_r || 0;
 let libSeats = Q.lib_senate_r || 0;
@@ -180,11 +166,9 @@ let otherSeats = Q.other_senate_r || 0;
 let totalSenate = repSeats + demSeats + libSeats + radSeats + otherSeats;
 Q.dominican_total_senate = totalSenate;
 
-// Two-thirds majority required for treaty
 let requiredVotes = Math.ceil(totalSenate * (2/3));
 Q.dominican_required = requiredVotes;
 
-// Opposition penalty: reduces support across all factions
 let oppositionPenalty = 0.20;
 
 let conYea = 0.85 - oppositionPenalty;
@@ -192,7 +176,6 @@ let modYea = 0.60 - oppositionPenalty;
 let libYea = 0.15 - oppositionPenalty;
 let radYea = 0.50 - oppositionPenalty;
 
-// Dissent reduces support
 let conDis = (Q.conservative_dissent || 0) / 100;
 let modDis = (Q.moderate_dissent || 0) / 100;
 let libDis = (Q.liberal_dissent || 0) / 100;
@@ -203,14 +186,12 @@ modYea = Math.max(0, Math.min(1, modYea - modDis * 0.3));
 libYea = Math.max(0, Math.min(1, libYea - libDis * 0.3));
 radYea = Math.max(0, Math.min(1, radYea - radDis * 0.3));
 
-// Faction strength weights
 let factionTotal = (Q.conservative_strength || 0) + (Q.moderate_strength || 0) + (Q.liberal_strength || 0) + (Q.radical_strength || 0);
 let conStr = factionTotal ? (Q.conservative_strength || 0) / factionTotal : 0.25;
 let modStr = factionTotal ? (Q.moderate_strength || 0) / factionTotal : 0.25;
 let libStr = factionTotal ? (Q.liberal_strength || 0) / factionTotal : 0.25;
 let radStr = factionTotal ? (Q.radical_strength || 0) / factionTotal : 0.25;
 
-// Republican votes weighted by faction composition
 let repYea = Math.round(repSeats * (
     conStr * conYea +
     modStr * modYea +
@@ -218,7 +199,6 @@ let repYea = Math.round(repSeats * (
     radStr * radYea
 ));
 
-// Other parties mostly oppose
 let demYea = Math.round(demSeats * 0.03);
 let libYea_votes = Math.round(libSeats * 0.10);
 let radYea_votes = Math.round(radSeats * 0.10);
@@ -243,13 +223,12 @@ Q.uk_relation   += 1;
 !}
 go-to: treaty_result
 
-We side with Sumner and the skeptics. The Senate will now vote without executive backing though whether the pro-annexation factions are strong and cohesive enough to carry it on their own is another matter.
+We side with Sumner and the skeptics against the annexation of the Dominican Republic.
 
 @samanabay_only
 subtitle: Pursue the lease, not the annexation
 on-arrival: {!
 
-// Senate composition
 let repSeats = Q.rep_senate_r || 0;
 let demSeats = Q.dem_senate_r || 0;
 let libSeats = Q.lib_senate_r || 0;
@@ -259,17 +238,14 @@ let otherSeats = Q.other_senate_r || 0;
 let totalSenate = repSeats + demSeats + libSeats + radSeats + otherSeats;
 Q.dominican_total_senate = totalSenate;
 
-// The lease is also a treaty, so it needs two-thirds
 let requiredVotes = Math.ceil(totalSenate * (2/3));
 Q.dominican_required = requiredVotes;
 
-// Higher support for the modest lease proposal
 let conYea = 0.95;
 let modYea = 0.90;
 let libYea = 0.40;
 let radYea = 0.75;
 
-// Dissent reduces support
 let conDis = (Q.conservative_dissent || 0) / 100;
 let modDis = (Q.moderate_dissent || 0) / 100;
 let libDis = (Q.liberal_dissent || 0) / 100;
@@ -280,14 +256,12 @@ modYea = Math.max(0, Math.min(1, modYea - modDis * 0.3));
 libYea = Math.max(0, Math.min(1, libYea - libDis * 0.3));
 radYea = Math.max(0, Math.min(1, radYea - radDis * 0.3));
 
-// Faction strength weights
 let factionTotal = (Q.conservative_strength || 0) + (Q.moderate_strength || 0) + (Q.liberal_strength || 0) + (Q.radical_strength || 0);
 let conStr = factionTotal ? (Q.conservative_strength || 0) / factionTotal : 0.25;
 let modStr = factionTotal ? (Q.moderate_strength || 0) / factionTotal : 0.25;
 let libStr = factionTotal ? (Q.liberal_strength || 0) / factionTotal : 0.25;
 let radStr = factionTotal ? (Q.radical_strength || 0) / factionTotal : 0.25;
 
-// Republican votes weighted by faction composition
 let repYea = Math.round(repSeats * (
     conStr * conYea +
     modStr * modYea +
@@ -295,7 +269,6 @@ let repYea = Math.round(repSeats * (
     radStr * radYea
 ));
 
-// Other parties are more open to a lease
 let demYea = Math.round(demSeats * 0.20);
 let libYea_votes = Math.round(libSeats * 0.40);
 let radYea_votes = Math.round(radSeats * 0.30);
@@ -332,7 +305,7 @@ if (Q.samanabay_lease) {
 !}
 go-to: samana_result
 
-We quietly signal to Dominican negotiators that full annexation faces insurmountable opposition, but that a lease arrangement for Samaná Bay may be achievable.
+We quietly signal to Dominican negotiators that full annexation faces insurmountable opposition but that a lease arrangement for Samaná Bay may be achievable.
 
 @treaty_result
 on-display: {!
@@ -414,11 +387,11 @@ if (!Q.dominican_pushed_hard) {
 
 !}
 
-The Senate ratifies the annexation treaty[? if dominican_pushed_hard = 0 :, passing it without executive pressure, a remarkable show of Congressional independence ?]. The Dominican Republic will be formally incorporated into the United States, its debt assumed by the Treasury, and Samaná Bay opened to the U.S. Navy.
+The Senate ratifies the annexation treaty[? if dominican_pushed_hard = 0 :, passing it without much trouble on our part ?]. The Dominican Republic and its prized Samaná Bay will be formally incorporated into the United States, and its debt will be assumed by the Treasury.
 
-[? if radical_split = 0 : Senator Sumner delivers a thundering denunciation from the floor, warning that the Republic has taken a step toward empire. <span style="color: #7A1F5C;">**Radical**</span> newspapers echo his concern. ?]
+[? if radical_split = 0 : Senator Sumner delivers a thundering denunciation from the floor warning that the Republic has taken a step toward empire. ?]
 
-[? if radical_split = 1 : Senator Sumner delivers a thundering denunciation from the floor, warning that the Republic has taken a step toward empire. The breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> treats the vote as confirmation of everything it warned about when it left. ?]
+[? if radical_split = 1 : Senator Sumner delivers a thundering denunciation from the floor warning that the Republic has taken a step toward empire. The breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> treats the vote as confirmation of everything it warned about when it left. ?]
 
 But the <span style="color: #9D2933;">**moderate**</span> and <span style="color: #B5651D;">**conservative**</span> wings of the party celebrate a triumph of Manifest Destiny.
 
@@ -427,7 +400,7 @@ But the <span style="color: #9D2933;">**moderate**</span> and <span style="color
 @dominican_statehood_note
 on-arrival: dominican_statehood_debate = 1
 
-The treaty grants the Dominican Republic the right to apply for statehood, but does not guarantee it. That debate will come later and it will be fierce. For now, we have the territory, the harbor, and the debt.
+The treaty grants the Dominican Republic the right to apply for statehood, but does not guarantee it. But we will just kick that can down the road for now.
 
 @treaty_fails
 on-arrival: {!
@@ -454,16 +427,14 @@ Q.lose_vote = 1;
 
 !}
 
-The treaty falls short of the [+ dominican_required +] votes required for ratification, with only [+ dominican_yea +] senators in favor.
+The treaty falls short of the [+ dominican_required +] votes required for ratification with only [+ dominican_yea +] senators in favor.
 
-[? if dominican_pushed_hard = 1 : Despite our best efforts to bring wavering Republicans into line, too many sided with Sumner. The expenditure of political capital stings. ?]
-[? if dominican_pushed_hard = 0 : Without executive pressure, the pro-annexation senators could not organize enough votes to clear the two-thirds bar. ?]
+[? if dominican_pushed_hard = 1 : Despite our best efforts to whip all Republicans into line, too many sided with anti-annexation side. ?]
+[? if dominican_pushed_hard = 0 : Without leadership pressure, the pro-annexation senators could not organize enough votes to clear the two-thirds bar. ?]
 
 [? if radical_split = 0 : Sumner emerges from the chamber with the look of a man who has saved the Republic from folly. ?]
 
 [? if radical_split = 1 : Sumner and the breakaway <span style="color: #7A1F5C;">**Radical Republican Party**</span> emerge from the chamber claiming vindication. ?]
-
-The Dominican Republic will remain independent for now.
 
 @samana_result
 on-display: {!
@@ -514,6 +485,6 @@ on-display: {!
 {!<tr><td colspan="2">!} Two-thirds majority required: [+ dominican_required +] of [+ dominican_total_senate +] {!</td></tr>!}
 {!</table>!}
 
-[? if samanabay_lease = 1 : The Senate approves the Samaná Bay lease. American warships will have access to one of the finest natural harbors in the Caribbean, giving the Monroe Doctrine real teeth at a fraction of the political cost of annexation. Senator Sumner is displeased. The Dominican Republic receives $150,000 per year and keeps its sovereignty. ?]
+[? if samanabay_lease = 1 : The Senate approves the Samaná Bay lease. American warships will have access to one of the finest natural harbors in the Caribbean giving the Monroe Doctrine real teeth against the European colonial powers. ?]
 
-[? if samanabay_lease = 0 : Even the more modest lease proposal fails to win two-thirds of the Senate. The Dominican question is closed for now: the Republic remains independent, its harbors beyond American reach. ?]
+[? if samanabay_lease = 0 : Even the more modest lease proposal fails to win two-thirds of the Senate. Well that sucks. ?]
