@@ -1,4 +1,4 @@
-title: The Meridian Riot
+title: The Meridian Crisis
 subtitle: A teacher's trial threatens to ignite a Mississippi town.
 tags: event
 new-page: true
@@ -55,8 +55,6 @@ We allow the mayor to arrange the teacher's departure, and the charges are dropp
 
 The immediate confrontation subsides, but the settlement comes at a cost. Black residents have watched the government abandon a man who sought to defend them, while the armed men responsible for the original attacks remain unpunished. The mayor has bought some time, but confidence in the administration has suffered.
 
-- @end: Continue.
-
 @meridian_quiet
 on-arrival: {!
     Q.MS_kkk_strength = Math.max(0, (Q.MS_kkk_strength || 0) - 5);
@@ -71,8 +69,6 @@ on-arrival: {!
 The confrontation nearly erupts into violence when a fire breaks out among the commercial buildings. Armed crowds gather around the courthouse, but the federal detachment keeps them apart until the fire is contained.
 
 The town survives without a massacre. The mayor remains in office, and the armed opposition retreats for now. Meridian returns to an uneasy calm.
-
-- @end: Continue.
 
 @meridian_riot
 on-arrival: {!
@@ -98,5 +94,3 @@ The mayor eventually escapes, but the town's <span style="color: #c00000;">**Rep
 His account of the violence reaches Northern newspapers, bringing renewed demands for federal intervention. In Mississippi, however, witnesses remain too frightened to testify, and the men responsible largely escape justice.
 
 The riot becomes another bitter argument over Reconstruction: its opponents point to the violence as evidence of disorder, while its supporters blame the failure of local authorities and the unwillingness of Washington to protect those under threat.
-
-- @end: Continue.
