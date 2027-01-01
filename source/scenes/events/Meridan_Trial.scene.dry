@@ -49,7 +49,6 @@ on-arrival: {!
     Q.Union_League_strength = Math.max(0, (Q.Union_League_strength || 0) - 2);
     Q.radical_dissent = (Q.radical_dissent || 0) + 1;
 !}
-go-to: meridian_compromise
 
 We allow the mayor to arrange the teacher's departure, and the charges are dropped once he leaves town.
 
