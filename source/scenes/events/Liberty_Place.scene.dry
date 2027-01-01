@@ -11,18 +11,18 @@ go-to: muster
 
 = The Battle of Liberty Place
 
-The White League has mobilized openly in New Orleans, drilling in the streets and stockpiling arms in broad daylight. Today, some five thousand of them march on the city, aiming to seize the statehouse, the arsenal, and the police headquarters, and to install McEnery's shadow government by force.
+The White League has abandoned any pretense of peaceful opposition. Its companies drill openly in New Orleans, and weapons are stockpiled throughout the city. Now, roughly five thousand armed men are moving against the state government, intending to seize the statehouse, arsenal, and police headquarters and install McEnery's rival administration by force.
 
-Governor Kellogg's defenders, the Metropolitan Police, whatever state militia can be called up, and armed members of the Union League, must hold the city or lose it.
+Governor Kellogg's position is precarious. The Metropolitan Police, whatever state militia remains available, and armed members of the Union League may be all that stands between his government and an armed takeover of Louisiana.
 
 @muster
 
-The White League's forces number in the thousands, well-armed and openly organized. What can be mustered to meet them?
+The White League has thousands of men under arms. Kellogg must gather every available force before the government buildings fall into their hands. Who will answer the call?
 
-- @rally_police: Call up the Metropolitan Police in full force.
-- @rally_unionleague: Call on the Union League to take up arms in the city's defense.
-- @mobilize_militia: Mobilize the state militia, if not already active.
-- @to_battle: Enough preparation. Meet them in the streets.
+- @rally_police: Mobilize the Metropolitan Police.
+- @rally_unionleague: Call on the Union League to defend the government.
+- @mobilize_militia: Call up the state militia, if it still exists.
+- @to_battle: Enough preparation. Meet the League in the streets.
 
 @rally_police
 max-visits: 1
@@ -33,7 +33,7 @@ on-arrival: {!
     Q.Us_police_militancy += 0.05;
 !}
 
-The Metropolitan Police mobilize in full strength to hold the statehouse and arsenal. [? if Us_police_loyalty < 0.4 : Their loyalty to Kellogg's government is shaky at best, and some officers may not show up at all. ?][? if Us_police_loyalty >= 0.4 and Us_police_loyalty < 0.7 : Most officers report for duty, though a few quietly stay home rather than fight their neighbors. ?][? if Us_police_loyalty >= 0.7 : The force turns out nearly to a man, loyal to the government they serve. ?]
+The Metropolitan Police are ordered to defend the statehouse and arsenal. [? if Us_police_loyalty < 0.4 : But loyalty to Kellogg's government is far from certain. Some officers may refuse to report for duty, or even sympathize with the uprising. ?][? if Us_police_loyalty >= 0.4 and Us_police_loyalty < 0.7 : Most officers report for duty, though some stay home rather than fight their own neighbors. ?][? if Us_police_loyalty >= 0.7 : Nearly the entire force turns out, prepared to defend the government they serve. ?]
 
 @rally_unionleague
 max-visits: 1
@@ -44,20 +44,20 @@ on-arrival: {!
     Q.Union_League_militancy += 0.05;
 !}
 
-Word spreads through the city's Black neighborhoods, and Union League members turn out armed to defend the government that gave them the vote. [? if Union_League_militancy < 0.3 : They are courageous, but poorly organized and lightly armed for what is coming. ?][? if Union_League_militancy >= 0.3 and Union_League_militancy < 0.6 : They form up in reasonably organized companies, armed with what weapons they could gather. ?][? if Union_League_militancy >= 0.6 : Well-drilled from prior confrontations, they take up defensive positions with real discipline. ?]
+Word spreads through the city's Black communities, and Union League members take up arms in defense of Reconstruction and the rights they have gained. [? if Union_League_militancy < 0.3 : They are willing to fight, but poorly organized and short of weapons. ?][? if Union_League_militancy >= 0.3 and Union_League_militancy < 0.6 : They assemble into reasonably organized companies, armed with whatever weapons they can gather. ?][? if Union_League_militancy >= 0.6 : Their experience in previous confrontations shows. The League members assemble with discipline and prepare defensive positions. ?]
 
 @mobilize_militia
 max-visits: 1
 go-to: muster
 choose-if: state_militia_formed = 0
-unavailable-subtitle: They have been disbanded since 1865
+unavailable-subtitle: The state militia has been disbanded since 1865.
 on-arrival: {!
     Q.liberty_war_choices += 1;
     Q.state_militia_formed = 1;
     Q.state_militia_strength = Q.enforcement_acts ? 55 : 40;
 !}
 
-Governor Kellogg formally calls up the state militia to defend the city. [? if enforcement_acts = 1 : With the Enforcement Acts already in force, federal backing lends the call-up real teeth. ?][? if enforcement_acts = 0 : Without federal enforcement powers behind it, the call-up carries only the state's own limited authority. ?]
+Governor Kellogg orders the state militia to assemble and defend the city. [? if enforcement_acts = 1 : With the Enforcement Acts in force, the federal government has additional means to support the operation. ?][? if enforcement_acts = 0 : Without federal enforcement powers behind the call-up, Kellogg must rely on the state's limited resources. ?]
 
 @to_battle
 choose-if: liberty_war_choices >= 2
@@ -84,7 +84,7 @@ go-to: lp_victory if liberty_place_outcome = "victory"; lp_holdout if liberty_pl
 
 = The Battle
 
-The White League advances on Canal Street. [+ Us_police_strength +] police, [+ Union_League_strength +] armed Union League members, and [? if state_militia_formed = 1 : [+ state_militia_strength +] state militia ?][? if state_militia_formed = 0 : no mobilized state militia ?] move to meet them.
+The two forces meet along Canal Street. [+ Us_police_strength +] police, [+ Union_League_strength +] armed Union League members, and [? if state_militia_formed = 1 : [+ state_militia_strength +] state militia ?][? if state_militia_formed = 0 : no mobilized state militia ?] stand between the White League and the government buildings.
 
 @lp_victory
 on-arrival: {!
@@ -97,9 +97,9 @@ on-arrival: {!
 
 = The City Holds
 
-Against every expectation, the defenders hold the line. The White League's assault breaks against organized, disciplined resistance, and by nightfall their columns are in retreat. Kellogg's government stands, and for the first time, a Reconstruction government in the Deep South has met an armed insurrection and won outright, without waiting for Washington to save it.
+Against the odds, the defenders hold. The White League's advance breaks against organized resistance, and by nightfall its forces are in retreat. Kellogg's government remains in control without having to rely on a federal military intervention.
 
-The White League will not soon forget the defeat. But neither will anyone else who doubted that Reconstruction could defend itself.
+For Reconstruction's supporters, the victory is a powerful demonstration that their governments can defend themselves. The defeat will not soon be forgotten by the White League, either.
 
 - @lp_end: Continue.
 
@@ -114,7 +114,9 @@ go-to: lp_federal_appeal
 
 = A City Divided
 
-The fighting is brutal and the lines hold only just. By the second day, the White League controls the statehouse and the arsenal, but Kellogg's forces still hold the Custom House and refuse to yield the rest of the city. New Orleans sits divided between two armed camps, and neither side can dislodge the other without help.
+The fighting leaves New Orleans divided between two armed camps. The White League takes the statehouse and arsenal, but Kellogg's remaining forces hold the Custom House and refuse to surrender. Neither side can dislodge the other without reinforcements.
+
+The state government survives, but its hold on the city is hanging by a thread.
 
 @lp_defeat
 on-arrival: {!
@@ -129,12 +131,14 @@ go-to: lp_federal_appeal
 
 = The City Falls
 
-The defense collapses within hours. The White League storms the statehouse and the arsenal, and Kellogg's government flees to the Custom House under federal protection, the only building in the city they still control. McEnery is installed as governor over a city occupied by an armed insurrection. For three days, an armed paramilitary force will govern the largest city in the South, waiting to see whether Washington will act at all.
+The defense collapses. The White League takes the statehouse and arsenal, while Kellogg and the remnants of his government retreat to the Custom House under federal protection.
+
+McEnery's supporters proclaim their rival government, and for the time being the White League controls New Orleans. The elected state administration has been driven from its offices by force. Whether it returns now depends on Washington.
 
 @lp_federal_appeal
 
-- @call_federal_troops: Appeal to President [+ President +] for federal troops to restore the government.
-- @accept_status_quo: Accept the new arrangement rather than risk further bloodshed.
+- @call_federal_troops: Appeal to President [+ President +] for federal troops.
+- @accept_status_quo: Accept the situation rather than risk further bloodshed.
 
 @call_federal_troops
 choose-if: occupation >= 1 and budget >= 2 and (LA_occupation_posture >= 1 or army_strength >= 5)
@@ -149,7 +153,9 @@ on-arrival: {!
 !}
 go-to: lp_end
 
-Federal troops and naval gunboats arrive within days, and the White League withdraws rather than face the U.S. Army directly. Kellogg's government is restored, propped up openly now by federal bayonets rather than any claim to have defended itself. <span style="color: #0015bc;">**Democrats**</span> across the country point to it as proof that Reconstruction survives only by military occupation, not by popular consent.
+Federal troops and naval gunboats arrive within days. Unwilling to risk a direct confrontation with the U.S. Army, the White League relinquishes control of the city. Kellogg's government is restored, but its survival now rests openly on federal military protection.
+
+<span style="color: #0015bc;">**Democrats**</span> across the country seize on the intervention as proof that Reconstruction governments cannot survive without military occupation. The dispute over Louisiana is far from settled.
 
 @accept_status_quo
 on-arrival: {!
@@ -160,7 +166,9 @@ on-arrival: {!
 !}
 go-to: lp_end
 
-Washington declines to intervene. The arrangement in New Orleans is left to stand for now, an open admission that an armed paramilitary force can topple a Reconstruction government and face no federal response at all. <span style="color: #7A1F5C;">**Radicals**</span> call it the death of Reconstruction in Louisiana in all but name.
+Washington declines to intervene, leaving the White League's seizure of New Orleans unchallenged. McEnery's supporters consolidate their control while Kellogg's government remains displaced.
+
+For the <span style="color: #7A1F5C;">**Radicals**</span>, this is a devastating precedent: an armed paramilitary organization has driven a Reconstruction government from power, and the federal government has chosen not to restore it.
 
 @lp_end
 

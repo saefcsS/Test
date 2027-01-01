@@ -8,16 +8,16 @@ on-arrival: louisiana_crisis = 1;
 
 = The Louisiana Question
 
-Louisiana's gubernatorial election has produced not a winner, but two of them. Incumbent Governor Warmoth's Returning Board has certified a fusion <span style="color: #0015bc;">**Democratic**</span>-<span style="color: #c00000;">**Republican**</span> ticket under John McEnery. A rival board, backed by a federal court ruling, has certified the <span style="color: #7A1F5C;">**Radical Republican**</span> candidate, William Pitt Kellogg as the new Governor. Both men have been sworn in and work with there own legislature. Now Louisiana now has two governments, each insisting the other is illegitimate.
+Louisiana's gubernatorial election has produced two claimants to the office. Governor Warmoth's Returning Board has certified a fusion <span style="color: #0015bc;">**Democratic**</span>-<span style="color: #c00000;">**Republican**</span> ticket led by John McEnery. A rival board, backed by a federal court ruling, has certified <span style="color: #7A1F5C;">**Radical Republican**</span> William Pitt Kellogg. Both men have been sworn in, each backed by their own legislature. Louisiana now has two governments, and neither recognizes the other's authority.
 
-Armed men are gathering on both sides. Every day this goes unanswered, it grows harder to resolve without bloodshed.
+Armed supporters are gathering across the state. Without a decision from Washington, the dispute threatens to descend into open violence.
 
-How does the administration respond?
+How should the administration respond?
 
-- @full_backing: Recognize Kellogg and deploy federal troops to secure his government
-- @recognize_no_troops: Recognize Kellogg, but decline to commit additional troops
-- @broker_investigation: Refer the dispute to a congressional investigation before taking sides
-- @recognize_mcenery: Recognize the McEnery fusion government instead
+- @full_backing: Recognize Kellogg and deploy federal troops to secure his government.
+- @recognize_no_troops: Recognize Kellogg, but refuse to send additional troops.
+- @broker_investigation: Refer the dispute to Congress for investigation.
+- @recognize_mcenery: Recognize the McEnery fusion government instead.
 
 @full_backing
 choose-if: occupation >= 1 and budget >= 2 and army_strength >= 5
@@ -40,7 +40,7 @@ on-arrival: {!
     Q.colfax_pending = 1;
 !}
 
-Federal troops move to secure the statehouse in New Orleans, and Kellogg's government is installed by force of arms rather than force of argument. <span style="color: #7A1F5C;">**Radicals**</span> call it a necessary defense of the ballot. <span style="color: #0015bc;">**Democrats**</span> across the South call it a military occupation of a duly elected government, and the White Leagues take the deployment as proof they were right to organize. Tensions in Grant Parish and across rural Louisiana are rising fast.
+Federal troops move to secure the statehouse, ensuring Kellogg's government remains in power. <span style="color: #7A1F5C;">**Radicals**</span> hail the intervention as a necessary defense of the ballot. <span style="color: #0015bc;">**Democrats**</span> across the South denounce it as the military imposition of a government they consider illegitimate. The White League takes the deployment as further justification for its campaign against Reconstruction. In Grant Parish and elsewhere in rural Louisiana, tensions are mounting.
 
 @recognize_no_troops
 on-arrival: {!
@@ -53,7 +53,7 @@ on-arrival: {!
     Q.colfax_pending = 1;
 !}
 
-Washington recognizes Kellogg's government but stops short of sending troops to enforce it. <span style="color: #7A1F5C;">**Radicals**</span> call this recognition without teeth, a half-measure that leaves Kellogg's government to fend for itself against a well-armed and organized opposition. In Louisiana, the White Leagues read federal hesitation as federal weakness.
+Washington recognizes Kellogg as governor but refuses to send additional troops. <span style="color: #7A1F5C;">**Radicals**</span> condemn the decision as an empty gesture, leaving Kellogg's government exposed to an increasingly organized opposition. The White League, meanwhile, interprets federal hesitation as a sign that Washington is unwilling to defend Reconstruction by force.
 
 @broker_investigation
 choose-if: radical_strength + moderate_strength >= 40
@@ -67,7 +67,7 @@ on-arrival: {!
     Q.colfax_pending = 1;
 !}
 
-Congress opens a formal investigation rather than picking a side. It buys time and lets moderates avoid an immediate, politically costly commitment, but it satisfies no one on the ground. Both governments continue to operate in parallel while the committee deliberates, and armed men on both sides grow more confident that Washington will not act before they do.
+Congress opens an investigation rather than recognize either government outright. The decision buys time and allows moderates to avoid taking an immediate position, but does little to calm Louisiana. Both administrations continue operating, while the White League and other armed groups become increasingly confident that Washington will not intervene before the dispute turns violent.
 
 @recognize_mcenery
 choose-if: conservative_strength + liberal_strength >= 40
@@ -91,4 +91,8 @@ on-arrival: {!
     Q.LA_freemen_rep -= 3;
 !}
 
-Washington declines to back Kellogg and recognizes the McEnery fusion government instead. It defuses the immediate crisis, and the White Leagues take it as total vindication rather than a reason to stand down, emboldened rather than satisfied. Across the state, white voters who had drifted toward the Republicans over Reconstruction's practical benefits see a government that folded the moment it was tested, and shift back toward the Democracy in response. Freedmen who had counted on federal protection find themselves newly unsure it exists at all. <span style="color: #7A1F5C;">**Radicals**</span> call it the beginning of the end for Reconstruction in the Gulf states.
+Washington abandons Kellogg and recognizes the McEnery fusion government instead. The decision settles which administration receives federal recognition, but the White League takes it as a vindication of its campaign rather than a reason to disarm.
+
+Across Louisiana, white voters who had drifted toward the <span style="color: #c00000;">**Republicans**</span> during Reconstruction begin returning to the <span style="color: #0015bc;">**Democrats**</span>. The decision sends an equally troubling message to freedmen, many of whom had regarded federal protection as essential to their political rights.
+
+<span style="color: #7A1F5C;">**Radicals**</span> condemn the recognition of McEnery as a surrender of Reconstruction in Louisiana, warning that other Southern states may soon follow.

@@ -1,5 +1,5 @@
 title: The Liberal Republican Split
-subtitle: Reformers break from the party.
+subtitle: Reformers break away from the party.
 tags: event
 new-page: true
 view-if: liberal_strength >= 15 and liberal_dissent >= 30 and liberal_split = 0 and year >= 1871
@@ -22,17 +22,17 @@ on-arrival: {!
 
 = The Liberal Republican Split
 
-The tensions within the <span style="color: #c00000;">**Republican Party**</span> have finally reached a breaking point. Led by figures such as Carl Schurz and Charles Francis Adams, a faction of reformers and anti-Reconstruction voices have grown increasingly frustrated with the party's direction.
+The divisions within the <span style="color: #c00000;">**Republican Party**</span> have finally reached a breaking point. Led by figures such as Carl Schurz and Charles Francis Adams, reform-minded Republicans and critics of the party's Reconstruction policy have grown increasingly dissatisfied with its direction.
 
-[? if radical_strength >= 40 : The <span style="color: #7A1F5C;">**Radical**</span> wing's dominance of the party has been the final straw. Liberals see the continued military occupation of the South as a dangerous overreach of federal power and a betrayal of constitutional principles. ?]
+[? if radical_strength >= 40 : The growing influence of the <span style="color: #7A1F5C;">**Radical**</span> wing has been the final straw. Liberals regard the continued military occupation of the South as an overreach of federal power and a betrayal of constitutional principles. ?]
 
-[? if radical_strength < 40 : Despite the party's moderate course, the Liberal faction remains deeply dissatisfied particularly with the spoils system, the corruption of the Grant administration, and what they see as endless Reconstruction with no clear endpoint. ?]
+[? if radical_strength < 40 : Even with the party taking a more moderate course, Liberals remain unhappy with the spoils system, corruption within the party, and what they see as an open-ended Reconstruction policy. ?]
 
-They have broken away to form the **<span style="color: #DAA520;">Liberal Republican Party</span>**, advocating for civil service reform, reconciliation with the South, and a return to limited government. Many of their sympathizers in the press, particularly at the *New York Tribune* under Horace Greeley, have already begun endorsing their cause.
+They have now broken away to form the <span style="color: #DAA520;">**Liberal Republican Party**</span>, calling for civil service reform, reconciliation with the South, and a more limited federal government. Horace Greeley's *New York Tribune* and other reform-minded newspapers have already begun supporting the new movement.
 
-- @accept_split: Accept the split and focus on consolidating the remaining party.
-- @reach_out: Attempt to bring the liberals back into the fold.
-- @condemn: Condemn the splitters publicly.
+- @accept_split: Accept the split and focus on holding the party together.
+- @reach_out: Offer concessions in an attempt to keep some Liberals in the fold.
+- @condemn: Publicly denounce the breakaway faction.
 
 @accept_split
 on-arrival: {!
@@ -88,9 +88,9 @@ on-arrival: {!
 
 !}
 
-A painful but perhaps inevitable rupture. The <span style="color: #DAA520;">**Liberal Republicans**</span> depart with [+ lib_r +] House seats and [+ lib_senate_r +] Senate seats. Their appeal is strongest among the educated middle class and reformist press.
+The break is complete. The <span style="color: #DAA520;">**Liberal Republicans**</span> leave with [+ lib_r +] House seats and [+ lib_senate_r +] Senate seats. Their support is strongest among the educated middle class and voters drawn to civil service reform.
 
-Without them, the party is more ideologically coherent but potentially weaker in key Northern states where liberal sentiment runs high.
+The party is now more unified internally, but the loss could prove costly in Northern states where reform sentiment runs deep.
 
 @reach_out
 subtitle: -2 resources
@@ -149,9 +149,9 @@ on-arrival: {!
     }
 !}
 
-Our outreach keeps some liberals in the fold, but the split still happens. A smaller <span style="color: #DAA520;">**Liberal Republican**</span> faction departs with [+ lib_r +] House seats, taking some of our most reform-minded members with them.
+Our outreach keeps some Liberals from leaving, but it does not prevent the split. The breakaway faction takes [+ lib_r +] House seats and [+ lib_senate_r +] Senate seats, including some of our most prominent reformers.
 
-The remaining liberals within our party are mollified for now, but their loyalty remains uncertain.
+Those who remain are less hostile for now, though their loyalty is far from assured.
 
 @condemn
 on-arrival: {!
@@ -207,6 +207,6 @@ on-arrival: {!
     }
 !}
 
-Our condemnation only hardens their resolve. The <span style="color: #DAA520;">**Liberal Republicans**</span> depart with [+ lib_r +] House seats and [+ lib_senate_r +] Senate seats more than they might have taken otherwise. The reformist press brands us as the party of military despotism and corruption.
+Our public denunciation only drives more Liberals away. The <span style="color: #DAA520;">**Liberal Republicans**</span> leave with [+ lib_r +] House seats and [+ lib_senate_r +] Senate seats, a larger defection than would otherwise have occurred. Reform-minded newspapers accuse us of defending corruption and military rule.
 
-<span style="color: #7A1F5C;">**Radicals**</span> are pleased. But we have made enemies of men who were recently our allies.
+The <span style="color: #7A1F5C;">**Radicals**</span> welcome the outcome, but we have turned former allies into lasting opponents.

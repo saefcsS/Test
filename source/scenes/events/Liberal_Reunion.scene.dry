@@ -7,19 +7,17 @@ on-arrival: liberal_reunion_seen = 1
 
 = A Reluctant Homecoming
 
-The <span style="color: #DAA520;">**Liberal Republican**</span> experiment has failed.
+The <span style="color: #DAA520;">**Liberal Republican**</span> experiment has failed. Their representation in Congress has dwindled, their presidential ambitions have collapsed, and the <span style="color: #0015bc;">**Democrats**</span> have proven an uneasy home for former Union Republicans.
 
-Their representation in Congress has withered, their presidential ambitions collapsed, and the <span style="color: #0015bc;">**Democratic Party**</span>, despite every overture, has proven an uneasy home for men who still think of themselves as Union Republicans.
-
-They have forgiven the <span style="color: #c00000;">**Republicans**</span>, many still harbor deep grievances against the party, but because the alternative proved even less appealing.
+Many have never forgiven the <span style="color: #c00000;">**Republicans**</span> for their past grievances. Still, the Democratic alternative proved even less appealing, and the movement has gradually lost its reason to remain separate.
 
 [? if liberal_relation >= 50 : Our efforts to keep the door open have not gone unnoticed. Some <span style="color: #DAA520;">**Liberal Republican**</span> leaders now speak more favorably of us than they do of the <span style="color: #0015bc;">**Democrats**</span>. ?]
 
-[? if liberal_relation < 50 and liberal_relation >= 25 : Relations have remained cool but never beyond repair. A reunion is possible, though not without concessions. ?]
+[? if liberal_relation < 50 and liberal_relation >= 25 : Relations remain cool, but a reunion is not out of the question. Some concessions will likely be needed before they are willing to return. ?]
 
-[? if liberal_relation < 25 : Relations have deteriorated into open hostility. Any reunion would be uneasy at best, as many would sooner burn their party cards than shake hands with us again. ?]
+[? if liberal_relation < 25 : Relations have deteriorated into open hostility. Many would sooner burn their party cards than reconcile with us, making any reunion difficult. ?]
 
-A delegation of <span style="color: #DAA520;">**Liberal Republican**</span> leaders has approached our party aiming to ask what will it take from them to rejoin the Republican Party.
+A delegation of <span style="color: #DAA520;">**Liberal Republican**</span> leaders has now approached our party to discuss the terms of their return. They want to know what concessions, if any, we would require for them to rejoin the <span style="color: #c00000;">**Republicans**</span>.
 
 - @welcome_back: Welcome them back with open arms and promises of reform.
 - @civil_service_deal: Offer concrete civil service reform concessions.
