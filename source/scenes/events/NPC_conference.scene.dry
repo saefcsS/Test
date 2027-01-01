@@ -7,11 +7,11 @@ face-image: img/1876_Democratic_National_Convention_-_Missouri.jpg
 
 = National Conservative Convention, 1876
 
-The <span style="color: #00AEEF;">**National Conservative Party**</span> gathers in St. Louis for the first presidential convention in its short history. The coalition that held together in 1874 must now prove it can agree on a single name. Samuel J. Tilden's <span style="color: #4682B4;">**Reformers**</span> hold that honest government and hard money are the whole reason the party exists, and they mean to nominate the man who broke the Tweed Ring. The <span style="color: #002765;">**Redeemers**</span>, sidelined during the merger in 1874, still control the Southern delegations and expect the new party to remember who delivers its votes below the Mason-Dixon line.
+The <span style="color: #00AEEF;">**National Conservative Party**</span> gathers in St. Louis for its first presidential convention. Four factions now compete to shape the party's future.
 
-Carl Schurz's <span style="color: #DAA520;">**Liberal Republicans**</span> want a standard-bearer who can win over independents, and they put forward Lyman Trumbull and David Davis. The <span style="color: #B5651D;">**Conservative Republicans**</span>, who broke with their party over Radicalism, argue that the surest path to the White House is a candidate with a record against the scandals of the <span style="color: #c00000;">**Republican**</span> administration. Four factions arrive in St. Louis, each convinced the party was built for its own purposes.
+Samuel J. Tilden's <span style="color: #4682B4;">**Reformers**</span> seek a nominee who will put civil service reform and honest government first. The <span style="color: #002765;">**Redeemers**</span> want greater recognition for their Southern support. Carl Schurz's <span style="color: #DAA520;">**Liberal Republicans**</span> favor Lyman Trumbull or David Davis, while the <span style="color: #B5651D;">**Conservative Republicans**</span> seek a candidate who can attract disillusioned Republicans.
 
-[? if dem_reform_strength > dem_redeemer_strength : The Reformers arrive with the largest delegation, though no single faction commands a majority. ?][? if dem_redeemer_strength >= dem_reform_strength : The Redeemers arrive with more delegates than the Reformers expected, and they intend to use them. ?]
+[? if dem_reform_strength > dem_redeemer_strength : The Reformers have the largest delegation, but lack a majority. ?][? if dem_redeemer_strength >= dem_reform_strength : The Redeemers hold more delegates than the Reformers, giving them considerable influence. ?]
 
 - @ncp_convention_decision_76: See what the convention decides...
 
@@ -261,34 +261,28 @@ go-to: ncp_convention_end_76
 
 [? if dem_candidate_1876 = "Tilden" : <div class="face-figure"><img src="img/portraits/Samuel_Tilden._Portrait_of_the_American_politician,_who_served_as_the_25th_Governor_of_New_York,_Samuel_Jones_Tilden_(1814-1886),_by_José_María_Mora,_c._1870.jpg" alt="Samuel Tilden" class="face-img"></div> ?][? if dem_candidate_1876 = "Hendricks" : <div class="face-figure"><img src="img/portraits/Thomas_Andrews_Hendricks,_photo_portrait_seated,_1860-65.jpg" alt="Thomas Hendricks" class="face-img"></div> ?][? if dem_candidate_1876 = "Bayard" : <div class="face-figure"><img src="img/portraits/960px-Thomas_F._Bayard,_Brady-Handy_photo_portrait,_circa_1870-1880_(cropped)(b).jpg" alt="Thomas Bayard" class="face-img"></div> ?][? if dem_candidate_1876 = "Hancock" : <div class="face-figure"><img src="img/portraits/Gen._Winfield_S._Hancock_-_NARA_-_529369_(cropped,_retouched).jpg" alt="Winfield Hancock" class="face-img"></div> ?][? if dem_candidate_1876 = "Allen" : <div class="face-figure"><img src="img/portraits/William_Allen_governor_-_Brady-Handy.jpg" alt="William Allen" class="face-img"></div> ?][? if dem_candidate_1876 = "Trumbull" : <div class="face-figure"><img src="img/portraits/Lyman_Trumbull.jpg" alt="Lyman Trumbull" class="face-img"></div> ?][? if dem_candidate_1876 = "Davis" : <div class="face-figure"><img src="img/portraits/960px-David_Davis_Supreme_Court_justice_-_Brady-Handy.jpg" alt="David Davis" class="face-img"></div> ?][? if dem_candidate_1876 = "Bristow" : <div class="face-figure"><img src="img/portraits/Benjamin_Helm_Bristow_Brady_-_Handy_U.S._Secretary_of_Treasury.jpg" alt="Benjamin Bristow" class="face-img"></div> ?][? if dem_candidate_1876 = "Fish" : <div class="face-figure"><img src="img/portraits/Hamilton_Fish.jpg" alt="Hamilton Fish" class="face-img"></div> ?]
 
-[? if ncp_faction_76 = "reform" : The <span style="color: #4682B4;">**Reformers**</span> carry the convention. Samuel J. Tilden is nominated for President with [+ dem_vp_candidate_1876 +] for Vice President. The ticket will make corruption its central issue. ?]
+[? if dem_candidate_1876 = "Tilden" : The <span style="color: #4682B4;">**Reformers**</span> win the convention. Samuel J. Tilden is nominated for President, with [+ dem_vp_candidate_1876 +] as his running mate. ?]
 
-[? if ncp_faction_76 = "redeemer" : The <span style="color: #002765;">**Redeemers**</span> prevail. [+ dem_candidate_1876 +] is nominated for President with [+ dem_vp_candidate_1876 +] for Vice President. The party that was supposed to leave Redemption behind will campaign on home rule in the South. ?]
+[? if dem_candidate_1876 != "Tilden" and ncp_faction_76 = "redeemer" : The <span style="color: #002765;">**Redeemers**</span> prevail. [+ dem_candidate_1876 +] is nominated for President, with [+ dem_vp_candidate_1876 +] as his running mate. ?]
 
-[? if ncp_faction_76 = "liberal" : The <span style="color: #DAA520;">**Liberal Republicans**</span> win the nomination. [+ dem_candidate_1876 +] is nominated for President with [+ dem_vp_candidate_1876 +] for Vice President, a ticket built to appeal to independents and disaffected Republicans. ?]
+[? if ncp_faction_76 = "liberal" : The <span style="color: #DAA520;">**Liberal Republicans**</span> secure the nomination. [+ dem_candidate_1876 +] will run for President alongside [+ dem_vp_candidate_1876 +]. ?]
 
-[? if ncp_faction_76 = "conservative" : The <span style="color: #B5651D;">**Conservative Republicans**</span> take the nomination. [+ dem_candidate_1876 +] is nominated for President with [+ dem_vp_candidate_1876 +] for Vice President. The party has chosen a man who until recently sat in a Republican cabinet. ?]
+[? if ncp_faction_76 = "conservative" : The <span style="color: #B5651D;">**Conservative Republicans**</span> take the nomination. [+ dem_candidate_1876 +] will lead the ticket, with [+ dem_vp_candidate_1876 +] as his running mate. ?]
 
-[? if dem_candidate_1876 = "Tilden" : Tilden's record against the Tweed Ring gives the <span style="color: #4682B4;">**Reformers**</span> a strong candidate in the North, though Southern <span style="color: #002765;">**Redeemers**</span> remain wary of his position on Reconstruction. ?]
+[? if dem_candidate_1876 = "Tilden" : Tilden's prosecution of the Tweed Ring makes him a strong reform candidate in the North, though Southern <span style="color: #002765;">**Redeemers**</span> remain wary of his Reconstruction policies. ?]
 
-[? if dem_candidate_1876 = "Hendricks" : Hendricks' soft-money views and ties to the <span style="color: #002765;">**Redeemers**</span> make him a reliable choice for the Southern wing, though hard-money <span style="color: #4682B4;">**Reformers**</span> in the Northeast are dissatisfied. ?]
+[? if dem_candidate_1876 = "Hendricks" : Hendricks' soft-money views appeal to the <span style="color: #002765;">**Redeemers**</span>, but may alienate hard-money <span style="color: #4682B4;">**Reformers**</span>. ?]
 
-[? if dem_candidate_1876 = "Bayard" : Bayard's hard-money views and deep ties to the <span style="color: #002765;">**Redeemers**</span> make him a safe choice for the party establishment, though he has little appeal among working-class voters. ?]
+[? if dem_candidate_1876 = "Bayard" : Bayard's hard-money views and Southern ties appeal to party conservatives, though he has limited working-class support. ?]
 
-[? if dem_candidate_1876 = "Hancock" : Hancock's Civil War record gives the ticket an answer to Republican attacks on the loyalty of the opposition. ?]
+[? if dem_candidate_1876 = "Hancock" : Hancock's Civil War record helps counter Republican attacks on the opposition's loyalty. ?]
 
-[? if dem_candidate_1876 = "Allen" : Allen's Greenback sympathies appeal to debtors and laborers, while the hard-money <span style="color: #4682B4;">**Reformers**</span> threaten to stay home in November. ?]
+[? if dem_candidate_1876 = "Allen" : Allen's Greenback sympathies appeal to laborers and debtors, but risk alienating hard-money <span style="color: #4682B4;">**Reformers**</span>. ?]
 
-[? if dem_candidate_1876 = "Trumbull" : Trumbull, once a Republican Senator and the author of the Thirteenth Amendment, gives the <span style="color: #DAA520;">**Liberals**</span> a candidate with a reform record and a Radical past, though Southern <span style="color: #002765;">**Redeemers**</span> accept him only reluctantly. ?]
+[? if dem_candidate_1876 = "Trumbull" : Trumbull's Republican past and role in passing the Thirteenth Amendment appeal to independents, but make him unpopular with some Southern <span style="color: #002765;">**Redeemers**</span>. ?]
 
-[? if dem_candidate_1876 = "Davis" : Davis, a Supreme Court Justice with a long Illinois political following, is attractive to independents, though he is a stranger to most party organizers and his judicial career leaves him with little record to run on. ?]
+[? if dem_candidate_1876 = "Davis" : Davis's reputation for independence and Illinois political following help his appeal, though he lacks a national political profile. ?]
 
-[? if dem_candidate_1876 = "Bristow" : Bristow's prosecution of the Whiskey Ring makes him the most credible reformer the party could have found. Many Republicans who have lost faith in their own party's honesty are watching him closely. ?]
+[? if dem_candidate_1876 = "Bristow" : Bristow's prosecution of the Whiskey Ring gives him a strong reputation among reform-minded voters, including disillusioned Republicans. ?]
 
-[? if dem_candidate_1876 = "Fish" : Fish, long-serving foreign policy expert offers steady diplomacy and respectability, though he lacks any popular following and is distrusted by the party's reform wing. ?]
-
-[? if ncp_faction_76 != "reform" : The <span style="color: #4682B4;">**Reformers**</span> are unhappy with the outcome. Some of Tilden's supporters threaten to sit out the fall campaign. ?]
-
-[? if ncp_faction_76 != "redeemer" : The <span style="color: #002765;">**Redeemers**</span> feel their loyalty was ignored once again, and Southern newspapers have begun attacking the ticket. ?]
-
-[? if ncp_faction_76 = "liberal" or ncp_faction_76 = "conservative" : Delegates from the <span style="color: #002765;">**Redeemer**</span> wing warn that a ticket headed by a former Republican will cost the party the South. ?]
+[? if dem_candidate_1876 = "Fish" : Fish offers diplomatic experience and respectability, but lacks a popular following and faces skepticism from the party's reform wing. ?]

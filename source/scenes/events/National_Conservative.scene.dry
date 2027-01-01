@@ -1,5 +1,5 @@
-title: A New Party of the Right?
-subtitle: The <span style="color: #DAA520;">**Liberal**</span>-<span style="color: #0015bc;">**Democratic**</span> Consolidation
+title: Beyond the Old Party Lines
+subtitle: The <span style="color: #DAA520;">**Liberal**</span>-<span style="color: #0015bc;">**Democratic**</span> Convention
 tags: event
 new-page: true
 max-visits: 1
@@ -18,11 +18,11 @@ on-arrival: {!
 
 = Three Roads Converge
 
-By the summer of 1874, the political lines that once separated three different movements have begun to blur. Samuel Tilden's <span style="color: #4682B4;">**reform Democracy**</span> now controls much of the Northern party machinery. Carl Schurz's <span style="color: #DAA520;">**Liberal Republicans**</span>, still independent after Cincinnati, have watched Tilden turn the fight against corruption into a national Democratic cause. Meanwhile, <span style="color: #B5651D;">**conservative**</span> Republicans who broke with their party over Radicalism have found a place among the reform Democrats.
+By the summer of 1874, the political boundaries between the <span style="color: #4682B4;">**reform Democrats**</span>, <span style="color: #DAA520;">**Liberal Republicans**</span> and <span style="color: #B5651D;">**conservative**</span> Republican defectors are beginning to fade. Samuel Tilden's <span style="color: #4682B4;">**reform Democracy**</span> has gained control of much of the Northern Democratic organization, while Carl Schurz's <span style="color: #DAA520;">**Liberal Republicans**</span> find themselves increasingly aligned with Tilden's campaign against corruption. <span style="color: #B5651D;">**Conservative**</span> defectors, meanwhile, have already joined the <span style="color: #4682B4;">**reform Democrats**</span> in several states.
 
-Their reasons for crossing party lines differ, but their destination is increasingly the same. The defectors have already shown that Tilden's Democracy can absorb former Republicans without surrendering its new reform program. The <span style="color: #DAA520;">**Liberals**</span> now have to decide whether they should remain a separate party with a shrinking base or join a movement that is beginning to resemble their own.
+The three groups share much of the same program: civil service reform, sound finance and an end to military Reconstruction. Their disagreements are increasingly about party identity and political control rather than policy.
 
-Delegates from the three camps begin meeting in New York. At first the gatherings are informal. By summer, they are negotiating platforms, organization and the question that would have been unthinkable a few years earlier: whether the old party lines have outlived their usefulness.
+Delegates from all three camps meet in New York to discuss a common organization. What begins as informal talks soon turns to negotiations over a shared platform, party leadership and whether their separate movements should finally unite.
 
 - @ncp_full_merger
 - @ncp_electoral_fusion
@@ -56,38 +56,36 @@ on-arrival: {!
     Q.immigrant_laborers_lib = 0;
     Q.unemployed_dem += Q.unemployed_lib;
     Q.unemployed_lib = 0;
-    
-
 !}
 
-The <span style="color: #4682B4;">**Reformers**</span>, <span style="color: #DAA520;">**Liberals**</span> and <span style="color: #B5651D;">**conservative**</span> defectors agree to dissolve their separate organizations and establish a new party: the <span style="color: #00AEEF;">**National Conservative Party**</span>.
+The <span style="color: #4682B4;">**Reformers**</span>, <span style="color: #DAA520;">**Liberals**</span> and <span style="color: #B5651D;">**conservative**</span> defectors agree to dissolve their separate organizations and establish the <span style="color: #00AEEF;">**National Conservative Party**</span>.
 
-Its program is a curious mixture of the movements that created it: civil service reform, hard money, retrenchment and an end to military Reconstruction. The new party accepts the postwar constitutional settlement while rejecting both the old Democratic machine and the Radical Republican program. It presents itself as a national opposition party built around reform, economy and reconciliation.
+Its platform combines civil service reform, hard money, retrenchment and an end to military Reconstruction. It accepts the postwar constitutional settlement while rejecting both the old <span style="color: #0015bc;">**Democratic**</span> machine and the <span style="color: #7A1F5C;">**Radical Republican**</span> program.
 
-Samuel Tilden and Carl Schurz appear together before the delegates. The old <span style="color: #002765;">**Redeemer Democrats**</span> are left outside the new arrangement, forced to choose between accepting the new party's program and preserving an increasingly isolated organization of their own.
+Samuel Tilden and Carl Schurz appear together before the delegates to announce the agreement. The <span style="color: #002765;">**Redeemer Democrats**</span> are left outside the new party forced to decide whether to accept its reform program or preserve their own organization.
 
-The <span style="color: #c00000;">**Republicans**</span> now face a reorganized opposition. Former Republicans sit alongside Tilden Democrats and Liberal Republicans under one banner, while the old Democratic Party has effectively ceased to exist as an independent force.
+The <span style="color: #c00000;">**Republicans**</span> now face a unified opposition. Their former allies have joined Tilden's reformers under a new banner, while the <span style="color: #0015bc;">**Democratic**</span> Party has been transformed beyond recognition.
 
-[? if radical_split = 1 : The <span style="color: #7A1F5C;">**Radical Republicans**</span> point to the merger as proof that their opponents have finally found common ground. ?]
+[? if radical_split = 1 : The <span style="color: #7A1F5C;">**Radical Republicans**</span> condemn the merger as proof that their opponents have united against Reconstruction. ?]
 
 @ncp_electoral_fusion
 view-if: ncp_consolidation_score > 5 and ncp_consolidation_score < 25
 title: An Alliance, Not a Marriage
 on-arrival: liberal_courtship += 8; dem_reform_strength += 4; liberal_strength += 2; dem_lib_pact = 1
 
-No formal merger emerges. Too many <span style="color: #DAA520;">**Liberal Republicans**</span> still distrust the Democratic name, while some <span style="color: #4682B4;">**reform Democrats**</span> remain wary of sharing their party with men who spent years attacking it.
+A formal merger proves too difficult. Many <span style="color: #DAA520;">**Liberal Republicans**</span> remain unwilling to abandon their party, while some <span style="color: #4682B4;">**reform Democrats**</span> resist sharing control with former political opponents.
 
-They settle instead on an electoral alliance. Joint tickets appear in several Northern states, newspapers begin cooperating and both sides agree to avoid competing against one another where possible.
+Instead, the delegates agree to an electoral alliance. They will coordinate tickets in selected states, cooperate through their newspapers and avoid splitting their vote where possible.
 
-The arrangement is temporary by design. For now, the <span style="color: #DAA520;">**Liberals**</span> remain independent and Tilden's <span style="color: #4682B4;">**reform Democracy**</span> remains a Democratic organization. But the boundary between the two movements is becoming harder to see.
+The agreement stops short of a new party, but brings the two movements closer than ever. For now, the <span style="color: #DAA520;">**Liberals**</span> retain their independence, while Tilden's <span style="color: #4682B4;">**reform Democrats**</span> remain in control of their own organization.
 
 @ncp_collapse
 view-if: ncp_consolidation_score <= 5
 title: Three Camps, Still Separate
 on-arrival: liberal_dissent += 4; dem_reform_dissent += 3; liberal_courtship -= 5
 
-The conferences end without a settlement. Old grievances prove stronger than the prospect of a new party. <span style="color: #002765;">**Redeemer Democrats**</span> distrust the <span style="color: #DAA520;">**Liberal Republicans**</span>, the <span style="color: #DAA520;">**Liberals**</span> remain suspicious of the Democratic organization and the <span style="color: #B5651D;">**conservative**</span> defectors are too few to settle the argument.
+The conferences end without an agreement. Old suspicions prove stronger than the prospect of a common party. <span style="color: #002765;">**Redeemer Democrats**</span> distrust the <span style="color: #DAA520;">**Liberal Republicans**</span>, the Liberals remain wary of the Democratic organization, and the <span style="color: #B5651D;">**conservative**</span> defectors lack the influence to bridge the divide.
 
-The three movements return to their separate organizations. Tilden's reformers still control the Democratic Party in the North, but the larger coalition has failed to form.
+The three movements return to their separate organizations. Tilden's reformers retain their influence in the Northern Democratic Party, but the broader coalition has failed to materialize.
 
-For the moment, the old party lines survive.
+For now, the old party lines hold.
