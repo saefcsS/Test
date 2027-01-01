@@ -14,15 +14,15 @@ face-image: img/George_Washington_Kirk.jpg
 
 = The Piedmont Klan Crisis
 
-Reports from North Carolina's Piedmont describe a campaign of murder and intimidation against <span style="color: #c00000;">**Republican**</span> officials and their supporters. In one county, a masked band seized a Black town commissioner from his home and hanged him in the courthouse square. A warning left on the body threatened Black and white <span style="color: #c00000;">**Republicans**</span> alike.
+Reports from North Carolina's Piedmont describe a campaign of murder and intimidation aimed at <span style="color: #c00000;">**Republican**</span> officials and their supporters. In one county, masked men dragged a Black town commissioner from his home and hanged him in the courthouse square. A warning left with his body threatened Black and white <span style="color: #c00000;">**Republicans**</span> alike.
 
-Several weeks later, a <span style="color: #c00000;">**Republican**</span> state senator was lured into a courthouse basement during a <span style="color: #0015bc;">**Democratic**</span> nominating convention and stabbed to death. The coroner's inquest returned a finding of death at the hands of persons unknown. The local sheriff, himself suspected of Klan membership, helped conduct the inquiry.
+Weeks later, a <span style="color: #c00000;">**Republican**</span> state senator was lured into a courthouse basement during a <span style="color: #0015bc;">**Democratic**</span> nominating convention and stabbed to death. The coroner's inquest attributed the killing to persons unknown. The local sheriff, who was himself suspected of belonging to the Klan, helped oversee the inquiry.
 
-The governor has repeatedly petitioned for authority to suppress the violence. The legislature has now granted him additional militia powers, though it struck out a provision permitting the suspension of habeas corpus. Washington has issued no orders for military deployment against the Klan.
+The governor has repeatedly asked for authority to put down the violence. The legislature has now expanded his powers to use the militia, but removed a provision that would have allowed him to suspend habeas corpus. Washington, meanwhile, has issued no orders to send federal troops against the Klan.
 
-The governor has acted without waiting for further instructions. He has raised a militia in the western mountains, where Unionist sentiment remains strongest, and placed a former Union raider in command. Within days, the force occupied two county seats and arrested a number of suspected Klansmen, including a former congressman and both county sheriffs. Klan activity in the affected counties has since fallen sharply.
+Rather than wait for further instructions, the governor raised a militia in the western mountains, where Unionist sentiment remains strongest, and placed a former Union raider in command. Within days, the force occupied two county seats and arrested several suspected Klansmen, among them a former congressman and both county sheriffs. Klan activity in those counties has since dropped sharply.
 
-The violent crackdown have provoked a constitutional dispute as the state's chief justice has issued a writ of habeas corpus demanding that the prisoners be brought before the court. The governor has refused to comply, despite lacking statutory authority to suspend the writ. He has now appealed to Washington for support.
+The crackdown has now sparked a constitutional dispute. The state's chief justice has issued a writ of habeas corpus, ordering that the prisoners be brought before the court. The governor has refused to comply, even though he has no statutory authority to suspend the writ. He has since appealed to Washington for support.
 
 [? if NC_occupation_posture >= 1 : An estimated [+ NC_garrison_troops +] thousand federal troops are stationed in North Carolina. Their presence may prove decisive if the dispute escalates further. ?][? if NC_occupation_posture < 1 : No federal troops are stationed in North Carolina, leaving the state government to confront the crisis on its own. ?]
 
@@ -42,7 +42,7 @@ on-arrival: {!
     Q.dem_relation -= 5;
 !}
 
-Washington has endorsed the governor's actions. The military tribunal retains custody of the prisoners, and Klan operations in the two counties have largely ceased. The decision has drawn immediate criticism from <span style="color: #DAA520;">**Liberal Republicans**</span>, who warn that the administration has sanctioned imprisonment without trial. <span style="color: #0015bc;">**Democratic**</span> newspapers describe the affair as an assault on constitutional government.
+Washington has backed the governor's actions, allowing the military tribunal to retain custody of the prisoners. Klan operations in the two counties have largely come to a halt. The decision has drawn criticism from <span style="color: #DAA520;">Liberal Republicans</span>, who argue that the administration has effectively approved imprisonment without trial. <span style="color: #0015bc;">Democratic</span> newspapers have seized on the affair, portraying it as an assault on constitutional government.
 
 @honor_writ
 on-arrival: {!
@@ -53,6 +53,6 @@ on-arrival: {!
     Q.dem_relation += 2;
 !}
 
-The administration has instructed the governor to comply with the writ. The prisoners are brought before the courts, but the prosecutions quickly falter. Witnesses refuse to testify in the presence of suspected Klansmen, and local juries decline to convict their neighbors. Within weeks, the prisoners have been released.
+The administration has since changed course, instructing the governor to honor the writ. The prisoners are brought before the courts, but the prosecutions soon run into trouble. Witnesses are unwilling to testify in front of suspected Klansmen, while local juries show little interest in convicting their neighbors. With the cases falling apart, the prisoners are released within weeks.
 
-Klan activity reduces but mostly resumes in the surrounding counties. Critics of the decision argue that the courts have proved unable to protect those who testify against the organization.
+Klan activity declines for a time, but gradually returns across the surrounding counties. Critics of the administration point to the failed prosecutions as evidence that the courts remain unable to protect those willing to testify against the organization.

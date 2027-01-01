@@ -4,9 +4,9 @@ view-if: havana_outcome = "siege"
 
 = Tightening the Noose
 
-The siege of Havana drags into another brutal phase. Day and night, American batteries pound the city's defenses while soldiers hold their positions in trenches outside the walls. Morro Castle's guns continue to roar over the harbor, and every assault is met with determined Spanish resistance.
+The siege of Havana drags into another brutal phase. Day and night, American batteries pound the city's defenses while soldiers hold their positions in trenches outside the walls. Morro Castle's guns continue to roar over the harbor and every assault is met with determined Spanish resistance.
 
-Yet time is not on Spain's side. Supplies inside the city grow scarcer, disease begins to spread among the defenders, and every passing week allows the Mambise rebels to tighten their grip on the countryside. The only hope for Havana is a relief column from the south. The question facing the American command is simple: can the city be forced to surrender before Spain can break through?
+Yet time is not on Spain's side as supplies inside the city grow scarcer and disease begins to spread among the defenders, with the Mambise rebels continuing to tighten their grip on the countryside. The only hope for Havana is a relief column from the south, forcing us to aim for a surrender before Spain can reinforce Havana?
 
 - @Continue: Continue the Siege
 
@@ -34,26 +34,24 @@ go-to: Pitched if havana_outcome = "Pitched"; Victory if havana_outcome = "Victo
 
 The full weight of American industry is brought against Havana. For weeks, the city's walls are battered by naval guns and siege artillery while American engineers steadily move their lines closer to the fortifications. The defenders fight stubbornly, but their situation becomes increasingly hopeless.
 
-With Mambise forces still dominating much of Oriente and Camagüey, Spain is unable to organize a meaningful rescue effort. Reinforcements never arrive, ammunition runs low, and the city's garrison realizes that further resistance will only bring unnecessary destruction.
+With Mambise forces still dominating much of Oriente and Camagüey, Spain is unable to organize a meaningful rescue effort. Reinforcements never arrive and the city's garrison realizes that further resistance will only bring unnecessary destruction.
 
-One morning, the guns of Morro Castle fall silent. The Spanish colors are lowered, and Havana surrenders before the relief column can ever reach the city.
+One morning, the guns of Morro Castle fall silent. The Spanish colors are lowered and Havana surrenders before the relief column can ever reach the city.
 
 - @Continues: Continue
 
 @Continues
 on-arrival: spain_surrendered = 1; spain_war = 0
 
-With Havana fallen, Spain's position in Cuba has collapsed. The colonial government has lost its capital, its main port, and its ability to continue organized resistance. Through European intermediaries, Madrid sends word that it is prepared to negotiate an end to the war.
+With Havana fallen, Spain's position in Cuba has collapsed, having lost its main port and its ability to continue organized resistance. Through European intermediaries, Madrid sends word that it is prepared to negotiate an end to the war.
 
 @Pitched
 
 = Spainsh Relief Arrives
 
-Against all expectations, Spain refuses to abandon Havana.
+Against all expectations, Spain refuses to abandon Havana. A relief column under the command of the experienced General Arsenio Martínez Campos has forced its way north, arriving far sooner than American commanders anticipated. The exhausted defenders of Havana now have a lifeline, and the American expedition finds itself trapped between the city's fortifications and the Spanish army.
 
-A relief column under the command of the experienced General Arsenio Martínez Campos has forced its way north, arriving far sooner than American commanders anticipated. The exhausted defenders of Havana now have a lifeline, and the American expedition finds itself trapped between the city's fortifications and a determined Spanish army.
-
-The American command faces an impossible decision. Continue the fight and risk the destruction of the expedition, or preserve the lives of thousands of soldiers by withdrawing before the situation becomes hopeless.
+The American command faces a dilemma whether to continue the fight and risk the destruction of the expedition or preserve the lives of thousands of soldiers by withdrawing before the situation becomes hopeless.
 
 - @Fight: Engage the Spanish in open battle
 - @Surrender: Surrender
@@ -89,11 +87,11 @@ on-arrival: spain_surrendered = 1; spain_war = 0
 
 = Victory
 
-The battle against the Spanish relief column becomes one of the hardest fought engagements of the campaign. Despite being outnumbered and exhausted, American soldiers hold their ground, supported by naval guns firing from the harbor and Cuban fighters striking at Spanish positions from the countryside.
+The battle against the Spanish relief column becomes one of the hardest fought engagements of the campaign. Despite being outnumbered and exhausted, American soldiers hold their ground with support from naval guns firing from the harbor and Cuban fighters striking at Spanish positions from the countryside.
 
-After hours of brutal fighting, the Spanish relief force collapses. Thousands of soldiers surrender, and the last hope of saving Havana disappears with them. Inside the city, the garrison commander recognizes that further resistance is impossible and orders the white flag raised above the fortifications.
+After hours of brutal fighting, the Spanish relief force collapses and thousands of soldiers surrender with the last hope of saving Havana disappears with them. Inside the city, the garrison commander recognizes that further resistance is impossible and orders the white flag raised above the fortifications.
 
-The American Expeditionary Force enters Havana alongside the Cuban Liberation Army, welcomed by crowds celebrating the end of Spanish rule. The fall of the city marks the destruction of Spain's remaining authority on the island. With little left to defend, Madrid sends word through European intermediaries that it is ready to discuss peace terms.
+The American Expeditionary Force enters Havana alongside the Cuban Liberation Army welcomed by crowds celebrating the end of Spanish rule. The fall of the city marks the destruction of Spain's remaining authority on the island. With little left to defend, Madrid sends word through European intermediaries that it is ready to discuss peace terms.
 
 @Surrender
 title: Defeat of the American Expeditionary Force

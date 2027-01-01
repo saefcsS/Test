@@ -10,7 +10,6 @@ on-arrival: {!
     Q.conservative_strength -= 2;
     Q.liberal_strength -= 2;
 
-    // House seats under the 1860 apportionment
     let seats = {VA: 8, NC: 7, SC: 4, GA: 7, AL: 6, FL: 1, MS: 5, AR: 3, TX: 4, LA: 5};
 
     for (let party of Q.parties) {
@@ -19,7 +18,6 @@ on-arrival: {!
     }
 
     for (let state of Q.southern_states) {
-        // skips Tennessee and any state already seated
         if (!seats[state] || Q.states.indexOf(state) !== -1) continue;
 
         let votes = {rep: 0, dem: 0, lib: 0, rad: 0, other: 0};
@@ -46,7 +44,6 @@ on-arrival: {!
         let allVotes = votes.rep + votes.dem + votes.lib + votes.rad + votes.other;
         if (allVotes === 0) continue;
 
-        // House: cube law, like your House elections
         let powerTotal = 0;
         for (let party of Q.parties) powerTotal += Math.pow(votes[party] / allVotes, 3);
 
@@ -63,7 +60,6 @@ on-arrival: {!
         let second = results[1];
         Q["south_" + first.party + "_r"] += seats[state] - given;
 
-        // Senate: same rules as your Senate elections
         let gap = first.pct - second.pct;
         if (first.pct < 66 && gap <= 12 && !(first.pct >= 55 && gap > 10)) {
             Q["south_" + first.party + "_senate_r"] += 1;
@@ -95,9 +91,7 @@ The elections of 1866 have delivered an unmistakable message from the former Con
 
 Under President Johnson's lenient Reconstruction policy, Southern voters have elected former Confederate generals, civil officials, and outspoken opponents of Reconstruction to Congress. Among them is none other than the former Vice President of the Confederacy.
 
-Legally, they possess certificates of election. Whether they possess the loyalty required to sit in Congress is another matter entirely.
-
-Meeting behind closed doors, the Joint Committee on Reconstruction concludes that governments established under Johnson's policies cannot yet be considered truly republican. Until the former Confederate states demonstrate genuine loyalty to the Union and guarantee the civil rights of their citizens, Congress, they argue, has every constitutional right to refuse their representatives.
+Legally, they possess certificates of election. Whether they possess the loyalty required to sit in Congress is another matter entirely. Meeting behind closed doors, the Joint Committee on Reconstruction concludes that governments established under Johnson's policies cannot yet be considered truly republican. Until the former Confederate states demonstrate genuine loyalty to the Union and guarantee the civil rights of their citizens, Congress, they argue, has every constitutional right to refuse their representatives.
 
 The decision now rests with us.
 

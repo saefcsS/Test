@@ -14,7 +14,6 @@ The House of Representatives convenes to vote on articles of impeachment against
 @House_impeachment_vote
 on-arrival: {!
 
-  // 1. House composition
   let repSeats = Q.rep_r || 0;
   let demSeats = Q.dem_r || 0;
   let radSeats = Q.radical_split ? (Q.rad_r || 0) : 0;
@@ -23,20 +22,15 @@ on-arrival: {!
   let totalSeats = repSeats + demSeats + radSeats + otherSeats;
   Q.house_impeachment_total = totalSeats;
 
-  // 2. Base loyalty
   let repYeaRate = 0.85;
   let demYeaRate = 0.05;
   let radYeaRate = 0.95;
   let otherYeaRate = 0.50;
 
-  // 3. Dissent and faction effects
   repYeaRate -= (Q.conservative_dissent || 0) * 0.02;
   demYeaRate += (Q.liberal_dissent || 0) * 0.02;
   radYeaRate -= (Q.radical_dissent || 0) * 0.01;
 
-  // Radical influence only lifts the rest of the chamber while the
-  // Radicals are still a faction inside the regular party. Once they've
-  // split off, that push comes from their own seats instead.
   if (!Q.radical_split) {
     repYeaRate += (Q.radical_strength || 0) * 0.01;
     otherYeaRate += (Q.radical_strength || 0) * 0.01;
@@ -51,7 +45,6 @@ on-arrival: {!
   radYeaRate = clamp(radYeaRate);
   otherYeaRate = clamp(otherYeaRate);
 
-  // 4. Count votes
   let repYea = Math.round(repSeats * repYeaRate);
   let demYea = Math.round(demSeats * demYeaRate);
   let radYea = Math.round(radSeats * radYeaRate);
@@ -66,7 +59,6 @@ on-arrival: {!
   Q.yea_disp = yeaVotes;
   Q.nah_disp = nahVotes;
 
-  // 5. Outcome
   Q.house_impeach_passed = yeaVotes > nahVotes ? 2 : 1;
 
 !}
