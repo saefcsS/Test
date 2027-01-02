@@ -7,20 +7,20 @@ on-arrival: radical_reunion_seen = 1
 
 = A Bitter Homecoming
 
-The <span style="color: #7A1F5C;">**Radical Republican**</span> experiment has failed.
+The <span style="color: #7A1F5C;">**Radical Republican**</span> experiment has failed. Their presidential ticket has suffered a crushing defeat and the party has struggled to survive since.
 
-Their ticket has been crushed at the polls and the members who walked out in protest have discovered that a party built on a single grievance rarely survives its first hard election. Whatever they think of us, they think even less of the prospect of watching the <span style="color: #0015bc;">**Democrats**</span> and the <span style="color: #002765;">**Redeemers**</span> inherit the South while they argue among themselves.
+With the <span style="color: #0015bc;">**Democrats**</span> and <span style="color: #002765;">**Redeemers**</span> gaining ground in the South, many former members have begun to question the wisdom of remaining outside the Republican coalition.
 
-[? if radical_relation >= 50 : Our efforts to keep the door open have not gone unnoticed. Several <span style="color: #7A1F5C;">**Radical**</span> leaders now speak of us as a party that has disappointed them rather than betrayed them. ?]
+[? if radical_relation >= 50 : Our efforts to maintain contact have paid off. Several <span style="color: #7A1F5C;">**Radical**</span> leaders now regard reconciliation as a genuine possibility. ?]
 
-[? if radical_relation < 50 and radical_relation >= 25 : Relations have been cold, but never beyond repair. A reunion is possible, though neither side is going to enjoy it. ?]
+[? if radical_relation < 50 and radical_relation >= 25 : Relations remain strained, but neither side has ruled out reconciliation. Any reunion will require concessions. ?]
 
-[? if radical_relation < 25 : Relations have deteriorated into open hostility. Many Radicals would sooner see the party lose than rejoin the men they accuse of abandoning the freedmen. ?]
+[? if radical_relation < 25 : Resentment runs deep. Many <span style="color: #7A1F5C;">**Radicals**</span> still blame us for abandoning Reconstruction and would rather see the party weakened than return without guarantees. ?]
 
-A delegation of <span style="color: #7A1F5C;">**Radical Republican**</span> leaders has approached us, asking on what terms they may return.
+A delegation of <span style="color: #7A1F5C;">**Radical Republican**</span> leaders has approached us to discuss the terms of their return.
 
-- @let_them_in: Let them back in with nothing
-- @smooth_return: Smooth the transition with concessions
+- @let_them_in: Readmit them without concessions
+- @smooth_return: Offer concessions to secure a fuller reunion
 
 @let_them_in
 on-arrival: {!
@@ -85,9 +85,9 @@ else { Q.house_majority = 0; }
 
 !}
 
-We open the door and nothing more. Representatives and senators rejoin the caucus, not out of renewed loyalty but because they have nowhere else to go. They take their seats in silence, carrying more resentment than enthusiasm.
+We accept their return without offering concessions. Most former Radical representatives and senators rejoin the Republican caucus, but a substantial minority refuse and remain outside the party. Those who return bring their old grievances with them, and the reunion does little to settle the arguments that caused the split.
 
-- @move_on: Accept the awkward arrangement and move on.
+- @move_on: Accept the uneasy reunion and move on.
 
 @smooth_return
 subtitle: -2 resources
@@ -155,7 +155,7 @@ else { Q.house_majority = 0; }
 
 !}
 
-It works. Nearly every <span style="color: #7A1F5C;">**Radical**</span> representative and senator returns, and the clubs that followed them out come back with them. <span style="color: #B5651D;">**Conservative Republicans**</span> and <span style="color: #DAA520;">**Liberals**</span> both complain that the party has rewarded the men who left it.
+The negotiations succeed. Nearly all <span style="color: #7A1F5C;">**Radical**</span> representatives and senators return, along with most of the party organizations that had followed them out. The concessions secure a fuller reunion, but they also anger <span style="color: #B5651D;">**Conservative Republicans**</span> and <span style="color: #DAA520;">**Liberals**</span>, who believe the returning faction has been rewarded for its departure.
 
 - @move_on: Accept the new arrangement and move on.
 
@@ -163,6 +163,8 @@ It works. Nearly every <span style="color: #7A1F5C;">**Radical**</span> represen
 
 = Reunion Complete
 
-The <span style="color: #7A1F5C;">**Radical Republican Party**</span> has, for all practical purposes, ceased to exist. Its clubs and newspapers gradually return to the <span style="color: #c00000;">**Republican**</span> orbit or close their doors.
+The <span style="color: #7A1F5C;">**Radical Republican Party**</span> has effectively ceased to exist as an independent organization. Its clubs and newspapers either return to the <span style="color: #c00000;">**Republican**</span> fold or gradually disappear.
 
-The party is whole again, but not unchanged. The men who never left feel vindicated, and the men who returned bring grievances that will not disappear quickly. [? if rad_house_other > 2 : A handful of former Radicals have refused to come back at all and now sit as independents. ?] Whether the reunion restores the old coalition or merely postpones the next quarrel over the South remains uncertain.
+The party is reunited, but its divisions remain. Those who stayed feel vindicated, while those who returned have not forgotten why they left. [? if rad_house_other > 2 : A handful of former Radicals refuse to rejoin and continue to sit as independents. ?]
+
+The immediate threat of a separate Radical party has passed. Whether the reunion restores the Republican coalition or merely delays another internal crisis remains to be seen.

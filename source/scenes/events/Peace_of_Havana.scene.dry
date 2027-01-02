@@ -22,7 +22,8 @@ on-display: {!
 
     var image = new Image();  
     image.className = "face-img";  
-    image.src = "img/John_Hay_signs_Treaty_of_Paris,_1899.JPG";  
+    image.src = "img/John_Hay_signs_Treaty_of_Paris,_1899.JPG";
+    image.title = "Erm, Technically this image is from 1899 not during reconstruction 🤓";
 
     cardEl.appendChild(image);  
     var contentDiv = document.getElementById('content');
@@ -32,17 +33,13 @@ on-display: {!
 
 = The Peace of Havana
 
-The guns have fallen silent.
+After months of fighting across the Caribbean, Spain has surrendered. The destruction of its fleet in the Florida Strait and the capture of Havana have secured an American victory over a European colonial power.
 
-After months of fighting across the Caribbean, the Spanish Empire has accepted defeat. From the destruction of the Spanish fleet in the Florida Strait to the capture of Havana, the United States Expeditionary Force has accomplished what many believed impossible: defeating a European colonial power and projecting American military strength beyond the shores of the continent.
+Celebrations spread across the United States. Soldiers and sailors return as heroes, while politicians claim the victory as vindication of their policies.
 
-Across the United States, victory celebrations fill the streets. Newspapers praise the courage of American soldiers and sailors, veterans return home as heroes, and politicians of every faction claim the war as proof of their own vision for the nation's future.
+But the war has left Washington with a difficult question. The United States entered the conflict promising to liberate Cuba, not conquer it. With Spanish rule ended, what role should America play in the island's future? And what should become of the other Spanish territories captured during the war?
 
-Yet victory has created new questions.
-
-The United States entered the conflict declaring that it fought for Cuban liberation, not conquest. Now, with Spanish authority removed, Washington must decide what comes next. Should America withdraw and allow Cuba to determine its own destiny? Should the United States maintain influence over the island it liberated? Or has the war proven that America has a greater role to play beyond its own borders?
-
-The Treaty of Havana will define America's place in the world.
+The Treaty of Havana will determine the terms of peace and America's new position in the Caribbean.
 
 - @cuba_settlement: Determine the future of Cuba.
 
@@ -50,11 +47,7 @@ The Treaty of Havana will define America's place in the world.
 
 = The Cuban Question
 
-The United States entered the war promising to end Spanish rule in Cuba. With Havana captured and Spanish forces defeated, the promise of liberation must now be fulfilled.
-
-However, the future of Cuba remains uncertain. Some argue that independence is the only honorable conclusion to the war. Others believe that America's sacrifices give Washington the responsibility to guide the island's future.
-
-The decision will shape America's reputation throughout the Western Hemisphere.
+With Spanish authority removed, Washington must decide whether Cuba should govern itself, remain under American protection, or become part of the United States.
 
 - @independent_cuba: Recognize Cuban independence.
 - @cuban_protectorate: Establish a Cuban protectorate.
@@ -69,12 +62,11 @@ on-arrival: {!
 !}
 go-to: puerto_rico_settlement
 
-Cuba is recognized as a fully independent republic.
+Cuba is recognized as an independent republic.
 
-The American government declares that its soldiers crossed the sea not to replace one empire with another, but to end colonial rule and defend the right of nations to govern themselves. Cuban leaders celebrate the creation of their new nation, while many across Latin America view America's restraint as a sign of genuine friendship.
+Washington declares that the war was fought to end Spanish rule, not replace it. Cuban leaders celebrate their independence, while governments across Latin America welcome the decision.
 
-However, critics in Washington warn that Cuba may struggle to maintain stability without continued American involvement. The question of whether liberation can survive without protection remains unanswered.
-
+Critics in the United States question whether the new republic can remain stable without American protection.
 
 @cuban_protectorate
 on-arrival: {!
@@ -85,12 +77,11 @@ on-arrival: {!
 !}
 go-to: puerto_rico_settlement
 
-Cuba is granted independence, but under American protection.
+Cuba becomes an independent republic under American protection.
 
-Washington argues that after sacrificing thousands of lives to defeat Spain, the United States cannot simply abandon the island to instability or foreign influence. American officials retain influence over Cuban defense and foreign affairs while promising to preserve Cuban self-government.
+The United States retains influence over Cuban defense and foreign affairs, arguing that its intervention is necessary to protect the island from instability and foreign interference.
 
-Supporters describe the arrangement as a guarantee of Cuban freedom. Critics argue that America has simply replaced Spanish domination with its own.
-
+Supporters see the arrangement as a guarantee of Cuban independence. Critics call it Spanish rule under a different flag.
 
 @annex_cuba
 on-arrival: {!
@@ -104,18 +95,17 @@ go-to: puerto_rico_settlement
 
 Cuba is incorporated into the United States.
 
-Expansionists celebrate the decision as the beginning of a new American era. They argue that the sacrifices of the war created a responsibility to permanently secure Cuba and bring it into the Union.
+Expansionists celebrate the acquisition, arguing that the sacrifices of the war justify permanent control of the island.
 
-Yet the decision creates immediate controversy. Many who supported the war as a struggle for Cuban liberation now accuse the government of abandoning its own principles. Questions of citizenship, representation, and the future political rights of Cubans become some of the most divisive issues in the Republic.
-
+However, many who supported intervention in the name of Cuban liberation condemn the decision. The citizenship and political rights of Cuba's population become immediate questions.
 
 @puerto_rico_settlement
 
 = The Fate of Puerto Rico
 
-Unlike Cuba, Puerto Rico was captured directly by American forces during the campaign rather than liberated through a large independence movement. Its location makes it one of the most valuable strategic positions in the Caribbean, offering the United States a gateway for naval operations and future influence in the region.
+Puerto Rico was captured by American forces rather than liberated through an organized independence movement. Its strategic position in the Caribbean also makes it a valuable naval possession.
 
-However, victory has placed Washington in a difficult position. Will Puerto Rico become a permanent part of the United States, or will America establish a different relationship with the island?
+Washington must now decide whether to retain the island permanently or establish a less direct form of control.
 
 - @puerto_protectorate: Establish a protectorate.
 - @puerto_annex: Annex Puerto Rico.
@@ -130,9 +120,9 @@ go-to: reparations
 
 Puerto Rico becomes an American protectorate.
 
-The island receives a degree of self-government while remaining under American military protection. Supporters argue that this arrangement preserves Puerto Rican autonomy while securing America's strategic interests.
+The island receives limited self-government while remaining under American military protection. Supporters argue that the arrangement preserves local autonomy while securing American interests.
 
-Critics fear that the United States has begun creating a colonial system of its own.
+Critics warn that the United States is establishing a colonial system of its own.
 
 @puerto_annex
 on-arrival: {!
@@ -144,20 +134,17 @@ go-to: reparations
 
 Puerto Rico becomes an American possession.
 
-American leaders argue that the island's strategic importance and its role in the war make permanent control necessary. Naval planners celebrate the acquisition of a valuable Caribbean base, while opponents warn that overseas expansion threatens the nation's traditional ideals.
+The government cites the island's strategic importance as justification for permanent control. Naval planners welcome the acquisition, while opponents warn that overseas expansion threatens America's traditional principles.
 
-The United States now faces the challenge of governing territories beyond the mainland for the first time.
-
+The United States must now determine how its new territory will be governed.
 
 @reparations
 
 = The Cost of Victory
 
-The final question before peace is signed is the cost of the war itself.
+The final dispute concerns the financial terms of peace. The war has placed a considerable burden on the American treasury, and Spanish diplomats have offered compensation as part of the settlement.
 
-The campaign has required enormous expenditures in ships, supplies, and soldiers. While Spain has lost the war, it remains responsible for the conflict that brought destruction to Cuba and forced America into a costly military campaign.
-
-Spanish diplomats offer compensation as part of the final settlement. The United States must decide whether victory should include payment for its sacrifices or whether a more generous peace will better serve its interests.
+Should Spain pay for the conflict, accept a limited settlement, or be allowed to leave without financial obligations?
 
 - @demand_payment: Demand Spanish compensation.
 - @moderate_terms: Accept limited compensation.
@@ -171,11 +158,11 @@ on-arrival: {!
     Q.dem_relation -= 2;
 !}
 
-Spain agrees to provide financial compensation for the costs of the war.
+Spain agrees to pay substantial compensation.
 
-The funds help replenish the American treasury and reward the sacrifices made by soldiers, sailors, and taxpayers. Supporters argue that Spain must accept responsibility for the conflict it lost.
+The funds help replenish the American treasury, and supporters argue that Spain should bear part of the cost of the war.
 
-However, critics warn that demanding payment from a defeated nation risks making America appear less like a liberator and more like another imperial power.
+Critics warn that imposing a heavy financial burden on the defeated country risks undermining America's claim to have fought for liberation rather than conquest.
 
 @moderate_terms
 subtitle: +1 budget
@@ -185,12 +172,9 @@ on-arrival: {!
     Q.dem_relation += 2;
 !}
 
-The United States accepts a balanced financial settlement.
+The United States accepts limited Spanish compensation.
 
-Spain provides limited compensation while avoiding the harsh demands often imposed upon defeated powers. American diplomats argue that the agreement protects American interests while allowing both nations to move toward future relations.
-
-The settlement is praised as a demonstration that victory does not require humiliation of the defeated.
-
+The agreement provides some financial relief without imposing the harsh terms often associated with a defeated power. American diplomats present it as a settlement that protects national interests while leaving room for improved relations with Spain.
 
 @forgive_spain
 subtitle: -1 Budget
@@ -202,8 +186,8 @@ on-arrival: {!
     Q.budget -= 1;
 !}
 
-The United States refuses financial compensation.
+The United States refuses compensation.
 
-The administration declares that the war was fought for principle, not profit. By refusing payment, America strengthens its image as a nation fighting for liberation rather than conquest.
+The administration declares that the war was fought for principle, not profit. Supporters praise the decision as proof that America sought liberation rather than financial gain.
 
-Supporters celebrate the decision as a moral victory, but critics question why the American people should bear the full financial burden of a war fought against Spain.
+Critics question why American taxpayers should bear the full cost of the war.

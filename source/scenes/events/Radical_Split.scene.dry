@@ -27,27 +27,19 @@ on-arrival: {!
 
 = The Radical Republican Split
 
-The tensions within the <span style="color: #c00000;">**Republican Party**</span> have finally reached a breaking point, this time from the opposite direction. A faction of the party's most committed Reconstruction hardliners, convinced that the administration has grown too willing to compromise with the South, has decided it can no longer work within the regular organization.
+Tensions within the <span style="color: #c00000;">**Republican Party**</span> have reached a breaking point. Convinced that the party has abandoned its commitment to Reconstruction, some of its most uncompromising members have decided to establish an organization of their own.
 
-[? if liberal_strength >= 40 : The **<span style="color: #DAA520;">Liberal</span>** wing's growing influence over party policy has been the final straw. These Radicals see talk of reconciliation, amnesty, and limited federal power as a betrayal of everything the war and Reconstruction were supposed to secure. ?]
+[? if liberal_strength >= 40 : The growing influence of the <span style="color: #DAA520;">**Liberals**</span> has pushed them over the edge. They regard calls for reconciliation, amnesty, and limited federal intervention as a betrayal of the war's promises. ?][? if liberal_strength < 40 : Even without a powerful Liberal faction, these Radicals believe the party has grown too cautious, particularly in enforcing Reconstruction and protecting freedmen's rights. ?]
 
-[? if liberal_strength < 40 : Even without a strong Liberal faction to blame, these Radicals remain convinced that the party's course has grown too cautious particularly on enforcement in the South, the protection of freedmen's rights, and the pace at which former Confederates have been allowed back into political life. ?]
+They have formed the <span style="color: #7A1F5C;">**Radical Republican Party**</span>, demanding continued federal enforcement in the South, stronger civil rights protections, and an end to concessions toward former Confederates. Republican clubs and sympathetic newspapers, especially in New England, are already rallying behind them.
 
-They have broken away to form the **<span style="color: #7A1F5C;">Radical Republican Party</span>**, advocating for continued federal enforcement of Reconstruction, stronger civil rights guarantees, and no further concessions to the former Confederacy. Sympathetic newspapers and Republican clubs across the North, particularly in New England, have already begun rallying to their cause.
-
-- @accept_split: Accept the split and focus on consolidating the remaining party.
-- @reach_out: Attempt to bring the radicals back into the fold.
-- @condemn: Condemn the splitters publicly.
+- @accept_split: Accept the split and consolidate the remaining party.
+- @reach_out: Attempt to persuade some Radicals to stay.
+- @condemn: Publicly condemn the breakaway faction.
 
 @accept_split
 on-arrival: {!
 
-    // Each class bleeds a share of Republican support proportional to
-    // radical_strength itself, scaled by how aligned that class is with
-    // the Radical cause. A multiplier of 1.0 means that class defects at
-    // roughly the same rate as radical_strength suggests; freedmen, the
-    // Radicals' strongest base, bleed well above that rate, while rural
-    // and immigrant voters barely move.
     let classMultiplier = {
         workers: 0.3,
         middle_class: 0.5,
@@ -110,9 +102,9 @@ on-arrival: {!
 
 !}
 
-A painful but perhaps inevitable rupture. The **<span style="color: #7A1F5C;">Radical Republicans</span>** depart with [+ rad_r +] House seats and [+ rad_senate_r +] Senate seats. Their appeal is strongest among freedmen and the party's abolitionist-descended reform wing.
+The break is complete. The <span style="color: #7A1F5C;">**Radical Republicans**</span> leave with [+ rad_r +] House seats and [+ rad_senate_r +] Senate seats, taking much of the party's strongest support among freedmen and committed reformers.
 
-Without them, the party is more ideologically coherent and easier to govern, but it has lost its most committed advocates for continued enforcement in the South.
+Their departure makes the remaining party easier to manage, but leaves it weaker and less committed to federal enforcement in the South.
 
 @reach_out
 subtitle: -2 resources
@@ -180,9 +172,9 @@ on-arrival: {!
     }
 !}
 
-Our outreach keeps some radicals in the fold, but the split still happens. A smaller **<span style="color: #7A1F5C;">Radical Republican</span>** faction departs with [+ rad_r +] House seats, taking some of our most committed Reconstruction advocates with them.
+Our intervention fails to prevent the split, but persuades some Radicals to remain. The breakaway faction leaves with [+ rad_r +] House seats, while the remaining Radicals are temporarily satisfied with our efforts.
 
-The remaining radicals within our party are mollified for now, but their patience with the pace of enforcement remains thin.
+The party survives with a smaller loss, though the question of Reconstruction remains unresolved.
 
 @condemn
 on-arrival: {!
@@ -196,7 +188,7 @@ on-arrival: {!
         unemployed: 0.2
     };
 
-    let splitIntensity = 1.3; // public condemnation drives out even the wavering
+    let splitIntensity = 1.3;
     let radFraction = (Q.radical_strength || 0) / 100;
 
     function clamp(x) {
@@ -249,6 +241,6 @@ on-arrival: {!
     }
 !}
 
-Our condemnation only hardens their resolve. The **<span style="color: #7A1F5C;">Radical Republicans</span>** depart with [+ rad_r +] House seats and [+ rad_senate_r +] Senate seats more than they might have taken otherwise. Freedmen leaders and reform-minded editors accuse us of abandoning the cause Reconstruction was meant to serve.
+Our public condemnation only drives more Radicals away. The <span style="color: #7A1F5C;">**Radical Republicans**</span> leave with [+ rad_r +] House seats and [+ rad_senate_r +] Senate seats, while their supporters accuse us of abandoning Reconstruction.
 
-<span style="color: #0015bc;">**Democrats**</span> are pleased to see the party's enforcement wing cast out. But we have made enemies of men who were, until recently, our most committed allies.
+The <span style="color: #0015bc;">**Democrats**</span> welcome the purge of the party's most determined advocates of federal enforcement. We have lost former allies and made the struggle over Reconstruction even harder.

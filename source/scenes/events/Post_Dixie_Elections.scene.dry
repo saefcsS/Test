@@ -4,20 +4,24 @@ tags: event
 view-if: (year = next_dixie_election_year and month >= next_dixie_election_month) or (year > next_dixie_election_year)
 on-departure: next_dixie_election_year += 2; next_dixie_election_time = time + 24; 
 
-[? if Radical_plan = 1 or Moderate_plan = 1 : Under the Reconstruction Acts of 1867, the former Confederate states have been divided into military districts, their new constitutions drafted by conventions in which freedmen sat as delegates for the first time in Southern history. Now those constitutions go before the voters and so do the men who will govern under them. ?]
+[? if Radical_plan = 1 or Moderate_plan = 1 : Under the Reconstruction Acts of 1867, the former Confederate states have been divided into military districts and required to draft new constitutions. Freedmen have participated in these conventions for the first time, and the new governments must now face the voters. ?]
 
-[? if Johnson_plan = 1 : The lenient policy still in force, the South has been spared occupation and federal oversight of the ballot. Restored civilian governments dominated by pardoned Confederates and the old planter class hold new elections on their own terms. ?][? if fifthteen = 0: Freedmen across the south have been barred from elections in discriminatory "Black Laws". ?]
-[? if Radical_plan = 1 : Military registrars have enrolled freedmen by the hundreds of thousands while barring many former Confederate officeholders under the Ironclad Oath. In several states, Black voters make up a majority of the registered electorate. ?]
+[? if Johnson_plan = 1 : Under President Johnson's lenient policy, the South has avoided military occupation and federal supervision of its elections. Civilian governments dominated by pardoned Confederates and former planters now oversee the polls. ?]
 
-[? if Moderate_plan = 1 : Registration has proceeded unevenly — freedmen are enrolled, but with fewer restrictions on ex-Confederates than the Radicals in Congress wanted. ?]
+[? if fifthteen = 0: Freedmen remain excluded from the polls under discriminatory "Black Laws." ?]
 
-[? if Radical_plan = 1 or Moderate_plan = 1 : Klan violence and economic intimidation are already working to suppress the freedmen vote in some districts, even as Union League organizers push registration in others. ?]
+[? if Radical_plan = 1 : Military registrars have enrolled hundreds of thousands of freedmen while barring many former Confederate officials under the Ironclad Oath. In several states, Black voters form a majority of the registered electorate. ?]
 
-[? if amnesty_act = 1 : The Amnesty Act has restored political rights to nearly all former Confederates. Their votes now count in full - and the political balance of the South is shifting accordingly. ?]
+[? if Moderate_plan = 1 : Registration has been less restrictive than the Radicals wanted, allowing more former Confederates to participate alongside newly enfranchised freedmen. ?]
 
-[? if liberal_split = 1 : The <span style="color: #DAA520;">**Liberal Republicans**</span> are running their own candidates in several states. ?][? if radical_split = 1 : The <span style="color: #7A1F5C;">**Radical Republicans**</span> have broken from the regular organization and field their own slates. ?][? if liberal_split = 1 or radical_split = 1 : With the Republican vote divided, the <span style="color: [+ dem_color+];">**[+ dem_name +]**</span> see an opening to win states they could not carry in a straight contest. ?]
+[? if Radical_plan = 1 or Moderate_plan = 1 : Despite federal protections, Klan violence and economic intimidation threaten to suppress freedmen voters. Union League organizers are working to turn out the vote. ?]
+
+[? if amnesty_act = 1 : The Amnesty Act has restored political rights to nearly all former Confederates, strengthening the old Southern political establishment and changing the balance of the electorate. ?]
+
+[? if liberal_split = 1 : The <span style="color: #DAA520;">**Liberal Republicans**</span> are running their own candidates in several states. ?][? if radical_split = 1 : The <span style="color: #7A1F5C;">**Radical Republicans**</span> have broken with the regular party and are fielding their own candidates. ?][? if liberal_split = 1 or radical_split = 1 : Republican divisions may allow the <span style="color: [+ dem_color+];">**[+ dem_name +]**</span> to carry states that would otherwise remain out of reach. ?]
 
 - @Dixie: Let's see the results
+
 
 @Dixie
 on-arrival: {!
